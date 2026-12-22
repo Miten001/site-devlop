@@ -144,14 +144,10 @@
   .admin-sec-nav a:hover { color: var(--ink); border-color: var(--line); background: var(--glass-2); }
   .admin-sec-nav a.on { color: var(--ink); border-color: rgba(224,72,159,.45); background: rgba(224,72,159,.14); }
   .admin-shell section[id], .admin-shell div.admin-cols[id] { scroll-margin-top: 148px; }
-  /* The long dashboard should not lay out/paint every offscreen panel while
-     scrolling. Browsers without content-visibility simply render as before. */
-  @supports (content-visibility: auto) {
-    .admin-shell > section.panel, .admin-shell > .admin-cols {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 440px;
-    }
-  }
+  /* NOTE: content-visibility:auto was removed — with contain-intrinsic-size
+     it left below-fold panels blank/mis-sized while scrolling until an
+     anchor jump forced a repaint. Panels now always render; every table
+     body ships with a Loading row so no region is ever empty. */
   @media (max-width: 560px) {
     .admin-sec-nav { top: 66px; }
     .admin-shell section[id], .admin-shell div.admin-cols[id] { scroll-margin-top: 132px; }
@@ -310,7 +306,7 @@
     <div class="admin-grid">
       <div class="dash-stat" style="--c:#22d3ee"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><div class="ds-num" id="k-views">—</div><div class="ds-lbl">Total views</div></div>
       <div class="dash-stat" style="--c:#ffd166"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span><div class="ds-num" id="k-today">—</div><div class="ds-lbl">Today's views</div></div>
-      <div class="dash-stat" style="--c:#7c5cff"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="ds-num" id="k-uniq">—</div><div class="ds-lbl">Unique visitors ≈</div></div>
+      <div class="dash-stat" style="--c:#7c5cff"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div class="ds-num" id="k-uniq">—</div><div class="ds-lbl" title="Counted from the latest events window, not lifetime">Unique visitors ≈ recent</div></div>
       <div class="dash-stat" style="--c:#2aabee"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.31l-.38 5.32c.54 0 .77-.23 1.05-.5l2.52-2.41 5.22 3.83c.96.53 1.64.25 1.9-.88L21.9 4.6c.34-1.4-.5-1.94-1.44-1.6L2.2 9.92c-1.36.53-1.34 1.28-.23 1.62l4.62 1.44L17.3 6.1c.5-.33.96-.15.58.18L9.04 15.3z"/></svg></span><div class="ds-num" id="k-bot">—</div><div class="ds-lbl">Telegram bot clicks</div></div>
       <div class="dash-stat" style="--c:#34e5a5"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div class="ds-num" id="k-claims">—</div><div class="ds-lbl">Task claims</div></div>
       <div class="dash-stat" style="--c:#ff8a3d"><span class="ds-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><div class="ds-num" id="k-camps">—</div><div class="ds-lbl">Campaigns created</div></div>
@@ -416,12 +412,12 @@
         <div class="mini-stat"><b id="a-depv">$0.00</b><span>Deposit value</span></div>
         <div class="mini-stat"><b id="a-wdv">$0.00</b><span>Payout value</span></div>
       </div>
-      <div class="ff-table-wrap"><table class="ff-table"><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Network</th><th>TXID / Address</th><th>Amount</th><th>Action</th></tr></thead><tbody id="a-pending"></tbody></table></div>
+      <div class="ff-table-wrap"><table class="ff-table"><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Network</th><th>TXID / Address</th><th>Amount</th><th>Action</th></tr></thead><tbody id="a-pending"><tr><td colspan="7">Loading payments…</td></tr></tbody></table></div>
       <div class="empty-mini hidden" id="a-pending-empty"><b>Queue is clear</b>No pending deposits or withdrawals.</div>
 
       <h4 class="pay-sub-head">Settled history</h4>
       <div class="scroll-box" style="max-height:280px">
-        <div class="ff-table-wrap"><table class="ff-table"><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="a-history"></tbody></table></div>
+        <div class="ff-table-wrap"><table class="ff-table"><thead><tr><th>Date</th><th>User</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead><tbody id="a-history"><tr><td colspan="5">Loading history…</td></tr></tbody></table></div>
       </div>
     </section>
 
@@ -547,19 +543,19 @@
         <div class="panel">
           <div class="panel-head"><h3>Top pages</h3><span class="status-pill on">Live</span></div>
           <div class="table-responsive">
-            <table class="ff-table"><thead><tr><th>Page</th><th style="text-align:right">Views</th></tr></thead><tbody id="t-pages"></tbody></table>
+            <table class="ff-table"><thead><tr><th>Page</th><th style="text-align:right">Views</th></tr></thead><tbody id="t-pages"><tr><td colspan="2">Loading…</td></tr></tbody></table>
           </div>
         </div>
         <div class="panel mt-16">
           <div class="panel-head"><div><h3>Most active members</h3><p class="panel-sub">Who is actually using the site, by recorded events.</p></div></div>
           <div class="table-responsive">
-            <table class="ff-table"><thead><tr><th>Member</th><th style="text-align:right">Events</th></tr></thead><tbody id="t-actives"></tbody></table>
+            <table class="ff-table"><thead><tr><th>Member</th><th style="text-align:right">Events</th></tr></thead><tbody id="t-actives"><tr><td colspan="2">Loading…</td></tr></tbody></table>
           </div>
         </div>
         <div class="panel mt-16">
           <div class="panel-head"><h3>Events by type</h3></div>
           <div class="table-responsive">
-            <table class="ff-table"><thead><tr><th>Event</th><th style="text-align:right">Count</th></tr></thead><tbody id="t-types"></tbody></table>
+            <table class="ff-table"><thead><tr><th>Event</th><th style="text-align:right">Count</th></tr></thead><tbody id="t-types"><tr><td colspan="2">Loading…</td></tr></tbody></table>
           </div>
         </div>
       </div>
@@ -579,7 +575,7 @@
             <button type="button" class="seg" data-ev-filter="views" style="font-size:11.5px;padding:4px 10px">👁️ Views</button>
           </div>
           <div class="scroll-box">
-            <table class="ff-table"><thead><tr><th>Time</th><th>Who</th><th>Event</th><th>Detail</th></tr></thead><tbody id="t-recent"></tbody></table>
+            <table class="ff-table"><thead><tr><th>Time</th><th>Who</th><th>Event</th><th>Detail</th></tr></thead><tbody id="t-recent"><tr><td colspan="4">Loading recent events…</td></tr></tbody></table>
           </div>
           </div>
         </div>
@@ -819,6 +815,7 @@
   var runnerRows = [];        /* admin_task_runners() ka raw result */
   var runnerMap = {};         /* userId → scorecard row (RPC ya campRows fallback) */
   var runnerRpcOk = null;     /* null = loading · true = RPC · false = fallback */
+  var runnerSeq = 0;          /* stale runner responses / timeouts are ignored */
   var lastRunnerTotals = null;
   var activeRunnerFilter = "all";
   var jobsLoaded = false;   /* admin_jobs_list successful — tk-jobs fallback ke liye */
@@ -935,20 +932,30 @@
      The stat cards must show real totals — the 2,500-row window loaded for
      the tables below would silently cap every number once the site gets
      busy, which made "Total views" look stuck / wrong. */
-  function apiCount(path) {
+  function apiCount(path, selectCol) {
     var headers = { apikey: cfg.anonKey };
     headers.Authorization = "Bearer " + ((session && session.access_token) || cfg.anonKey);
     headers.Prefer = "count=exact";
-    headers.Range = "0-0";
     var joiner = path.indexOf("?") === -1 ? "?" : "&";
-    return fetch(cfg.url.replace(/\/+$/, "") + path + joiner + "select=type&limit=1", {
-      method: "GET",
-      headers: headers
-    }).then(function (res) {
-      /* content-range: "0-0/1234" — the number after the slash is the total. */
+    var url = cfg.url.replace(/\/+$/, "") + path + joiner +
+      "select=" + encodeURIComponent(selectCol || "id");
+    function parse(res) {
+      if (!res.ok) return null;
+      /* content-range ends with "/1234" — the total is after the slash. */
       var total = (res.headers.get("content-range") || "").split("/")[1];
       return (/^\d+$/.test(total)) ? parseInt(total, 10) : null;
-    }).catch(function () { return null; });
+    }
+    /* HEAD + count=exact is PostgREST's head:true count: no rows are
+       transferred, so the total can never be capped by the row window. */
+    return fetch(url, { method: "HEAD", headers: headers }).then(parse)
+      .then(function (n) {
+        if (n != null) return n;
+        var getHeaders = {};
+        Object.keys(headers).forEach(function (k) { getHeaders[k] = headers[k]; });
+        getHeaders.Range = "0-0";
+        getHeaders["Range-Unit"] = "items";
+        return fetch(url + "&limit=1", { method: "GET", headers: getHeaders }).then(parse);
+      }).catch(function () { return null; });
   }
 
   function reportLoadError(error, area) {
@@ -1006,39 +1013,62 @@
         if (members.length) renderMembers(members);
       }).catch(function () {});
 
-    /* Exact lifetime counts are important, but seven count scans must not
-       hold up the UI or saturate Supabase while the first tables are loading. */
-    var today = new Date().toISOString().slice(0, 10);
-    var countDefs = [
-      ["views", "/rest/v1/events?type=eq.page_view", "k-views"],
-      ["today", "/rest/v1/events?type=eq.page_view&day=eq." + today, "k-today"],
-      ["bot", "/rest/v1/events?type=eq.telegram_bot_click", "k-bot"],
-      ["claims", "/rest/v1/events?type=eq.task_claim", "k-claims"],
-      ["camps", "/rest/v1/events?type=eq.campaign_created", "k-camps"],
-      ["errors", "/rest/v1/events?type=in.(app_error,user_error,campaign_error,runtime_error)", "k-errors"],
-      ["events", "/rest/v1/events", "who-count"]
-    ];
     Promise.all([eventsRequest, membersRequest, balancesRequest]).then(function () {
       if (version !== loadVersion) return;
       refresh.disabled = false;
       refresh.textContent = "↻ Refresh";
-      /* Two count requests at a time; each card updates when its result lands. */
-      var next = 0;
-      function countWorker() {
-        if (version !== loadVersion || next >= countDefs.length) return Promise.resolve();
-        var d = countDefs[next++];
-        return apiCount(d[1]).then(function (n) {
-          if (version !== loadVersion) return;
-          if (n != null) {
-            exact[d[0]] = n;
-            $(d[2]).textContent = n.toLocaleString("en-IN");
-          }
-          return countWorker();
-        });
-      }
-      countWorker();
-      countWorker();
     });
+
+    /* Exact lifetime totals start immediately (HEAD counts transfer no
+       rows). Previously they waited for every table request and then ran
+       two-at-a-time behind the heavy background RPCs, so the cards sat on
+       the capped latest-1,000-events window numbers (e.g. 971 views /
+       0 campaigns) for a long time. Cards show "…" until a total lands
+       instead of a misleading window count. */
+    var today = new Date().toISOString().slice(0, 10);
+    var countDefs = [
+      ["views", "/rest/v1/events?type=eq.page_view", "k-views"],
+      ["events", "/rest/v1/events", "who-count"],
+      ["today", "/rest/v1/events?type=eq.page_view&day=eq." + today, "k-today"],
+      ["bot", "/rest/v1/events?type=eq.telegram_bot_click", "k-bot"],
+      ["claims", "/rest/v1/events?type=eq.task_claim", "k-claims"],
+      ["errors", "/rest/v1/events?type=in.(app_error,user_error,campaign_error,runtime_error)", "k-errors"],
+      ["members", "/rest/v1/profiles", "k-members"]
+      /* "Campaigns created" comes from admin_campaigns_list /
+         admin_task_runners totals (see renderCampaigns/renderRunners):
+         campaign_created events were only instrumented later, so counting
+         them under-reports the real campaign total. */
+    ];
+    var nextCount = 0;
+    function countWorker() {
+      if (version !== loadVersion || nextCount >= countDefs.length) return Promise.resolve();
+      var d = countDefs[nextCount++];
+      return apiCount(d[1]).then(function (n) {
+        if (version !== loadVersion) return;
+        if (n != null) {
+          exact[d[0]] = n;
+          if ($(d[2])) $(d[2]).textContent = n.toLocaleString("en-IN");
+          if (d[0] === "members" && members.length) renderMembers(members);
+        }
+        return countWorker();
+      });
+    }
+    countWorker(); countWorker(); countWorker();
+    /* site_stats() (already used by the user dashboard) returns lifetime
+       total_views / total_registered in one indexed RPC — use it as the
+       fastest correct source; HEAD counts above remain the fallback. */
+    rpc("site_stats").then(function (st) {
+      if (version !== loadVersion || !st) return;
+      if (st.total_views != null) {
+        exact.views = Number(st.total_views);
+        $("k-views").textContent = exact.views.toLocaleString("en-IN");
+      }
+      if (st.total_registered != null) {
+        exact.members = Number(st.total_registered);
+        $("k-members").textContent = exact.members.toLocaleString("en-IN");
+        if (members.length) renderMembers(members);
+      }
+    }).catch(function () { /* RPC not installed — HEAD counts still land */ });
 
     loadPayments();
     loadProofs();
@@ -1076,10 +1106,8 @@
 
   function renderErrors(es) {
     var allErrors = (es || []).filter(isErrorEvent);
-    var stat = function (key, fallback) {
-      return (exact[key] != null ? exact[key] : fallback).toLocaleString("en-IN");
-    };
-    if ($("k-errors")) $("k-errors").textContent = stat("errors", allErrors.length);
+    if ($("k-errors")) $("k-errors").textContent =
+      exact.errors != null ? exact.errors.toLocaleString("en-IN") : "…";
     if ($("err-all-count")) $("err-all-count").textContent = allErrors.length;
     var badge = $("error-badge");
     if (badge) {
@@ -1154,18 +1182,20 @@
     var uniq = {};
     es.forEach(function (e) { if (e.vid) uniq[e.vid] = 1; });
     var today = new Date().toISOString().slice(0, 10);
-    /* Prefer the exact PostgREST totals; the window counts are only a fallback. */
-    var stat = function (key, fallback) {
-      return (exact[key] != null ? exact[key] : fallback).toLocaleString("en-IN");
+    /* Headline cards show exact lifetime totals only. The loaded window is
+       capped at the latest 1,000 events, so painting its counts (971 views,
+       0 campaigns) as "totals" was the bug — show "…" until totals land. */
+    var stat = function (key) {
+      return exact[key] != null ? exact[key].toLocaleString("en-IN") : "…";
     };
 
-    $("who-count").textContent = stat("events", es.length);
-    $("k-views").textContent = stat("views", pv.length);
-    $("k-today").textContent = stat("today", pv.filter(function (e) { return e.day === today; }).length);
+    $("who-count").textContent = stat("events");
+    $("k-views").textContent = stat("views");
+    $("k-today").textContent = stat("today");
     $("k-uniq").textContent = Object.keys(uniq).length.toLocaleString("en-IN");
-    $("k-bot").textContent = stat("bot", count("telegram_bot_click"));
-    $("k-claims").textContent = stat("claims", count("task_claim"));
-    $("k-camps").textContent = stat("camps", count("campaign_created"));
+    $("k-bot").textContent = stat("bot");
+    $("k-claims").textContent = stat("claims");
+    if (exact.camps == null && !(campRows || []).length) $("k-camps").textContent = "…";
 
     renderErrors(es);
 
@@ -1218,8 +1248,10 @@
     members = rows || [];
     emailToId = {};
     members.forEach(function (m) { if (m.email) emailToId[String(m.email).toLowerCase()] = m.id; });
-    $("k-members").textContent = members.length.toLocaleString("en-IN");
-    $("member-count").textContent = members.length.toLocaleString("en-IN") + (members.length === 1 ? " member" : " members");
+    var memberTotal = exact.members != null ? exact.members : members.length;
+    $("k-members").textContent = memberTotal.toLocaleString("en-IN");
+    $("member-count").textContent = memberTotal.toLocaleString("en-IN") + (memberTotal === 1 ? " member" : " members") +
+      (memberTotal > members.length ? " (" + members.length.toLocaleString("en-IN") + " shown)" : "");
     if (!members.length) {
       body.innerHTML = '<tr><td colspan="7">No registered accounts yet.</td></tr>';
       return;
@@ -1250,7 +1282,9 @@
       } else if (runnerRpcOk === null) {
         runCell = '<td class="num" style="color:var(--ink-mute)">…</td>';
       } else {
-        runCell = '<td class="num" style="color:var(--ink-mute)">—</td>';
+        /* Runner data has loaded and this member has none: a real zero,
+           not a placeholder. */
+        runCell = '<td class="num" style="color:var(--ink-mute)">0 live</td>';
       }
       return '<tr><td><code class="member-id" title="' + esc(rawId) + '">' + esc(accountId) + '</code></td>' +
         '<td class="k">' + esc(member.display_name || "Member") + '</td>' +
@@ -1292,12 +1326,24 @@
 
   function loadTaskRunners() {
     runnerRpcOk = null;
+    var seq = ++runnerSeq;
+    /* Never leave the members table on "…" forever: if the RPC hangs,
+       fall back to campaign-derived counts after 15s. A late RPC success
+       still overrides the fallback. */
+    setTimeout(function () {
+      if (seq === runnerSeq && runnerRpcOk === null) {
+        runnerRpcOk = false;
+        renderRunners();
+      }
+    }, 15000);
     rpc("admin_task_runners").then(function (r) {
+      if (seq !== runnerSeq) return;
       runnerRpcOk = true;
       runnerRows = (r && r.runners) || [];
       lastRunnerTotals = (r && (r.totalCamps != null || r.activeCamps != null)) ? r : null;
       renderRunners();
     }).catch(function () {
+      if (seq !== runnerSeq) return;
       runnerRpcOk = false;
       runnerRows = [];
       lastRunnerTotals = null;
@@ -1315,6 +1361,13 @@
       map = runnerFromCamps();
     }
     runnerMap = map;
+    /* Members table usually paints before runner data arrives and showed
+       "…" in Tasks running forever because nothing repainted it. */
+    if (members.length) renderMembers(members);
+    if (lastRunnerTotals && lastRunnerTotals.totalCamps != null) {
+      exact.camps = Number(lastRunnerTotals.totalCamps);
+      if ($("k-camps")) $("k-camps").textContent = exact.camps.toLocaleString("en-IN");
+    }
 
     var list = Object.keys(map).map(function (k) { return map[k]; });
     var owners = list.filter(function (r) { return Number(r.totalCamps || 0) > 0 || Number(r.postedJobs || 0) > 0; });
@@ -2071,6 +2124,8 @@
        campaigns late aaye to runners table dobara paint karo */
     if (runnerRpcOk === false) renderRunners();
     var n = campRows.length;
+    exact.camps = n;
+    if ($("k-camps")) $("k-camps").textContent = n.toLocaleString("en-IN");
     $("camp-count").textContent = n + (n === 1 ? " campaign" : " campaigns");
     if (!n) {
       $("t-camps").innerHTML = '<tr><td colspan="9" style="color:var(--ink-mute)">No campaigns on the site yet — they will appear here the moment a member creates one.</td></tr>';

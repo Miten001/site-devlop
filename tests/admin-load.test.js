@@ -52,31 +52,32 @@ async function main() {
     assert.match(doc.getElementById("t-members").textContent, /member@example.test/,
       "members should render while events are still in flight");
     assert.equal(doc.getElementById("btn-refresh").disabled, true);
-    assert.equal(countRequests.length, 0, "counts should not compete with initial data requests");
+    assert.equal(countRequests.length, 3, "exact HEAD counts should start immediately, three at a time");
     assert(paths.some((url) => url.includes("select=type,page,vid,day,ts_client,url,label,task_title,task_id,email,user_name")),
       "events should only request columns the admin page uses");
 
     pendingEvents.resolve(json([{ type: "page_view", page: "index.html", vid: "test", day: "2026-10-18",
       ts_client: "2026-10-18T05:00:00Z", email: "member@example.test" }]));
     await tick();
-    assert.equal(doc.getElementById("k-views").textContent, "1");
+    assert.equal(doc.getElementById("k-views").textContent, "…",
+      "headline cards must not paint the capped window count as a total");
     assert.equal(doc.getElementById("btn-refresh").disabled, false,
       "dashboard should be usable before lifetime counts finish");
-    assert.equal(countRequests.length, 2, "exact totals should be limited to two concurrent queries");
+    assert.equal(countRequests.length, 3, "exact totals should be limited to three concurrent queries");
     countRequests[0].resolve({ ok: true, headers: { get: () => "0-0/4321" } });
     await tick();
     assert.equal(doc.getElementById("k-views").textContent, "4,321",
-      "the exact count should replace the window fallback without repainting tables");
-    assert.equal(countRequests.length, 3, "the next count starts when a slot is free");
+      "the exact count should replace the placeholder without repainting tables");
+    assert.equal(countRequests.length, 4, "the next count starts when a slot is free");
     doc.getElementById("btn-refresh").click();
     await tick();
-    assert.equal(countRequests.length, 5, "a new refresh gets its own count queries");
+    assert.equal(countRequests.length, 7, "a new refresh gets its own count queries");
     countRequests[1].resolve({ ok: true, headers: { get: () => "0-0/9999" } });
     countRequests[2].resolve({ ok: true, headers: { get: () => "0-0/9999" } });
     await tick();
     assert.notEqual(doc.getElementById("k-today").textContent, "9,999",
       "slow counts from an older refresh must not overwrite current data");
-    for (let i = 3; i < 10; i++) {
+    for (let i = 3; i < 14; i++) {
       if (countRequests[i]) countRequests[i].resolve({ ok: true, headers: { get: () => "0-0/2" } });
       await tick();
     }
