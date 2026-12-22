@@ -40,6 +40,7 @@
   .verdict.ok  { background: rgba(52,229,165,.1);  border: 1px solid rgba(52,229,165,.4); }
   .verdict.bad { background: rgba(255,93,110,.08); border: 1px solid rgba(255,93,110,.35); }
   a { color: #c4a8ff; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   @media (max-width: 480px) {
     body { padding: 20px 14px; }
     .row { flex-direction: column; }
@@ -52,11 +53,13 @@
   <h1>Admin setup check 🔎</h1>
   <p class="sub">This tests every step of the admin login separately so we can see exactly which one fails.</p>
 
-  <div class="row">
-    <input type="email" id="email" placeholder="admin email" autocomplete="username" />
-    <input type="password" id="pass" placeholder="password" autocomplete="current-password" />
-    <button id="go">Run check</button>
-  </div>
+  <form class="row" id="check-form">
+    <label class="sr-only" for="email">Admin email</label>
+    <input type="email" id="email" placeholder="admin email" autocomplete="username" required />
+    <label class="sr-only" for="pass">Password</label>
+    <input type="password" id="pass" placeholder="password" autocomplete="current-password" required />
+    <button type="submit" id="go">Run check</button>
+  </form>
 
   <div id="out"></div>
 </div>
@@ -68,6 +71,11 @@
   var cfg = window.FF_SUPABASE_CONFIG || null;
   var allow = (window.FF_ADMIN_EMAILS || []).map(function (e) { return String(e).toLowerCase(); });
   var out = document.getElementById("out");
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
 
   function step(cls, title, detail, fix) {
     var d = document.createElement("div");
@@ -98,9 +106,10 @@
     });
   }
 
-  document.getElementById("go").onclick = function () {
+  document.getElementById("check-form").addEventListener("submit", function (e) {
+    e.preventDefault();
     out.innerHTML = "";
-    var btn = this; btn.disabled = true;
+    var btn = document.getElementById("go"); btn.disabled = true;
     var email = document.getElementById("email").value.trim().toLowerCase();
     var pass = document.getElementById("pass").value;
 
@@ -109,7 +118,7 @@
            "Make sure assets/js/supabase-config.js sits next to this page.");
       btn.disabled = false; return;
     }
-    step("pass", "1. Config file loaded", "Project: <code>" + cfg.url + "</code>");
+    step("pass", "1. Config file loaded", "Project: <code>" + esc(cfg.url) + "</code>");
 
     if (!email || !pass) {
       step("warn", "Enter your admin email and password above, then run the check again.");
@@ -126,13 +135,13 @@
           var m = (r.json && (r.json.error_description || r.json.msg || r.json.message)) || ("HTTP " + r.status);
           step("pass", "2. Supabase is reachable", "The server answered.");
           if (/invalid login credentials/i.test(m)) {
-            step("fail", "3. Sign in failed", "Supabase says: <code>" + m + "</code>",
-                 "Either the password is wrong, or no Auth user exists for this email. In Supabase go to <b>Authentication → Users</b> and confirm <code>" + email + "</code> is listed. If not: Add user → Create new user, and tick <b>Auto Confirm User</b>.");
+            step("fail", "3. Sign in failed", "Supabase says: <code>" + esc(m) + "</code>",
+                 "Either the password is wrong, or no Auth user exists for this email. In Supabase go to <b>Authentication → Users</b> and confirm <code>" + esc(email) + "</code> is listed. If not: Add user → Create new user, and tick <b>Auto Confirm User</b>.");
           } else if (/not confirmed|confirm/i.test(m)) {
-            step("fail", "3. Sign in failed — email not confirmed", "Supabase says: <code>" + m + "</code>",
+            step("fail", "3. Sign in failed — email not confirmed", "Supabase says: <code>" + esc(m) + "</code>",
                  "In Authentication → Users, open the user and confirm the email (or recreate with Auto Confirm User ticked).");
           } else {
-            step("fail", "3. Sign in failed", "Supabase says: <code>" + m + "</code>");
+            step("fail", "3. Sign in failed", "Supabase says: <code>" + esc(m) + "</code>");
           }
           verdict("bad", "Login itself is failing, so the admin page can never get past the login screen. Fix the step marked in red above.");
           btn.disabled = false;
@@ -140,14 +149,14 @@
         }
 
         step("pass", "2. Supabase is reachable");
-        step("pass", "3. Password is correct", "Signed in as <code>" + ((r.json.user && r.json.user.email) || email) + "</code>");
+        step("pass", "3. Password is correct", "Signed in as <code>" + esc((r.json.user && r.json.user.email) || email) + "</code>");
 
         var token = r.json.access_token;
         var realEmail = ((r.json.user && r.json.user.email) || email).toLowerCase();
 
         if (allow.length && allow.indexOf(realEmail) === -1) {
           step("fail", "4. Not in the browser allowlist",
-               "<code>" + realEmail + "</code> is not in FF_ADMIN_EMAILS.",
+               "<code>" + esc(realEmail) + "</code> is not in FF_ADMIN_EMAILS.",
                "Add it to <code>window.FF_ADMIN_EMAILS</code> in assets/js/supabase-config.js.");
           verdict("bad", "You can sign in, but the page rejects the account before loading data.");
           btn.disabled = false;
@@ -157,7 +166,7 @@
 
         return req("/rest/v1/admins?select=email", { token: token }).then(function (a) {
           if (a.status === 404 || /does not exist|42P01/i.test(a.text || "")) {
-            step("fail", "5. The admins table does not exist", "Supabase returned: <code>" + (a.text || "").slice(0, 120) + "</code>",
+            step("fail", "5. The admins table does not exist", "Supabase returned: <code>" + esc((a.text || "").slice(0, 120)) + "</code>",
                  "You have not run supabase.sql yet. Open the Supabase SQL editor, paste the whole file, and press Run once.");
             verdict("bad", "Run <code>supabase.sql</code> in full, then check again.");
             btn.disabled = false;
@@ -168,8 +177,8 @@
           } else {
             var list = (a.json || []).map(function (x) { return String(x.email).toLowerCase(); });
             if (list.length && list.indexOf(realEmail) === -1) {
-              step("fail", "5. Your email is not in the admins table", "Found: <code>" + (list.join(", ") || "none") + "</code>",
-                   "Run in the SQL editor: <code>insert into public.admins (email) values ('" + realEmail + "');</code>");
+              step("fail", "5. Your email is not in the admins table", "Found: <code>" + esc(list.join(", ") || "none") + "</code>",
+                   "Run in the SQL editor: <code>insert into public.admins (email) values ('" + esc(realEmail) + "');</code>");
             } else if (!list.length) {
               step("warn", "5. The admins table returned no rows", "Either it is empty, or RLS is hiding it from you.",
                    "If the next step also fails, run supabase.sql again.");
@@ -188,7 +197,7 @@
                    "The admin SELECT policy is missing. Run supabase.sql in full.");
               verdict("bad", "Login works, but row level security blocks the data. Run <code>supabase.sql</code>.");
             } else if (!ev.ok) {
-              step("fail", "6. Reading events failed", "HTTP " + ev.status + " <code>" + (ev.text || "").slice(0, 140) + "</code>");
+              step("fail", "6. Reading events failed", "HTTP " + ev.status + " <code>" + esc((ev.text || "").slice(0, 140)) + "</code>");
               verdict("bad", "Unexpected error — send me this message.");
             } else {
               var n = (ev.json || []).length;
@@ -203,12 +212,12 @@
       .catch(function (e) {
         running.remove();
         var m = (e && e.message) || String(e);
-        step("fail", "2. Cannot reach Supabase", "<code>" + m + "</code>",
+        step("fail", "2. Cannot reach Supabase", "<code>" + esc(m) + "</code>",
              "Usually one of: no internet, an ad blocker or privacy extension blocking the request, or the Supabase project is paused. Check <b>Settings → General</b> in Supabase — free projects pause after inactivity and must be resumed.");
         verdict("bad", "The browser never reached Supabase, so nothing else can be tested.");
         btn.disabled = false;
       });
-  };
+  });
 
   if (allow.length) document.getElementById("email").value = allow[0];
 })();

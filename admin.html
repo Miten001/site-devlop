@@ -20,6 +20,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/style.css?v=2.2" />
 <link rel="stylesheet" href="assets/css/mobile.css?v=1.2" />
+<link rel="stylesheet" href="assets/css/polish.css?v=1.0" />
 <style>
   /* admin-only extras, same FlexFam dark language */
   .admin-shell { max-width: 1140px; margin: 0 auto; }
@@ -219,7 +220,7 @@
     </a>
     <div class="head-actions">
       <a href="index.html" class="btn btn-ghost btn-sm always">← Site</a>
-      <button class="btn btn-ghost btn-sm hidden" id="btn-logout">Logout</button>
+      <button type="button" class="btn btn-ghost btn-sm hidden" id="btn-logout">Logout</button>
     </div>
   </div>
 </header>
@@ -276,11 +277,17 @@
       </div>
     </div>
 
+    <nav class="admin-nav" aria-label="Admin pages">
+      <a href="admin.html" class="active">Analytics</a>
+      <a href="admin-payments.html">Payments &amp; Campaigns</a>
+      <a href="admin-check.html">Setup Check</a>
+      <a href="dashboard.html">User Dashboard</a>
+    </nav>
     <div class="admin-bar">
       <span class="who">Signed in as <b id="who-email">—</b> · <b id="who-count" style="color:var(--cyan)">0</b> events tracked</span>
       <div class="flex" style="display:flex;gap:10px">
-        <button class="btn btn-ghost btn-sm" id="btn-refresh">↻ Refresh</button>
-        <button class="btn btn-primary btn-sm" id="btn-export">⬇ Export JSON</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh">↻ Refresh</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-export">⬇ Export JSON</button>
       </div>
     </div>
 
@@ -483,7 +490,7 @@
         <label for="msg-body">Message</label>
         <textarea id="msg-body" placeholder="Write what your members should see…"></textarea>
       </div>
-      <button class="btn btn-primary btn-sm" id="msg-send">Send message</button>
+      <button type="button" class="btn btn-primary btn-sm" id="msg-send">Send message</button>
 
       <h4 class="pay-sub-head">Message log</h4>
       <div class="msg-modes" style="margin-bottom:12px">
@@ -648,19 +655,19 @@
       </div>
       <div class="row">
         <div class="field">
-          <label id="mm-points-lbl">Coins / points (+/−)</label>
+          <label id="mm-points-lbl" for="mm-points-in">Coins / points (+/−)</label>
           <input type="text" inputmode="numeric" id="mm-points-in" placeholder="e.g. 500 or -200" />
         </div>
         <div class="field">
-          <label id="mm-usdt-lbl">USDT (+/−)</label>
+          <label id="mm-usdt-lbl" for="mm-usdt-in">USDT (+/−)</label>
           <input type="text" inputmode="decimal" id="mm-usdt-in" placeholder="e.g. 10 or -5.50" />
         </div>
       </div>
       <div class="field">
-        <label>Note for the member's log</label>
+        <label for="mm-note-in">Note for the member's log</label>
         <input type="text" id="mm-note-in" placeholder="Reason the member will see, e.g. Bonus for Telegram promo" />
       </div>
-      <button class="btn btn-primary btn-sm" id="mm-apply" style="margin-bottom:12px">Apply &amp; save</button>
+      <button type="button" class="btn btn-primary btn-sm" id="mm-apply" style="margin-bottom:12px">Apply &amp; save</button>
     </div>
 
     <details class="log-details" id="mm-ledger-box">
@@ -769,7 +776,7 @@
         <input type="number" id="ce-limit" min="0" max="100000" step="1" inputmode="numeric" />
       </div>
       <div class="field">
-        <label>Completions so far</label>
+        <label for="ce-done">Completions so far</label>
         <input type="text" id="ce-done" disabled style="opacity:.7" />
       </div>
     </div>
@@ -869,6 +876,14 @@
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
+  }
+  /* Member-supplied links must never become javascript:/data: hrefs in the
+     admin's browser - only http(s) links are clickable. */
+  function safeHttpUrl(u) {
+    try {
+      var parsed = new URL(String(u || ""));
+      return /^https?:$/.test(parsed.protocol) ? parsed.href : "";
+    } catch (e) { return ""; }
   }
   function toast(m, err) {
     var r = document.querySelector(".toast-root");
@@ -1438,10 +1453,10 @@
     body.innerHTML = shown.length ? shown.slice(0, listLimits.proofs).map(function (x) {
       var link = proofCell(x.proof, x.title, proofMeta(x));
       var action = x.status === "pending"
-        ? '<button class="camp-btn ok" data-pok="' + x.kind + ':' + x.id + '">✓ Approve</button> <button class="camp-btn del" data-pno="' + x.kind + ':' + x.id + '">✕ Reject</button>'
+        ? '<button type="button" class="camp-btn ok" data-pok="' + esc(x.kind) + ':' + esc(x.id) + '">✓ Approve</button> <button type="button" class="camp-btn del" data-pno="' + esc(x.kind) + ':' + esc(x.id) + '">✕ Reject</button>'
         : "—";
-      return '<tr><td>' + x.kind + '</td><td>' + esc(x.worker || "Member") + '</td><td>' + esc(x.title || "—") +
-        '</td><td>' + x.reward + '</td><td>' + link + '</td><td>' + esc(x.status) + '</td><td>' + action + '</td></tr>';
+      return '<tr><td>' + esc(x.kind) + '</td><td>' + esc(x.worker || "Member") + '</td><td>' + esc(x.title || "—") +
+        '</td><td>' + esc(x.reward) + '</td><td>' + link + '</td><td>' + esc(x.status) + '</td><td>' + action + '</td></tr>';
     }).join("") : '<tr><td colspan="7">No proofs in this filter.</td></tr>';
     moreControl("t-proofs", "proofs", shown.length, renderProofs);
   }
@@ -1484,7 +1499,7 @@
         "<td>" + (r.kind === "deposit" ? "Deposit" : "Withdrawal") + "</td><td>" + esc(r.network) + "</td>" +
         '<td><span class="mono-cut" title="' + esc(r.txid || r.address) + '">' + esc(r.txid || r.address) + "</span></td>" +
         '<td class="num">' + esc(fmtUsd(r.amount)) + (r.fee ? "<br><span style='font-size:11px;color:var(--ink-mute)'>net " + esc(fmtUsd(r.receive)) + "</span>" : "") + "</td>" +
-        '<td style="white-space:nowrap"><button class="btn btn-primary btn-sm" data-ok="' + esc(r.id) + '">Approve</button> <button class="btn btn-ghost btn-sm" data-no="' + esc(r.id) + '">Reject</button></td></tr>';
+        '<td style="white-space:nowrap"><button type="button" class="btn btn-primary btn-sm" data-ok="' + esc(r.id) + '">Approve</button> <button type="button" class="btn btn-ghost btn-sm" data-no="' + esc(r.id) + '">Reject</button></td></tr>';
     }).join("");
 
     $("a-history").innerHTML = settled.slice(0, listLimits.paymentHistory).map(function (r) {
@@ -1878,7 +1893,7 @@
       }
       return "<tr>" +
         '<td class="k" style="max-width:240px"><b>' + esc(j.title) + "</b>" +
-          (url ? '<a class="camp-url" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + esc(url) + '">' + esc(url) + "</a>" : "") + "</td>" +
+          (safeHttpUrl(url) ? '<a class="camp-url" href="' + esc(safeHttpUrl(url)) + '" target="_blank" rel="noopener" title="' + esc(url) + '">' + esc(url) + "</a>" : "") + "</td>" +
         "<td>" + esc(jobCatName(j.category)) + "</td>" +
         '<td class="num">' + fmtUsd(j.reward) + "</td>" +
         "<td><b>" + esc(j.ownerName || "Member") + '</b><br><span class="camp-sub">' + esc(j.ownerEmail || "") + "</span></td>" +
@@ -2065,10 +2080,10 @@
       var p = campPlatformInfo(c.platform);
       var url = String(c.url || "");
       var mismatch = window.FFCampaignURL && !FFCampaignURL.matches(c.platform, url);
-      var watch = Number(c.watchSecs || 0) > 0 ? "⏱ " + c.watchSecs + "s" : "Proof";
+      var watch = Number(c.watchSecs || 0) > 0 ? "⏱ " + Number(c.watchSecs || 0) + "s" : "Proof";
       return "<tr>" +
         '<td class="k" style="max-width:230px">' + esc(c.title) +
-          (url ? '<a class="camp-url" href="' + esc(url) + '" target="_blank" rel="noopener" title="' + esc(url) + '">' + esc(url) + "</a>" : "") +
+          (safeHttpUrl(url) ? '<a class="camp-url" href="' + esc(safeHttpUrl(url)) + '" target="_blank" rel="noopener" title="' + esc(url) + '">' + esc(url) + "</a>" : "") +
         "</td>" +
         '<td style="white-space:nowrap"><b style="color:' + p.color + '">● ' + esc(p.name) + '</b><br><span class="camp-sub">' + esc(c.action) + "</span>" + (mismatch ? '<br><span class="st-pill st-rejected" title="Warning only: campaign is not automatically blocked">⚠ Platform/link mismatch</span>' : "") + "</td>" +
         '<td class="num">+' + fmtPay(c.payout) + "</td>" +
@@ -2334,7 +2349,7 @@
       });
     });
 
-    $("btn-logout").onclick = function () { saveSession(null); show("login"); };
+    $("btn-logout").onclick = function () { saveSession(null); loadVersion++; $("a-pass").value = ""; $("who-email").textContent = "—"; show("login"); };
     $("btn-refresh").onclick = load;
     [["errors-log-toggle","errors-log-content"],["recent-log-toggle","recent-log-content"]].forEach(function(pair){
       var btn=$(pair[0]), content=$(pair[1]); if(!btn||!content)return;
@@ -2685,7 +2700,13 @@
     };
 
     var stored = loadSession();
-    if (stored && stored.access_token) applySession(stored);
+    if (stored && stored.access_token) {
+      var expMs = stored.expires_at ? Number(stored.expires_at) * 1000 : 0;
+      if (expMs && expMs <= Date.now()) {
+        saveSession(null);
+        toast("Admin session expired - please sign in again.", true);
+      } else applySession(stored);
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
@@ -2698,7 +2719,7 @@ window.addEventListener("DOMContentLoaded", function () {
     var n = document.getElementById("view-nocfg"),
         l = document.getElementById("view-login"),
         d = document.getElementById("view-dash");
-    if (n.classList.contains("hidden") && l.classList.contains("hidden") && d.classList.contains("hidden")) {
+    if (n && l && d && n.classList.contains("hidden") && l.classList.contains("hidden") && d.classList.contains("hidden")) {
       (window.FF_SUPABASE_CONFIG ? l : n).classList.remove("hidden");
     }
   }, 2500);

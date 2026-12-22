@@ -1,0 +1,61 @@
+/* FlexFam polish layer — visual/admin/SEO-safe enhancements only.
+   Loaded last so it refines, never replaces, existing styles/logic. */
+:root{--ff-glow:0 18px 50px rgba(124,92,255,.28);--ff-ring:0 0 0 3px rgba(34,211,238,.35)}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:rgba(255,78,205,.35)}
+:focus-visible{outline:none;box-shadow:var(--ff-ring);border-radius:10px}
+
+/* Homepage hero: richer depth + clearer CTA hierarchy */
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -10% -45% -10%;height:60%;pointer-events:none;
+  background:radial-gradient(50% 100% at 50% 100%,rgba(124,92,255,.35),transparent 70%)}
+.hero h1{letter-spacing:-.02em;line-height:1.04}
+.hero .sub{max-width:56ch}
+.hero-cta .btn{transition:transform .18s ease,box-shadow .18s ease}
+.hero-cta .btn:hover{transform:translateY(-2px);box-shadow:var(--ff-glow)}
+.btn-hot{background-image:linear-gradient(135deg,#ff4ecd,#7c5cff 55%,#22d3ee);background-size:160% 160%}
+.btn-hot:hover{background-position:90% 50%}
+.eyebrow{backdrop-filter:blur(8px)}
+.mt-row li{transition:transform .15s ease}
+.mt-row li:hover{transform:translateY(-1px)}
+
+/* Cards: gentle lift, consistent radius/shadow */
+.pf-card,.how-card,.price-card,.t-card,.stat-card,.hero-card{
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.pf-card:hover,.how-card:hover,.price-card:hover,.t-card:hover,.stat-card:hover{
+  transform:translateY(-4px);box-shadow:var(--ff-glow)}
+.price-card.popular,.price-card.featured{box-shadow:var(--ff-glow)}
+.section-head h2{letter-spacing:-.015em}
+img{max-width:100%;height:auto}
+
+/* Header: clearer sticky glass bar */
+.site-head{backdrop-filter:blur(14px) saturate(1.3)}
+.nav-links a{transition:color .15s ease,background .15s ease;border-radius:999px}
+.nav-links a:hover{background:rgba(255,255,255,.07)}
+
+/* Admin: readability, sticky table heads, zebra rows, nav pills */
+.admin-shell .panel,.admin-shell .card{border-radius:18px}
+.admin-grid>*{transition:transform .15s ease,box-shadow .15s ease}
+.admin-grid>*:hover{transform:translateY(-2px);box-shadow:var(--ff-glow)}
+.ff-table thead th{position:sticky;top:0;background:rgba(13,16,32,.92);backdrop-filter:blur(6px);z-index:2}
+.ff-table tbody tr:nth-child(even){background:rgba(255,255,255,.025)}
+.ff-table tbody tr:hover{background:rgba(124,92,255,.08)}
+.admin-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.admin-nav a{padding:8px 14px;border-radius:999px;border:1px solid var(--line,rgba(255,255,255,.14));
+  color:var(--ink-dim,#c9cdf5);text-decoration:none;font-size:13px;font-weight:700;transition:all .15s ease}
+.admin-nav a:hover{color:#fff;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}
+.admin-nav a.active{background-image:linear-gradient(135deg,#ff4ecd,#7c5cff);color:#fff;border-color:transparent}
+input,select,textarea{font:inherit}
+.table-responsive,.member-table-wrap{scrollbar-width:thin}
+
+/* Mobile comfort */
+@media (max-width:680px){
+  .hero-cta{flex-direction:column;align-items:stretch}
+  .hero-cta .btn{justify-content:center;width:100%}
+  .admin-nav a{flex:1;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation-duration:.01ms!important}
+}
