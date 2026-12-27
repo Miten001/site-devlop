@@ -183,3 +183,11 @@ body.public-home{background:#f4f7f5!important;color:#173b28!important}
 .public-home .hero h1 .grad-text{color:#16a34a!important;-webkit-text-fill-color:#16a34a!important;background:none!important}
 .public-home h1,.public-home h2,.public-home h3,.public-home h4,.public-home h5{color:#14532d!important}
 .public-home p,.public-home li,.public-home small,.public-home .lbl{color:#334155!important}
+
+/* CTA green box: white readable text (screenshot fix 28 Dec) */
+.public-home .cta-band,.public-home .final-cta,.public-home .cta-card{color:#fff!important}
+.public-home .cta-band h2,.public-home .final-cta h2,.public-home .cta-card h2{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.public-home .cta-band p,.public-home .final-cta p,.public-home .cta-card p,.public-home .cta-band small,.public-home .final-cta small{color:#dcfce7!important}
+.public-home .cta-box h2{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.public-home .cta-box h2 .grad-text{color:#fde68a!important;-webkit-text-fill-color:#fde68a!important}
+.public-home .cta-box p,.public-home .cta-box .cta-note{color:#dcfce7!important}
