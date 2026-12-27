@@ -1,4 +1,4 @@
-.crypto-bg{position:absolute;inset:0;height:100%;overflow:hidden;pointer-events:none;z-index:9999}
+.crypto-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9999}
 body{position:relative}
 .crypto-bg .coin{position:absolute;font-size:26px;font-weight:900;width:auto;height:auto;line-height:1;text-align:center;background:none!important;border:none!important;box-shadow:none!important;opacity:.85;animation:ffRunCoin 11s ease-in-out infinite}
 .crypto-bg .coin-btc{color:#f7931a}
