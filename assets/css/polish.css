@@ -172,3 +172,8 @@ body.public-home{background:#f4f7f5!important;color:#173b28!important}
 @media(max-width:640px){.crypto-bg .coin{font-size:16px;width:28px;height:28px;line-height:28px;opacity:.4}.hero h1{font-size:clamp(2rem,10vw,2.8rem)}.hero-cta .btn{width:100%;justify-content:center}.mt-row{flex-wrap:wrap}}
 .crypto-bg .coin{animation-name:ffRunCoin;opacity:.55}
 @keyframes ffRunCoin{0%{transform:translate(0,0) rotateY(0)}25%{transform:translate(46px,-34px) rotateY(180deg)}50%{transform:translate(-30px,-64px) rotateY(360deg)}75%{transform:translate(-52px,-18px) rotateY(540deg)}100%{transform:translate(0,0) rotateY(720deg)}}
+
+/* Real logo colours (28 Dec) */
+.crypto-bg .coin{opacity:.85;font-weight:800;color:#fff!important;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.45)}
+.crypto-bg .coin-btc{background:radial-gradient(circle at 32% 28%,#ffb347,#f7931a 62%,#d97706)!important;border:2px solid #f7931a}
+.crypto-bg .coin-usdt{background:radial-gradient(circle at 32% 28%,#4ade80,#16a34a 62%,#14532d)!important;border:2px solid #16a34a}
