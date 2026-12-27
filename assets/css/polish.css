@@ -193,3 +193,5 @@ body.public-home{background:#f4f7f5!important;color:#173b28!important}
 .public-home .cta-box p,.public-home .cta-box .cta-note{color:#dcfce7!important}
 
 .crypto-bg{z-index:9999!important}
+
+.crypto-bg{display:block!important;z-index:9999!important}
