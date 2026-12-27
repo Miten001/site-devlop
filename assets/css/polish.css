@@ -68,3 +68,18 @@ input,select,textarea{font:inherit}
 .stat-card .num{text-shadow:0 0 26px rgba(255,183,77,.35)}
 .site-head{backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,215,106,.16)}
 .logo b{background:linear-gradient(92deg,#ffd76a,#ff5e7e);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* 3D premium frontend (28 Dec) */
+.hero{perspective:1200px}
+.hero-visual{transform-style:preserve-3d}
+.hero-card{transform:rotateY(-8deg) rotateX(4deg);transform-style:preserve-3d;transition:transform .35s ease;box-shadow:34px 44px 80px rgba(0,0,0,.55),-12px -12px 44px rgba(255,183,77,.14),inset 0 1px 0 rgba(255,255,255,.2);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 55%,rgba(168,85,247,.12))}
+.hero-card:hover{transform:rotateY(0) rotateX(0) translateY(-6px)}
+.hero-card>*{transform:translateZ(34px)}
+.stat-card,.price-card{transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s ease;border-radius:22px;background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.02) 60%)}
+.stat-card:hover,.price-card:hover{transform:translateY(-8px) rotateX(6deg);box-shadow:0 34px 64px rgba(0,0,0,.5),0 0 0 1px rgba(255,215,106,.35),0 18px 44px rgba(255,94,126,.22)}
+.btn-hot{transform:translateZ(0);box-shadow:0 6px 0 #b83a5e,0 18px 38px rgba(255,94,126,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-hot:active{transform:translateY(4px);box-shadow:0 2px 0 #b83a5e,0 10px 24px rgba(255,94,126,.4)}
+.coin{filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));animation:ffFloat 6s ease-in-out infinite}
+@keyframes ffFloat{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-22px) rotateY(180deg)}}
+.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.02em}
+@media (prefers-reduced-motion:reduce){.coin{animation:none}.hero-card{transform:none}}
