@@ -83,3 +83,15 @@ input,select,textarea{font:inherit}
 @keyframes ffFloat{0%,100%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-22px) rotateY(180deg)}}
 .hero h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04;letter-spacing:-.02em}
 @media (prefers-reduced-motion:reduce){.coin{animation:none}.hero-card{transform:none}}
+
+/* Fix clipping + unique eye-catching (28 Dec) */
+.hero h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#fff;filter:none;padding-bottom:.14em;overflow:visible}
+.hero h1 .grad-text{background:linear-gradient(92deg,#ffd76a,#ff5e7e,#a855f7,#22d3ee,#ffd76a);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ffShine 5s linear infinite;padding-bottom:.12em}
+@keyframes ffShine{to{background-position:220% 0}}
+.hero,.hero-grid,.hero-visual{overflow:visible}
+.hero-card{margin:18px 10px}
+.eyebrow{box-shadow:0 0 0 1px rgba(255,215,106,.4),0 10px 30px rgba(255,183,77,.18)}
+.club-kicker{letter-spacing:.34em;color:#ffd76a;text-shadow:0 0 22px rgba(255,183,77,.55)}
+.hero-cta .btn-hot{font-size:1.08rem;padding:18px 34px;border-radius:999px}
+.avatars span{box-shadow:0 8px 20px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.5)}
+@media(max-width:640px){.hero-card{transform:none;margin:14px 2px}.hero h1{font-size:clamp(2.3rem,11vw,3.2rem)}}
