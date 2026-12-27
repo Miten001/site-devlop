@@ -131,3 +131,31 @@ body.public-home{background:#070a18!important;color:#eef2ff!important}
 .public-home .m-item{color:#eef2ff}
 .public-home .live-n,.public-home .stars b,.public-home .ht-text{color:#fff!important}
 .public-home .ht-text small{color:#c3cbe6!important}
+
+/* TimeBucks-style theme (28 Dec): clean white + green earn-money look */
+body.public-home{background:#f4f7f5!important;color:#173b28!important}
+.public-home .site-head{background:#fff!important;border-bottom:2px solid #16a34a;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.public-home .logo,.public-home .nav-links a{color:#14532d!important}
+.public-home .hero{background:linear-gradient(180deg,#e8f7ee,#f4f7f5)!important;text-align:center;padding:56px 0 36px}
+.public-home .hero h1{color:#14532d!important}
+.public-home .hero h1 .grad-text{background:linear-gradient(92deg,#16a34a,#22c55e,#15803d)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;animation:none}
+.public-home .club-outline{color:#16a34a!important;-webkit-text-stroke:0}
+.public-home .hero .sub,.public-home p{color:#3f5748!important}
+.public-home .sub b{color:#15803d}
+.public-home .club-kicker{color:#15803d;text-shadow:none}
+.public-home .eyebrow{background:#dcfce7!important;color:#14532d!important;border:1px solid #86efac}
+.public-home .live-n{color:#14532d!important}
+.public-home .btn-hot{background:linear-gradient(180deg,#22c55e,#16a34a)!important;box-shadow:0 6px 0 #14532d,0 16px 32px rgba(22,163,74,.35)!important;color:#fff!important;border-radius:12px}
+.public-home .btn-ghost{background:#fff!important;color:#14532d!important;border:2px solid #16a34a}
+.public-home .hero-card,.public-home .stat-card,.public-home .price-card{background:#fff!important;border:1px solid #d7e8dc!important;color:#173b28!important;box-shadow:0 14px 36px rgba(20,83,45,.12)!important;border-radius:18px}
+.public-home .hero-card h4,.public-home .hero-card h5,.public-home section h2,.public-home section h3{color:#14532d!important}
+.public-home .hero-card p,.public-home .stat-card .lbl{color:#5b7264!important}
+.public-home .hero-visual::before{display:none}
+.public-home .float-chip,.public-home .payout-feed{background:#fff!important;color:#14532d!important;border:1px solid #bbf7d0;box-shadow:0 12px 28px rgba(20,83,45,.14)}
+.public-home .float-chip small{color:#16a34a}
+.public-home .mt-row li{background:#dcfce7;color:#14532d;border-radius:999px;padding:7px 14px;font-weight:600}
+.public-home .ht-text,.public-home .stars b{color:#14532d!important}
+.public-home .ht-text small{color:#5b7264!important}
+.public-home .marquee-wrap{background:#fff;border:1px solid #d7e8dc}
+.public-home .m-item{color:#14532d}
+.public-home .coin{opacity:.25}
