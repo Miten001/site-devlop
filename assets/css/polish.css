@@ -110,3 +110,22 @@ input,select,textarea{font:inherit}
 .float-chip{box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .marquee-wrap{margin-top:44px;border:1px solid rgba(255,215,106,.2);border-radius:999px;backdrop-filter:blur(12px)}
 .stats-band{padding:26px 0}
+
+/* FULL DARK LAYOUT redesign (28 Dec) - white text readable */
+body.public-home{background:#070a18!important;color:#eef2ff!important}
+.public-home .site-head{background:rgba(7,10,24,.82)!important;border-bottom:1px solid rgba(255,215,106,.18)}
+.public-home .logo,.public-home .nav-links a{color:#eef2ff!important}
+.public-home .hero h1{color:#fff!important}
+.public-home .hero .sub,.public-home p{color:#c3cbE6}
+.public-home .sub b{color:#ffd76a}
+.public-home .mt-row li{color:#dbe4ff}
+.public-home .hero-card,.public-home .stat-card,.public-home .price-card{background:linear-gradient(150deg,rgba(255,255,255,.1),rgba(255,255,255,.03))!important;border:1px solid rgba(255,215,106,.25)!important;color:#eef2ff!important}
+.public-home .hero-card h4,.public-home .hero-card h5,.public-home .stat-card .lbl{color:#fff!important}
+.public-home .hero-card p{color:#aeb9d9!important}
+.public-home .float-chip,.public-home .payout-feed{background:rgba(16,20,42,.92)!important;color:#fff!important;border:1px solid rgba(255,255,255,.14)}
+.public-home .float-chip small{color:#ffd76a}
+.public-home .btn-ghost{background:rgba(255,255,255,.06)!important;color:#fff!important;border:1px solid rgba(255,255,255,.25)}
+.public-home section h2,.public-home section h3{color:#fff}
+.public-home .eyebrow{background:rgba(255,215,106,.12)!important;color:#ffd76a!important;border:1px solid rgba(255,215,106,.4)}
+.public-home .marquee-wrap{background:rgba(255,255,255,.04)}
+.public-home .m-item{color:#eef2ff}
