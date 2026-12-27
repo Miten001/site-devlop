@@ -129,3 +129,5 @@ body.public-home{background:#070a18!important;color:#eef2ff!important}
 .public-home .eyebrow{background:rgba(255,215,106,.12)!important;color:#ffd76a!important;border:1px solid rgba(255,215,106,.4)}
 .public-home .marquee-wrap{background:rgba(255,255,255,.04)}
 .public-home .m-item{color:#eef2ff}
+.public-home .live-n,.public-home .stars b,.public-home .ht-text{color:#fff!important}
+.public-home .ht-text small{color:#c3cbe6!important}
