@@ -177,3 +177,9 @@ body.public-home{background:#f4f7f5!important;color:#173b28!important}
 .crypto-bg .coin{opacity:.85;font-weight:800;color:#fff!important;box-shadow:0 10px 22px rgba(0,0,0,.22),inset 0 2px 0 rgba(255,255,255,.45)}
 .crypto-bg .coin-btc{background:radial-gradient(circle at 32% 28%,#ffb347,#f7931a 62%,#d97706)!important;border:2px solid #f7931a}
 .crypto-bg .coin-usdt{background:radial-gradient(circle at 32% 28%,#4ade80,#16a34a 62%,#14532d)!important;border:2px solid #16a34a}
+
+/* Force readable text colours everywhere on homepage (28 Dec) */
+.public-home .hero h1,.public-home .hero h1 span{color:#14532d!important;-webkit-text-fill-color:#14532d!important}
+.public-home .hero h1 .grad-text{color:#16a34a!important;-webkit-text-fill-color:#16a34a!important;background:none!important}
+.public-home h1,.public-home h2,.public-home h3,.public-home h4,.public-home h5{color:#14532d!important}
+.public-home p,.public-home li,.public-home small,.public-home .lbl{color:#334155!important}
