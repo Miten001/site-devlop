@@ -1,0 +1,6 @@
+.crypto-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.crypto-bg .coin{position:absolute;font-size:20px;font-weight:800;width:36px;height:36px;line-height:36px;text-align:center;border-radius:50%;color:#fff;opacity:.8;box-shadow:0 10px 22px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.45);animation:ffRunCoin 11s linear infinite}
+.crypto-bg .coin-btc{background:radial-gradient(circle at 32% 28%,#ffb347,#f7931a 62%,#d97706);border:2px solid #f7931a}
+.crypto-bg .coin-usdt{background:radial-gradient(circle at 32% 28%,#4ade80,#16a34a 62%,#14532d);border:2px solid #16a34a}
+@keyframes ffRunCoin{0%{transform:translate(0,0) rotateY(0)}25%{transform:translate(46px,-34px) rotateY(180deg)}50%{transform:translate(-30px,-64px) rotateY(360deg)}75%{transform:translate(-52px,-18px) rotateY(540deg)}100%{transform:translate(0,0) rotateY(720deg)}}
+@media(max-width:640px){.crypto-bg .coin{font-size:15px;width:27px;height:27px;line-height:27px;opacity:.65}}
