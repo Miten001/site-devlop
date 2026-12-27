@@ -170,3 +170,5 @@ body.public-home{background:#f4f7f5!important;color:#173b28!important}
 @keyframes ffSpinCoin{0%{transform:translateY(0) rotateY(0)}50%{transform:translateY(-26px) rotateY(180deg)}100%{transform:translateY(0) rotateY(360deg)}}
 .c1{left:6%;top:18%}.c2{left:14%;top:64%;animation-delay:1s}.c3{right:8%;top:22%;animation-delay:2s}.c4{right:16%;top:70%;animation-delay:.5s}.c5{left:45%;top:10%;animation-delay:3s}.c6{right:42%;top:82%;animation-delay:1.5s}
 @media(max-width:640px){.crypto-bg .coin{font-size:16px;width:28px;height:28px;line-height:28px;opacity:.4}.hero h1{font-size:clamp(2rem,10vw,2.8rem)}.hero-cta .btn{width:100%;justify-content:center}.mt-row{flex-wrap:wrap}}
+.crypto-bg .coin{animation-name:ffRunCoin;opacity:.55}
+@keyframes ffRunCoin{0%{transform:translate(0,0) rotateY(0)}25%{transform:translate(46px,-34px) rotateY(180deg)}50%{transform:translate(-30px,-64px) rotateY(360deg)}75%{transform:translate(-52px,-18px) rotateY(540deg)}100%{transform:translate(0,0) rotateY(720deg)}}
