@@ -195,3 +195,8 @@ body.public-home{background:#f4f7f5!important;color:#173b28!important}
 .crypto-bg{z-index:9999!important}
 
 .crypto-bg{display:block!important;z-index:9999!important}
+
+.crypto-bg{position:absolute!important;display:block!important;z-index:9999!important}
+.crypto-bg .coin{background:none!important;border:none!important;box-shadow:none!important}
+.crypto-bg .coin-btc{color:#f7931a!important}
+.crypto-bg .coin-usdt{color:#16a34a!important}
