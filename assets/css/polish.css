@@ -59,3 +59,12 @@ input,select,textarea{font:inherit}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation-duration:.01ms!important}
 }
+
+/* Rich premium frontend (27 Dec) */
+.hero h1{background:linear-gradient(92deg,#fff 10%,#ffd76a 45%,#ff9d5c 70%,#c084fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 24px rgba(255,183,77,.25))}
+.btn-hot{background:linear-gradient(92deg,#ffb347,#ff5e7e 55%,#a855f7);border:none;box-shadow:0 10px 34px rgba(255,94,126,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s ease,box-shadow .18s ease}
+.btn-hot:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 44px rgba(255,94,126,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+.hero-card,.stat-card,.price-card{backdrop-filter:blur(14px);border:1px solid rgba(255,215,106,.22);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.stat-card .num{text-shadow:0 0 26px rgba(255,183,77,.35)}
+.site-head{backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,215,106,.16)}
+.logo b{background:linear-gradient(92deg,#ffd76a,#ff5e7e);-webkit-background-clip:text;background-clip:text;color:transparent}
