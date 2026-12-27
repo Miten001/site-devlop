@@ -1,4 +1,4 @@
-.crypto-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.crypto-bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
 .crypto-bg .coin{position:absolute;font-size:20px;font-weight:800;width:36px;height:36px;line-height:36px;text-align:center;border-radius:50%;color:#fff;opacity:.8;box-shadow:0 10px 22px rgba(0,0,0,.2),inset 0 2px 0 rgba(255,255,255,.45);animation:ffRunCoin 11s linear infinite}
 .crypto-bg .coin-btc{background:radial-gradient(circle at 32% 28%,#ffb347,#f7931a 62%,#d97706);border:2px solid #f7931a}
 .crypto-bg .coin-usdt{background:radial-gradient(circle at 32% 28%,#4ade80,#16a34a 62%,#14532d);border:2px solid #16a34a}
