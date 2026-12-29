@@ -246,6 +246,38 @@ body.nv .mobile-nav a.active { color: var(--nv-gold); }
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(242,243,255,0.75);
 }
+/* Pretty italic-serif accent word ("every day.") with a gradient underline */
+.nv-accent-it {
+  position: relative;
+  display: inline-block;
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.06em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  padding: 0 0.06em 0.14em;
+  background: linear-gradient(92deg, #FFC24D, #FF7A59 40%, #FF5C7A 75%, #FF7A59);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: nv-accentshine 5s linear infinite;
+}
+.nv-accent-it::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 6%;
+  bottom: 0.05em;
+  height: 0.1em;
+  border-radius: 99px;
+  background: linear-gradient(92deg, #FFC24D, #FF7A59 55%, #FF5C7A);
+  opacity: 0.9;
+}
+@keyframes nv-accentshine {
+  to { background-position: 200% center; }
+}
 #rw { transition: opacity .3s ease, transform .3s ease; display: inline-block; }
 #rw.out { opacity: 0; transform: translateY(10px); }
 .nv-sub { margin-top: 22px; font-size: 17.5px; line-height: 1.65; max-width: 560px; }
