@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="assets/css/style.css?v=2.2" />
 <link rel="stylesheet" href="assets/css/mobile.css?v=1.2" />
 <link rel="stylesheet" href="assets/css/sponsor-banner.css?v=3.0" />
-<link rel="stylesheet" href="assets/css/ff-v3.css?v=2.1" />
+<link rel="stylesheet" href="assets/css/ff-v3.css?v=2.2" />
 <link rel="canonical" href="https://miten001.github.io/site-devlop/" />
 <meta property="og:url" content="https://miten001.github.io/site-devlop/" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://miten001.github.io/site-devlop/#organization", "name": "FlexFam", "url": "https://miten001.github.io/site-devlop/", "logo": "https://miten001.github.io/site-devlop/assets/favicon.svg"}, {"@type": "WebSite", "@id": "https://miten001.github.io/site-devlop/#website", "name": "FlexFam", "url": "https://miten001.github.io/site-devlop/", "publisher": {"@id": "https://miten001.github.io/site-devlop/#organization"}}]}</script>
@@ -121,13 +121,19 @@
     <div class="nv-phone-wrap">
       <span class="nv-coin-float nv-coin-usdt" style="width:52px;height:52px;font-size:22px;top:-22px;right:16%" aria-hidden="true">₮</span>
       <span class="nv-coin-float nv-coin-btc" style="width:40px;height:40px;font-size:17px;bottom:24%;left:-26px;animation-delay:1.8s" aria-hidden="true">₿</span>
+      <span class="nv-coin-float nv-coin-dollar" style="width:44px;height:44px;font-size:20px;top:36%;left:-32px;animation-delay:.7s" aria-hidden="true">$</span>
+      <span class="nv-coin-float nv-coin-dollar rose" style="width:36px;height:36px;font-size:16px;top:-16px;left:36%;animation-delay:1.5s" aria-hidden="true">$</span>
+      <span class="nv-coin-float nv-coin-dollar" style="width:30px;height:30px;font-size:14px;bottom:5%;right:-16px;animation-delay:2.3s" aria-hidden="true">$</span>
+      <span class="nv-spark" style="top:4%;right:26%" aria-hidden="true">✦</span>
+      <span class="nv-spark" style="top:58%;left:-14px;font-size:14px;animation-delay:.9s" aria-hidden="true">✦</span>
+      <span class="nv-spark" style="bottom:14%;right:-8px;font-size:22px;animation-delay:1.7s" aria-hidden="true">✦</span>
       <div class="nv-phone-glow" aria-hidden="true"></div>
       <div class="nv-phone" data-tilt>
         <div class="nv-phone-top">
           <span class="lbl">FlexFam Wallet</span>
           <span class="nv-up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg> +18.2% today</span>
         </div>
-        <div class="nv-balance"><span class="amt">12.50</span><span class="cur">USDT</span></div>
+        <div class="nv-balance"><span class="amt" id="heroBalance">$12.50</span><span class="cur">USDT</span></div>
         <div class="nv-bars" aria-hidden="true">
           <i style="height:38%;animation-delay:0s"></i><i style="height:58%;animation-delay:.2s"></i><i style="height:44%;animation-delay:.4s"></i><i style="height:70%;animation-delay:.6s"></i><i style="height:56%;animation-delay:.8s"></i><i style="height:84%;animation-delay:1s"></i><i style="height:66%;animation-delay:1.2s"></i><i style="height:96%;animation-delay:1.4s"></i>
         </div>
@@ -526,6 +532,20 @@
         n += 1 + Math.floor(Math.random() * 3);
         lc.textContent = n.toLocaleString("en-US");
       }, 3600);
+    }
+
+    /* hero balance count-up */
+    var hb = document.getElementById("heroBalance");
+    if (hb && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var hbTarget = 12.50, hbT0 = null;
+      var hbStep = function (ts) {
+        if (!hbT0) hbT0 = ts;
+        var p = Math.min((ts - hbT0) / 1600, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        hb.textContent = "$" + (hbTarget * eased).toFixed(2);
+        if (p < 1) requestAnimationFrame(hbStep);
+      };
+      requestAnimationFrame(hbStep);
     }
 
     /* cycling payout proof feed */
