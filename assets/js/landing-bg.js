@@ -33,13 +33,13 @@
   var comet = null, cometAt = 3.5, T = 0, last = 0;
 
   var ORB_COLORS = [
-    [184, 240, 78],  /* volt lime     */
-    [61, 220, 132],  /* mint green    */
-    [56, 225, 255],  /* cyan          */
-    [139, 124, 255], /* violet        */
-    [255, 122, 89],  /* coral         */
-    [168, 230, 58],  /* electric lime */
-    [47, 191, 255]   /* sky blue      */
+    [255, 194, 77],  /* champagne gold */
+    [255, 122, 89],  /* peach coral    */
+    [255, 92, 122],  /* rose pink      */
+    [168, 111, 214], /* soft lavender  */
+    [255, 138, 92],  /* sunset peach   */
+    [255, 143, 171], /* blush pink     */
+    [214, 164, 110]  /* antique gold   */
   ];
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
