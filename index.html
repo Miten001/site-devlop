@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#0d1020" />
+<meta name="theme-color" content="#06060f" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<title>FlexFam — Community Tasks, Points & Creator Campaigns</title>
-<meta name="description" content="Explore FlexFam community tasks and creator campaigns. Learn how points, screenshot-reviewed jobs and wallet requests work before getting started." />
+<title>FlexFam — Turn Scrolling Into USDT Earnings &amp; Growth</title>
+<meta name="description" content="Join FlexFam free: claim 25 bonus points, complete tiny social tasks on 9 platforms, mine with a free cloud rig and withdraw real USDT from just $10." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="FlexFam" />
-<meta property="og:title" content="FlexFam — Community Tasks, Points & Creator Campaigns" />
-<meta property="og:description" content="Explore FlexFam community tasks and creator campaigns. Learn how points, screenshot-reviewed jobs and wallet requests work before getting started." />
+<meta property="og:title" content="FlexFam — Turn Scrolling Into USDT Earnings &amp; Growth" />
+<meta property="og:description" content="Join FlexFam free: claim 25 bonus points, finish tiny social tasks, mine with a free cloud rig and withdraw real USDT from $10." />
 <meta property="og:image" content="https://miten001.github.io/site-devlop/assets/img/ads/flexfam-og-1200x630.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -19,674 +19,486 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/style.css?v=2.2" />
 <link rel="stylesheet" href="assets/css/mobile.css?v=1.2" />
-<link rel="stylesheet" href="assets/css/landing.css?v=1.0" />
-<link rel="stylesheet" href="assets/css/public-theme.css?v=2.0" />
 <link rel="stylesheet" href="assets/css/sponsor-banner.css?v=3.0" />
+<link rel="stylesheet" href="assets/css/ff-v3.css?v=1.0" />
 <link rel="canonical" href="https://miten001.github.io/site-devlop/" />
 <meta property="og:url" content="https://miten001.github.io/site-devlop/" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://miten001.github.io/site-devlop/#organization", "name": "FlexFam", "url": "https://miten001.github.io/site-devlop/", "logo": "https://miten001.github.io/site-devlop/assets/favicon.svg"}, {"@type": "WebSite", "@id": "https://miten001.github.io/site-devlop/#website", "name": "FlexFam", "url": "https://miten001.github.io/site-devlop/", "publisher": {"@id": "https://miten001.github.io/site-devlop/#organization"}}]}</script>
 </head>
-<body class="public-home">
+<body class="nv">
 
-<!-- living video-style background (drifting glow, floating coins, sparkles, comets) -->
 <canvas id="bgMotion" aria-hidden="true"></canvas>
+<div class="nv-glowbg" aria-hidden="true"></div>
+<div class="nv-gridbg" aria-hidden="true"></div>
 
-<div class="aurora"><span></span><span></span><span></span></div>
-
-<!-- Floating crypto background (USDT / BTC) -->
-<div class="crypto-bg" aria-hidden="true">
-  <span class="coin coin-usdt c1">₮</span>
-  <span class="coin coin-btc c2">₿</span>
-  <span class="coin coin-usdt c3">₮</span>
-  <span class="coin coin-btc c4">₿</span>
-  <span class="coin coin-usdt c5">₮</span>
-  <span class="coin coin-btc c6">₿</span>
-</div>
+<div class="nv-announce">New members get +25 bonus points + a free 30 GH/s mining rig — <a href="signup.html">claim yours free</a></div>
 
 <!-- ================= HEADER ================= -->
-<header class="site-head">
-  <div class="container bar">
-    <a class="logo" href="index.html"><span data-brand></span>Flex<b>Fam</b></a>
-    <ul class="nav-links">
-      <li><a href="index.html" class="active">Home</a></li>
-      <li><a href="#usdt">Earn USDT</a></li>
-      <li><a href="#mining">Mining</a></li>
-      <li><a href="#platforms">Platforms</a></li>
-      <li><a href="ads.html">Banners</a></li>
-      <li><a href="#how">How it Works</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li data-user-only class="hidden"><a href="mining.html">Mining</a></li>
-      <li data-user-only class="hidden"><a href="wallet.html">Wallet</a></li>
-      <li><a href="earn.html">Earn Points</a></li>
-      <li data-user-only class="hidden"><a href="tasks.html">Task Market</a></li>
-      <li><a href="add.html">Add Page</a></li>
-      <li data-user-only class="hidden"><a href="refer.html">Refer &amp; Earn</a></li>
-    </ul>
-    <div class="head-actions">
-      <a href="login.html" class="btn btn-ghost btn-sm" data-guest-only>Login</a>
-      <a href="signup.html" class="btn btn-hot btn-sm always" data-guest-only>Join Free</a>
-      <a href="earn.html" class="credit-chip btn-sm hidden" data-user-only style="padding:8px 14px"><span data-coin></span><span data-credits>0</span></a>
-      <a href="dashboard.html" class="btn btn-primary btn-sm always hidden" data-user-only>Dashboard</a>
+<header class="site-head nv-head">
+  <div class="nv-wrap nv-bar">
+    <a class="nv-logo" href="index.html" aria-label="FlexFam home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lgm" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#B8F04E"/><stop offset=".55" stop-color="#3DDC84"/><stop offset="1" stop-color="#38E1FF"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgm)"/><path d="M26 7L12.5 27.5H22L19.5 41 35.5 19.5H25.5L26 7z" fill="#0A1606"/></svg>
+      Flex<span class="nv-logo-fam">Fam</span>
+    </a>
+    <nav class="nv-nav" aria-label="Primary">
+      <a href="earn.html">Earn Points</a>
+      <a href="tasks.html">Task Market</a>
+      <a href="mining.html">Cloud Mining</a>
+      <a href="rewards.html">Rewards</a>
+      <a href="#platforms">Platforms</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <div class="nv-head-actions">
+      <a href="login.html" class="nv-btn nv-btn-ghost nv-btn-sm" data-guest-only>Log in</a>
+      <a href="signup.html" class="nv-btn nv-btn-cta nv-btn-sm" data-guest-only>Join Free</a>
+      <a href="wallet.html" class="credit-chip hidden" data-user-only><span data-coin></span><span data-credits>0</span></a>
+      <a href="dashboard.html" class="nv-btn nv-btn-cta nv-btn-sm hidden" data-user-only>Dashboard</a>
       <button class="burger" aria-label="Menu"><i></i><i></i><i></i></button>
     </div>
   </div>
 </header>
 
-<nav class="mobile-nav">
+<nav class="mobile-nav" aria-label="Mobile">
   <a href="index.html" class="active">Home</a>
-  <a href="index.html#usdt">Earn USDT</a>
-  <a href="index.html#mining">Cloud Mining</a>
-  <a href="mining.html" data-user-only class="hidden">Cloud Mining</a>
-  <a href="wallet.html" data-user-only class="hidden">Wallet</a>
-  <a href="index.html#platforms">Platforms</a>
-  <a href="ads.html">Banners</a>
-  <a href="index.html#how">How it Works</a>
-  <a href="index.html#pricing">Pricing</a>
   <a href="earn.html">Earn Points</a>
-  <a href="tasks.html" data-user-only class="hidden">Task Market</a>
-  <a href="add.html">Add Page</a>
+  <a href="tasks.html">Task Market</a>
+  <a href="mining.html">Cloud Mining</a>
+  <a href="wallet.html">Wallet</a>
+  <a href="rewards.html">Rewards</a>
+  <a href="#platforms">Platforms</a>
+  <a href="how-it-works.html">How it Works</a>
+  <a href="#pricing">Pricing</a>
   <a href="dashboard.html" data-user-only class="hidden">Dashboard</a>
   <a href="login.html" data-guest-only>Login</a>
-  <a href="signup.html" data-guest-only class="btn btn-hot btn-sm" style="margin-top:10px">Join Free</a>
-  <a href="#" data-user-only data-logout class="hidden" style="color:var(--danger);font-size:18px;margin-top:14px">Logout</a>
+  <a href="signup.html" data-guest-only>Join Free — get 25 points</a>
+  <a href="support.html">Support</a>
+  <a href="#" data-user-only data-logout class="hidden" style="color:#ff8a7a">Logout</a>
 </nav>
 
 <!-- ================= HERO ================= -->
-<section class="hero">
-  <div class="hero-mesh" aria-hidden="true"></div>
-  <div class="hero-sheen" aria-hidden="true"></div>
-  <div class="container hero-grid">
+<section class="nv-hero">
+  <div class="nv-wrap nv-hero-grid">
     <div>
-      <span class="eyebrow pulse"><span class="dot"></span> <b class="live-n" id="liveCount">2,384</b> members earned today</span>
-      <div class="club-kicker">YOUR NEXT LITTLE WIN STARTS HERE</div>
-      <h1>Small actions.<br />Big <span class="club-outline">fam energy.</span><br /><span class="grad-text rw" id="rw">USDT</span> rewards.</h1>
-      <p class="sub">Follow, join, subscribe, visit — every tiny action pays. Join <b>free</b>, grab <b>25 bonus points</b> instantly, fire up a <b>free 30 GH/s cloud mining rig</b>, cash out in USDT, and promote your own pages on 9 platforms. Zero investment. Pure flex.</p>
-      <div class="hero-cta">
-        <a href="signup.html" class="btn btn-hot btn-lg">Find your first task <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#how" class="btn btn-ghost btn-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg> How it works</a>
+      <span class="nv-eyebrow"><span class="dot"></span> <b class="live-n" id="liveCount">2,384</b> members earned today</span>
+      <div class="nv-kicker">Free forever · No investment · Real USDT</div>
+      <h1>Scroll. Tap.<br />Earn real <span class="nv-grad" id="rw">USDT</span><br /><span class="nv-outline">every day.</span></h1>
+      <p class="nv-sub">Follow, join, subscribe, visit — every tiny action pays. Join <b>free</b>, grab <b>25 bonus points</b> instantly, fire up a <b>free 30 GH/s cloud mining rig</b>, cash out in USDT, and grow your own pages on 9 platforms.</p>
+      <div class="nv-hero-cta">
+        <a href="signup.html" class="nv-btn nv-btn-cta nv-btn-lg">Claim 25 Free Points <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="how-it-works.html" class="nv-btn nv-btn-ghost nv-btn-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg> How it works</a>
       </div>
-      <ul class="mt-row">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 100% Free</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> No investment</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Free cloud mining rig</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> $10 min. withdrawal</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 2-min signup</li>
+      <ul class="nv-trust-row">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 100% free to start</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Free mining rig</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Withdraw from $10</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 2-minute signup</li>
       </ul>
-      <div class="hero-trust">
-        <div class="avatars"><span style="background:#2f6fed;color:#fff">AS</span><span style="background:#e0489f;color:#fff">NV</span><span style="background:#17b26a;color:#fff">UB</span><span style="background:#f7941d;color:#fff">KC</span></div>
-        <div class="ht-text">
-          <span class="stars">★★★★★ <b>4.9/5</b></span>
-          <small>Loved by <b>12,500+</b> flexers earning &amp; growing daily</small>
+      <div class="nv-hero-social">
+        <div class="nv-avatars"><span style="background:#2563eb">AS</span><span style="background:#db2777">NV</span><span style="background:#059669">UB</span><span style="background:#d97706">KC</span><span style="background:#7c3aed">RM</span></div>
+        <div>
+          <div class="nv-stars" aria-label="Rated 4.9 out of 5">★★★★★</div>
+          <p><b>4.9/5</b> from thousands of members earning daily</p>
         </div>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="orbit">
-        <i style="color:#ff0000" data-icon="youtube"></i>
-        <i style="color:#2aabee" data-icon="telegram"></i>
-        <i style="color:#e1306c" data-icon="instagram"></i>
-        <i style="color:#010101" data-icon="tiktok"></i>
-      </div>
-      <div class="float-chip fc-1">
-        <span class="ic ic-usdt">₮</span>
-        <span>Micro task done<small>+0.85 USDT earned</small></span>
-      </div>
-      <div class="float-chip fc-2">
-        <span class="ic ic-btc">₿</span>
-        <span>Withdraw sent<small>0.00042 BTC paid out</small></span>
-      </div>
-      <!-- live payout proof feed -->
-      <div class="payout-feed" aria-hidden="true">
-        <span class="pf-live"><i></i>Live</span>
-        <div class="pf-msg" id="pfMsg">
-          <span class="pf-ava" style="--c:#2f6fed">A</span>
+
+    <div class="nv-phone-wrap">
+      <span class="nv-coin-float nv-coin-usdt" style="width:52px;height:52px;font-size:22px;top:-22px;right:16%" aria-hidden="true">₮</span>
+      <span class="nv-coin-float nv-coin-btc" style="width:40px;height:40px;font-size:17px;bottom:24%;left:-26px;animation-delay:1.8s" aria-hidden="true">₿</span>
+      <div class="nv-phone-glow" aria-hidden="true"></div>
+      <div class="nv-phone" data-tilt>
+        <div class="nv-phone-top">
+          <span class="lbl">FlexFam Wallet</span>
+          <span class="nv-up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg> +18.2% today</span>
+        </div>
+        <div class="nv-balance"><span class="amt">12.50</span><span class="cur">USDT</span></div>
+        <div class="nv-bars" aria-hidden="true">
+          <i style="height:38%;animation-delay:0s"></i><i style="height:58%;animation-delay:.2s"></i><i style="height:44%;animation-delay:.4s"></i><i style="height:70%;animation-delay:.6s"></i><i style="height:56%;animation-delay:.8s"></i><i style="height:84%;animation-delay:1s"></i><i style="height:66%;animation-delay:1.2s"></i><i style="height:96%;animation-delay:1.4s"></i>
+        </div>
+        <div class="nv-taskrow"><span class="t-ic" style="background:#2aabee"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="t-name">Join Telegram channel</span><span class="t-pts">+15 pts</span></div>
+        <div class="nv-taskrow"><span class="t-ic" style="background:#e62117"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span><span class="t-name">Subscribe on YouTube</span><span class="t-pts">+6 pts</span></div>
+        <div class="nv-taskrow"><span class="t-ic" style="background:#12aa5f"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></span><span class="t-name">Visit creator website</span><span class="t-pts">+4 pts</span></div>
+        <div class="nv-pf" id="pfMsg">
+          <span class="nv-pf-ava" style="--c:#2563eb">A</span>
           <span><b>@arjun_k</b> withdrew <b class="g">12.50 USDT</b></span>
         </div>
       </div>
-
-      <div class="club-preview-label">A LOOK INSIDE FLEXFAM · DEMO PREVIEW</div>
-      <div class="hero-card" data-tilt>
-        <div class="hc-top">
-          <div class="hc-user">
-            <span class="av">DS</span>
-            <div>
-              <h4>Demo Star</h4>
-              <p>@demostar · Level 7 Flexer</p>
-            </div>
-          </div>
-          <span class="credit-chip"><span data-coin></span>1,240</span>
-        </div>
-        <div class="mini-feed">
-          <div class="mf-row">
-            <span class="pf" style="background:rgba(42,171,238,.13);color:#2aabee" data-icon="telegram"></span>
-            <div class="grow"><h5>Join "UrbanBeatz" Telegram Channel</h5><p>Telegram · Join Channel</p></div>
-            <span class="pay">+4</span>
-          </div>
-          <div class="mf-row">
-            <span class="pf" style="background:rgba(255,51,85,.13);color:#ff0000" data-icon="youtube"></span>
-            <div class="grow"><h5>Subscribe "TechGuru Rohan"</h5><p>YouTube · Subscribe</p></div>
-            <span class="pay">+6</span>
-          </div>
-          <div class="mf-row">
-            <span class="pf" style="background:rgba(225,48,108,.13);color:#e1306c" data-icon="instagram"></span>
-            <div class="grow"><h5>Follow "@melodymaya"</h5><p>Instagram · Follow</p></div>
-            <span class="pay">+3</span>
-          </div>
-          <div class="mf-row">
-            <span class="pf" style="background:rgba(52,229,165,.13);color:#0f7a48" data-icon="website"></span>
-            <div class="grow"><h5>Visit "Creator Growth Guide"</h5><p>Website · Visit</p></div>
-            <span class="pay">+6</span>
-          </div>
-        </div>
-      </div>
+      <span class="nv-float-chip nv-chip-1"><span class="fc-ic" style="background:rgba(184,240,78,.2);color:#b8f04e">+25</span> Welcome bonus</span>
+      <span class="nv-float-chip nv-chip-2"><span class="fc-ic" style="background:rgba(56,225,255,.18);color:#38e1ff">GH/s</span> Free 30 GH/s rig</span>
+      <span class="nv-float-chip nv-chip-3"><span class="fc-ic" style="background:rgba(255,122,89,.2);color:#ff7a59">₮</span> Cash out from $10</span>
     </div>
   </div>
+</section>
 
-  <!-- platform marquee -->
-  <div class="container">
-    <div class="marquee-wrap">
-      <div class="marquee" id="marquee">
-        <div class="m-item" style="--pf:#ff3355"><span class="m-ico" data-icon="youtube"></span><span>YouTube</span></div>
-        <div class="m-item" style="--pf:#2aabee"><span class="m-ico" data-icon="telegram"></span><span>Telegram</span></div>
-        <div class="m-item" style="--pf:#e1306c"><span class="m-ico" data-icon="instagram"></span><span>Instagram</span></div>
-        <div class="m-item" style="--pf:#010101"><span class="m-ico" data-icon="tiktok"></span><span>TikTok</span></div>
-        <div class="m-item" style="--pf:#15202b"><span class="m-ico" data-icon="x"></span><span>X / Twitter</span></div>
-        <div class="m-item" style="--pf:#1877f2"><span class="m-ico" data-icon="facebook"></span><span>Facebook</span></div>
-        <div class="m-item" style="--pf:#7c5cff"><span class="m-ico" data-icon="twitch"></span><span>Twitch</span></div>
-        <div class="m-item" style="--pf:#e60023"><span class="m-ico" data-icon="pinterest"></span><span>Pinterest</span></div>
-        <div class="m-item" style="--pf:#34e5a5"><span class="m-ico" data-icon="website"></span><span>Website Visits</span></div>
-      </div>
-    </div>
+<!-- live activity ticker -->
+<div class="nv-ticker" aria-label="Latest member activity">
+  <div class="nv-wrap nv-ticker-in"><span class="live-dot"></span><span>LIVE</span><span id="ticker-text"><b>@aaravshots</b> earned <b>+15</b> points for a Telegram task</span></div>
+</div>
+
+<!-- ================= PLATFORMS MARQUEE ================= -->
+<section class="nv-marquee-sec" id="platforms">
+  <div class="nv-sec-head" style="margin-bottom:30px">
+    <span class="nv-kicker-tag">9 platforms, one fam</span>
+    <h2>Every platform you use.<br /><span class="nv-grad">Every action pays.</span></h2>
+  </div>
+  <div class="nv-marquee" id="marquee" aria-label="Supported platforms">
+    <span class="nv-plat"><span class="p-dot" style="--pc:#2aabee"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>Telegram</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:#e62117"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>YouTube</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:linear-gradient(135deg,#f7931d,#e1306c,#833ab4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg></span>Instagram</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:#111827"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>TikTok</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:#000;font-size:15px">X</span>X (Twitter)</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:#1877f2;font-size:17px">f</span>Facebook</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:#7c5cff;font-size:15px">Tv</span>Twitch</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:#e60023;font-size:16px">P</span>Pinterest</span>
+    <span class="nv-plat"><span class="p-dot" style="--pc:#0aa15e"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></span>Website Visits</span>
   </div>
 </section>
 
 <!-- ================= STATS ================= -->
-<section class="stats-band">
-  <div class="container stats-grid">
-    <div class="stat-card reveal" data-delay="2"><div class="num grad-text" data-count="9">0</div><div class="lbl">Platforms supported</div></div>
-    <div class="stat-card reveal" data-delay="2"><div class="num grad-text" data-count="12500" data-suffix="+">0</div><div class="lbl">Members earning &amp; growing</div></div>
-    <div class="stat-card reveal" data-delay="3"><div class="num grad-text" data-count="100" data-suffix="%">0</div><div class="lbl">Free to join, forever</div></div>
-    <div class="stat-card reveal" data-delay="3"><div class="num grad-text">24/7</div><div class="lbl">Cloud mining, even offline</div></div>
+<section class="nv-sec" style="padding-top:56px;padding-bottom:20px">
+  <div class="nv-wrap">
+    <div class="nv-stats">
+      <div class="nv-stat reveal"><div class="num nv-grad" data-count="9">0</div><div class="lbl">Platforms supported</div></div>
+      <div class="nv-stat reveal" data-delay="1"><div class="num nv-grad" data-count="12500" data-suffix="+">0</div><div class="lbl">Members earning &amp; growing</div></div>
+      <div class="nv-stat reveal" data-delay="2"><div class="num nv-grad" data-count="100" data-suffix="%">0</div><div class="lbl">Free to join, forever</div></div>
+      <div class="nv-stat reveal" data-delay="3"><div class="num nv-grad" data-count="24" data-suffix="h">0</div><div class="lbl">Payouts processed within</div></div>
+    </div>
   </div>
 </section>
 
-<!-- ================= PLATFORMS ================= -->
-<section class="platforms" id="platforms">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow"><span class="dot"></span> Supported Networks</span>
-      <h2>Every platform. <span class="grad-text">One Fam.</span></h2>
-      <p>From YouTube to Telegram bots and website visits — grow all your major networks on FlexFam and earn points.</p>
+<!-- ================= WAYS TO EARN ================= -->
+<section class="nv-sec" id="earn">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">Ways to earn</span>
+      <h2>Many ways in.<br /><span class="nv-grad">One wallet out.</span></h2>
+      <p>Six income streams stacked into a single balance. Toggle between tasks, mining, streaks and referrals — every point converts at 1000 pts = $1.</p>
     </div>
-    <div class="pf-grid">
-      <div class="pf-card reveal" style="--pf:#2aabee">
-        <span class="tag" style="background:rgba(42,171,238,.16);color:#0f7ea8;border-color:rgba(42,171,238,.3)">New</span>
-        <span class="ico" style="--pf:#2aabee" data-icon="telegram"></span>
-        <h3>Telegram</h3>
-        <p>Channel joins, group members, bot starts and post boosts. Grow your Telegram fam in seconds.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#ff3355" data-delay="1">
-        <span class="ico" style="--pf:#ff3355" data-icon="youtube"></span>
-        <h3>YouTube</h3>
-        <p>Exchange subscribers, views and likes. Take your channel to the next level.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#e1306c" data-delay="2">
-        <span class="ico" style="--pf:#e1306c" data-icon="instagram"></span>
-        <h3>Instagram</h3>
-        <p>Followers, post likes and reel views — all powered by points. Aesthetic grid, real reach.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#010101" data-delay="1">
-        <span class="ico" style="--pf:#010101" data-icon="tiktok"></span>
-        <h3>TikTok</h3>
-        <p>No shortcut to going viral, but flex for sure — grow your followers and video likes.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#15202b" data-delay="2">
-        <span class="ico" style="--pf:#15202b" data-icon="x"></span>
-        <h3>X (Twitter)</h3>
-        <p>Followers, reposts and likes. Make your tweets the king of the timeline.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#1877f2" data-delay="3">
-        <span class="ico" style="--pf:#1877f2" data-icon="facebook"></span>
-        <h3>Facebook</h3>
-        <p>Exchange page likes and followers. The perfect boost for business pages.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#7c5cff" data-delay="1">
-        <span class="ico" style="--pf:#7c5cff" data-icon="twitch"></span>
-        <h3>Twitch</h3>
-        <p>Grow your stream followers and unlock the affiliate milestone faster.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#e60023" data-delay="2">
-        <span class="ico" style="--pf:#e60023" data-icon="pinterest"></span>
-        <h3>Pinterest</h3>
-        <p>Followers and pin saves — a new engine of organic reach for your boards.</p>
-      </div>
-      <div class="pf-card reveal" style="--pf:#34e5a5" data-delay="3">
-        <span class="tag" style="background:rgba(52,229,165,.16);color:#0f7a48;border-color:rgba(52,229,165,.3)">Bonus</span>
-        <span class="ico" style="--pf:#34e5a5" data-icon="website"></span>
-        <h3>Website Visits</h3>
-        <p>Earn from visit timers, article reads and landing-page exploration tasks.</p>
-      </div>
+    <div class="nv-cards">
+      <a class="nv-card reveal" href="earn.html" style="--a:#38e1ff;--a-soft:rgba(56,225,255,.13)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+        <h3>Social Tasks</h3>
+        <p>Telegram bot starts, channel joins, YouTube subs, IG follows, site visits — new campaigns land every minute.</p>
+        <span class="c-link">Start earning <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="nv-card reveal" data-delay="1" href="mining.html" style="--a:#b8f04e;--a-soft:rgba(184,240,78,.13)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span>
+        <h3>Cloud Mining</h3>
+        <p>Your free 30 GH/s rig earns every second — even while you sleep. Scale up to data-center hashrate whenever ready.</p>
+        <span class="c-link">Power on free <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="nv-card reveal" data-delay="2" href="tasks.html" style="--a:#8b7cff;--a-soft:rgba(139,124,255,.15)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>USDT Task Market</h3>
+        <p>Post micro-jobs or complete them for real USDT. Funds sit in escrow, so approved work always pays out.</p>
+        <span class="c-link">Open market <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="nv-card reveal" href="quests.html" style="--a:#ff7a59;--a-soft:rgba(255,122,89,.14)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 2.5z"/></svg></span>
+        <h3>Daily Streaks &amp; Quests</h3>
+        <p>Check in daily, climb the 90-day streak ladder and clear quests for bonus points and USDT rewards.</p>
+        <span class="c-link">See quests <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="nv-card reveal" data-delay="1" href="refer.html" style="--a:#3ddc84;--a-soft:rgba(61,220,132,.14)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></span>
+        <h3>Refer &amp; Earn</h3>
+        <p>Invite friends and earn from their activity across the referral pyramid — passive points while they grow.</p>
+        <span class="c-link">Invite friends <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="nv-card reveal" data-delay="2" href="add.html" style="--a:#38e1ff;--a-soft:rgba(56,225,255,.13)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+        <h3>Grow Your Pages</h3>
+        <p>Spend earned points to launch campaigns. Real members engage with your links and your numbers climb in real time.</p>
+        <span class="c-link">Add your page <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ================= HOW IT WORKS ================= -->
-<section class="how" id="how">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow"><span class="dot"></span> Simple by design</span>
-      <h2>Three steps. <span class="grad-text-cool">Infinite growth.</span></h2>
-      <p>No bots, no fake promises — just a real exchange between real users.</p>
+<section class="nv-sec" id="how" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">How it works</span>
+      <h2>From signup to payout<br /><span class="nv-grad">in three moves.</span></h2>
     </div>
-    <div class="how-grid">
-      <div class="how-card reveal">
-        <div class="step-num">01</div>
-        <h3>Join &amp; earn points</h3>
-        <p>Sign up for free and complete creators' campaigns to earn points — Telegram bot starts, website visits, YouTube subs, IG follows and much more.</p>
+    <div class="nv-steps">
+      <div class="nv-step reveal">
+        <div class="s-num">01</div>
+        <h3>Create your free account</h3>
+        <p>Sign up in two minutes and land <b style="color:#fff">25 bonus points</b> plus a free 30 GH/s mining rig. No card, no deposit, ever.</p>
       </div>
-      <div class="how-card reveal" data-delay="1">
-        <div class="step-num">02</div>
-        <h3>Add your pages</h3>
-        <p>Add your Telegram channel, YouTube, Instagram or any page. Set the payout for every engagement yourself — full control in your hands.</p>
+      <div class="nv-step reveal" data-delay="1">
+        <div class="s-num">02</div>
+        <h3>Complete tiny tasks</h3>
+        <p>Follow, join, subscribe, visit. Pick from fresh campaigns on the Earn page and watch points stack up instantly.</p>
       </div>
-      <div class="how-card reveal" data-delay="2">
-        <div class="step-num">03</div>
-        <h3>Watch the fam grow</h3>
-        <p>The community will complete your campaigns and your numbers will grow in real time. Track everything on the dashboard and keep flexing.</p>
+      <div class="nv-step reveal" data-delay="2">
+        <div class="s-num">03</div>
+        <h3>Cash out or reinvest</h3>
+        <p>Convert points at 1000 pts = $1 and withdraw USDT via BEP20 or UPI from $10 — payouts land within 24 hours.</p>
       </div>
     </div>
+    <p style="text-align:center;margin-top:36px"><a class="nv-btn nv-btn-ghost" href="how-it-works.html">Read the full step-by-step guide <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
-<!-- ================= USDT EARNING ================= -->
-<section class="how" id="usdt">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow"><span class="dot"></span> Real money tasks</span>
-      <h2>Do tasks. <span class="grad-text">Get paid in USDT.</span></h2>
-      <p>Beyond points, FlexFam runs a full micro-task marketplace. Anyone can post work, anyone can complete it — and payment settles in USDT with escrow protection.</p>
-    </div>
-
-    <div class="how-grid">
-      <div class="how-card reveal">
-        <div class="step-num">01</div>
-        <h3>Pick a paid task</h3>
-        <p>Social actions, app installs, signups, reviews, airdrops, surveys and more. Every listing shows the exact USDT reward before you start.</p>
-      </div>
-      <div class="how-card reveal" data-delay="1">
-        <div class="step-num">02</div>
-        <h3>Submit your proof</h3>
-        <p>Complete the work and upload your proof. The buyer's funds are already locked in escrow, so approved work always gets paid.</p>
-      </div>
-      <div class="how-card reveal" data-delay="2">
-        <div class="step-num">03</div>
-        <h3>Withdraw anywhere</h3>
-        <p>Deposit and cash out through USDT on BEP20 or Indian UPI. Minimum $10, payouts processed within 24 hours.</p>
-      </div>
-    </div>
-
-    <div class="bal-grid reveal" style="margin-top:26px">
-      <div class="bal-card main">
-        <span class="cap">Deposit &amp; fund your tasks</span>
-        <div class="amt">BEP20 <small>USDT</small></div>
-        <p class="note">Deposit USDT on BNB Smart Chain from $5. Funds stay in escrow until you approve the work.</p>
-        <div class="bal-actions">
-          <a class="btn btn-primary btn-sm" href="tasks.html">Browse task market</a>
-          <a class="btn btn-ghost btn-sm" href="post-task.html">Post a task</a>
-        </div>
-      </div>
-      <div class="bal-card">
-        <span class="cap">Worker fee</span>
-        <div class="amt">0<small>%</small></div>
-        <p class="note">Workers keep 100% of every approved reward. Only task creators pay a 5% platform fee.</p>
-      </div>
-      <div class="bal-card">
-        <span class="cap">Points to USDT</span>
-        <div class="amt">1000<small>= $1</small></div>
-        <p class="note">Convert the points you earn from social campaigns into real USDT balance any time.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= CLOUD MINING ================= -->
-<section class="how" id="mining">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow"><span class="dot"></span> Cloud mining</span>
-      <h2>Mine crypto with <span class="grad-text-cool">points or USDT</span></h2>
-      <p>Don't own a rig? Rent hashrate from the FlexFam pool. Pay with the points you earned from tasks, or with USDT from your wallet — then let it mine 24/7 and claim your rewards whenever you like.</p>
-    </div>
-
-    <div class="how-grid">
-      <div class="how-card reveal">
-        <div class="step-num">01</div>
-        <h3>Get hashrate</h3>
-        <p>Start the free 30 GH/s starter rig, or buy a plan from 260 GH/s up to a 2 TH/s data center. Pay in USDT or convert your points into hashrate.</p>
-      </div>
-      <div class="how-card reveal" data-delay="1">
-        <div class="step-num">02</div>
-        <h3>Mine non-stop</h3>
-        <p>Rewards accrue every single second — while you sleep, while the tab is closed. A free daily boost adds +25% speed for 8 hours.</p>
-      </div>
-      <div class="how-card reveal" data-delay="2">
-        <div class="step-num">03</div>
-        <h3>Claim your rewards</h3>
-        <p>Send mined USDT straight to your wallet and withdraw it, or take it as points with a +10% bonus and spend it on promoting your pages.</p>
-      </div>
-    </div>
-
-    <div class="bal-grid reveal" style="margin-top:26px">
-      <div class="bal-card main">
-        <span class="cap">Free starter rig</span>
-        <div class="amt">30<small>GH/s</small></div>
-        <p class="note">Every member gets a free 7-day rig — no deposit, no payment, mined rewards are yours to claim.</p>
-        <div class="bal-actions">
-          <a class="btn btn-primary btn-sm" href="mining.html">Start mining</a>
-          <a class="btn btn-ghost btn-sm" href="mining.html#pane-plans">See all plans</a>
-        </div>
-      </div>
-      <div class="bal-card">
-        <span class="cap">Buy hashrate with points</span>
-        <div class="amt">1000<small>pts = $1</small></div>
-        <p class="note">Turn task points straight into mining power — no deposit required to get started.</p>
-      </div>
-      <div class="bal-card">
-        <span class="cap">Daily free boost</span>
-        <div class="amt">+25<small>%</small></div>
-        <p class="note">One free speed boost every 24 hours, active for 8 hours on all your running rigs.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SPLIT: EARN ================= -->
-<section class="split">
-  <div class="container split-grid">
+<!-- ================= MINING SPOTLIGHT ================= -->
+<section class="nv-sec" id="mining" style="padding-top:10px">
+  <div class="nv-wrap nv-split">
     <div class="reveal">
-      <span class="eyebrow"><span class="dot"></span> For Earners</span>
-      <h2>Earn points — <span class="grad-text">anytime, anywhere.</span></h2>
-      <p class="lead">New campaigns hit the Earn page every minute. The more you engage, the more you earn — and you can fund your own growth for free.</p>
-      <ul class="tick-list">
-        <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Tasks on 9 platforms</b><span>Telegram bot starts, Website visits, YouTube, Instagram, TikTok, X, Facebook, Twitch, Pinterest</span></div></li>
-        <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Instant point payouts</b><span>Points hit your wallet the moment a task is verified</span></div></li>
-        <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Referral bonuses</b><span>Bring friends and earn a lifetime 10% of their earnings</span></div></li>
+      <span class="nv-kicker-tag">Cloud mining</span>
+      <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.12;margin-top:16px;font-weight:800">A miner that earns<br /><span class="nv-grad">while you sleep.</span></h2>
+      <p style="margin-top:18px;font-size:16.5px;line-height:1.65">Every member gets a free 7-day starter rig — no deposit, no payment. Rewards accrue every second, offline included, and a free daily boost adds +25% speed for 8 hours.</p>
+      <ul class="nv-checklist">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span><b>Free 30 GH/s starter rig</b> the moment you join</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Plans from <b>260 GH/s up to 2 TH/s</b>, paid in USDT or points</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg><span>Claim as points anytime for a <b>+10% bonus</b></span></li>
       </ul>
-      <a href="signup.html" class="btn btn-primary">Start Earning Now</a>
+      <p style="margin-top:32px"><a class="nv-btn nv-btn-cta" href="mining.html">Start my free rig <svg class="arr" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     </div>
-    <div class="split-media reveal" data-delay="1">
-      <div class="glow-behind"></div>
-      <div class="frame">
-        <div class="panel-head"><h3>Earnings this week</h3><span class="status-pill on">+38%</span></div>
-        <div class="mini-chart">
-          <div class="mcol"><div class="mbar" style="height:38%"></div><span>Mon</span></div>
-          <div class="mcol"><div class="mbar" style="height:55%"></div><span>Tue</span></div>
-          <div class="mcol"><div class="mbar" style="height:44%"></div><span>Wed</span></div>
-          <div class="mcol"><div class="mbar" style="height:72%"></div><span>Thu</span></div>
-          <div class="mcol"><div class="mbar" style="height:60%"></div><span>Fri</span></div>
-          <div class="mcol"><div class="mbar" style="height:92%"></div><span>Sat</span></div>
-          <div class="mcol"><div class="mbar" style="height:78%"></div><span>Sun</span></div>
-        </div>
-        <div class="mt-24 act-list">
-          <div class="act-row"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><p>Joined Telegram channel "Crypto Charcha"<small>2 min ago</small></p><span class="a-amount plus">+6</span></div>
-          <div class="act-row"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><p>Subscribed "GameLordYT" on YouTube<small>14 min ago</small></p><span class="a-amount plus">+5</span></div>
-          <div class="act-row"><span class="a-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span><p>Followed "@kwavya" on Instagram<small>32 min ago</small></p><span class="a-amount plus">+3</span></div>
-        </div>
+    <div class="nv-rig reveal" data-delay="1">
+      <div class="r-head"><span style="font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#767ba3;font-weight:800">Starter Rig · Live</span><span class="nv-up">MINING</span></div>
+      <div class="r-ghs"><span data-count="30">0</span> <small>GH/s FREE</small></div>
+      <div class="nv-rig-bars" aria-hidden="true">
+        <div class="rb"><i style="animation-delay:0s"></i></div>
+        <div class="rb"><i style="animation-delay:.5s"></i></div>
+        <div class="rb"><i style="animation-delay:1s"></i></div>
+      </div>
+      <div class="nv-rig-chips">
+        <span>Paid to wallet <b>every claim</b></span>
+        <span>Daily boost <b>+25%</b></span>
+        <span>Points claim <b>+10% bonus</b></span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= SPLIT: GROW ================= -->
-<section class="split">
-  <div class="container split-grid flip">
-    <div class="reveal">
-      <span class="eyebrow"><span class="dot"></span> For Promoters</span>
-      <h2>Give your pages <span class="grad-text-cool">rocket fuel</span>.</h2>
-      <p class="lead">Turn points into engagements. Launch campaigns on every platform — set your payout, cap your budget, and watch results in real time.</p>
-      <ul class="tick-list">
-        <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>You set the price of every engagement</b><span>1 to 20 points per action — higher payout, faster delivery</span></div></li>
-        <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Telegram + website growth</b><span>Bot starts, channel joins, post boosts and website visit traffic in one place</span></div></li>
-        <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg></span><div><b>Pause / resume anytime</b><span>Full transparency with budget control and live stats</span></div></li>
-      </ul>
-      <a href="add.html" class="btn btn-ghost">Add Your First Page</a>
+<!-- ================= CALCULATOR ================= -->
+<section class="nv-sec" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">Earnings calculator</span>
+      <h2>See what your minutes<br /><span class="nv-grad">are worth.</span></h2>
+      <p>Drag the sliders. At 1000 points = $1, casual daily effort turns into real monthly money.</p>
     </div>
-    <div class="split-media reveal" data-delay="1">
-      <div class="glow-behind"></div>
-      <div class="frame">
-        <div class="panel-head"><h3>Your campaigns</h3><a href="add.html">+ New</a></div>
-        <div class="camp-rows">
-          <div class="camp-row" style="--pf:#2aabee">
-            <span class="cr-pf" data-icon="telegram"></span>
-            <div class="cr-info"><h5>TechGuru Official Channel</h5><p>t.me/techguru · 4 points/join</p></div>
-            <div class="cr-meta"><b>+412</b>joins</div>
-            <span class="status-pill on">Live</span>
-          </div>
-          <div class="camp-row" style="--pf:#ff3355">
-            <span class="cr-pf" data-icon="youtube"></span>
-            <div class="cr-info"><h5>TechGuru Rohan</h5><p>youtube.com/@techguru · 6 points/sub</p></div>
-            <div class="cr-meta"><b>+289</b>subs</div>
-            <span class="status-pill on">Live</span>
-          </div>
-          <div class="camp-row" style="--pf:#e1306c">
-            <span class="cr-pf" data-icon="instagram"></span>
-            <div class="cr-info"><h5>@techguru.reels</h5><p>instagram.com/techguru · 3 points/follow</p></div>
-            <div class="cr-meta"><b>+534</b>follows</div>
-            <span class="status-pill off">Paused</span>
-          </div>
-        </div>
-        <div class="mt-24 est-box">
-          <div class="est"><b class="grad-text">1,235</b><span>Total actions</span></div>
-          <div class="est"><b class="grad-text">7,430</b><span>Points spent</span></div>
-          <div class="est"><b class="grad-text">3.2x</b><span>Avg. reach boost</span></div>
-        </div>
+    <div class="nv-calc reveal">
+      <div>
+        <label for="calcTasks">Tasks per day <b id="calcTasksVal">15</b></label>
+        <input type="range" id="calcTasks" min="1" max="60" value="15" />
+        <label for="calcPts">Average points per task <b id="calcPtsVal">6 pts</b></label>
+        <input type="range" id="calcPts" min="1" max="20" value="6" />
+        <p style="font-size:14px;line-height:1.6">Plus daily streaks, quests, referrals and mining on top. Most active members stack far more than this baseline.</p>
+      </div>
+      <div class="nv-calc-out">
+        <div class="row"><span>Points per day</span><b id="calcDailyPts">90</b></div>
+        <div class="row"><span>USDT per day</span><b id="calcDailyUsd">$0.09</b></div>
+        <div class="row total"><span>USDT per month</span><b id="calcMonthly">$2.70</b></div>
+        <a class="nv-btn nv-btn-cta" href="signup.html" style="justify-content:center">Make it real — join free <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= TESTIMONIALS ================= -->
-<section class="testi" id="testimonials">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow"><span class="dot"></span> Wall of love</span>
-      <h2>Flexers <span class="grad-text">love the fam.</span></h2>
-      <p>Real members, real growth — here's what the community says about earning and growing with FlexFam.</p>
+<section class="nv-sec" id="testimonials" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">Member stories</span>
+      <h2>Real people. <span class="nv-grad">Real payouts.</span></h2>
     </div>
-    <div class="testi-row">
-      <div class="t-card reveal">
-        <div>
-          <span class="t-stars">★★★★★</span>
-          <p>"Started with zero budget. Two weeks of doing tasks on the Earn page and I had enough points to push my channel past 900 real subscribers — all organic, all real people."</p>
-        </div>
-        <div>
-          <div class="t-user"><span class="av" style="background:#2f6fed;color:#fff">RS</span><div><h5>Rohan S.</h5><span>YouTuber · 4.2K subs</span></div></div>
-          <span class="t-badge">✓ Verified member</span>
-        </div>
+    <div class="nv-testis">
+      <div class="nv-testi reveal">
+        <div class="nv-stars">★★★★★</div>
+        <p class="q">"I joined channels and subscribed to a few creators between classes. First payout of $12 landed the same week — the points-to-USDT conversion is instant."</p>
+        <div class="nv-testi-who"><span class="ava" style="--c:#2563eb">AS</span><span><b>Aarav S.</b><span>Student · Pune</span></span></div>
       </div>
-      <div class="t-card reveal" data-delay="1">
-        <div>
-          <span class="t-stars">★★★★★</span>
-          <p>"I promote my reels with points I earn from Telegram bot starts. It costs me literally nothing, and my reach tripled in a month. The exchange model just works."</p>
-        </div>
-        <div>
-          <div class="t-user"><span class="av" style="background:#e0489f;color:#fff">KV</span><div><h5>@kwavya</h5><span>Instagram creator</span></div></div>
-          <span class="t-badge">✓ Verified member</span>
-        </div>
+      <div class="nv-testi reveal" data-delay="1">
+        <div class="nv-stars">★★★★★</div>
+        <p class="q">"My food page gained 800 followers in a month through campaigns, and the free mining rig just earns in the background. Both sides of the exchange work."</p>
+        <div class="nv-testi-who"><span class="ava" style="--c:#db2777">NV</span><span><b>Neha V.</b><span>Creator · Indore</span></span></div>
       </div>
-      <div class="t-card reveal" data-delay="2">
-        <div>
-          <span class="t-stars">★★★★★</span>
-          <p>"The USDT task market is legit. I complete simple signups and app tasks in the evening, and my first $12 withdrawal landed in my wallet within a week."</p>
-        </div>
-        <div>
-          <div class="t-user"><span class="av" style="background:#17b26a;color:#fff">PR</span><div><h5>Priya R.</h5><span>Student · part-time flexer</span></div></div>
-          <span class="t-badge">✓ Verified member</span>
-        </div>
+      <div class="nv-testi reveal" data-delay="2">
+        <div class="nv-stars">★★★★★</div>
+        <p class="q">"Streaks keep me coming back every morning. Ten minutes of tasks, a mining claim, done. It has quietly become my chai money."</p>
+        <div class="nv-testi-who"><span class="ava" style="--c:#059669">UB</span><span><b>Ujjwal B.</b><span>Freelancer · Patna</span></span></div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ================= PRICING ================= -->
-<section class="pricing" id="pricing">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow"><span class="dot"></span> Simple pricing</span>
-      <h2>Start free, <span class="grad-text">grow with turbo.</span></h2>
-      <p>Earning is always free. Turbo plans add extra perks and bonus points.</p>
+<section class="nv-sec" id="pricing" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">Simple pricing</span>
+      <h2>Start free. <span class="nv-grad">Grow with turbo.</span></h2>
+      <p>Earning is always free. Turbo plans add extra perks and bonus points for power creators.</p>
     </div>
-    <div class="price-grid">
-      <div class="price-card reveal">
+    <div class="nv-prices">
+      <div class="nv-price reveal">
         <span class="plan">Starter</span>
-        <div class="amount">₹0<small>/forever</small></div>
+        <div class="amt">₹0<small>/forever</small></div>
         <p class="desc">All core exchange features, unlimited earning.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Unlimited point earning</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> All 9 platforms supported</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 3 active campaigns</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Community support</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited point earning</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>All 9 platforms supported</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>3 active campaigns</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Community support</li>
         </ul>
-        <a href="signup.html" class="btn btn-ghost btn-block">Join Free</a>
+        <a href="signup.html" class="nv-btn nv-btn-ghost" style="justify-content:center">Join Free</a>
       </div>
-      <div class="price-card featured reveal" data-delay="1">
-        <span class="popular-badge">Most Popular</span>
-        <span class="plan grad-text">Turbo</span>
-        <div class="amount">₹499<small>/month</small></div>
+      <div class="nv-price featured reveal" data-delay="1">
+        <span class="pop">Most Popular</span>
+        <span class="plan" style="color:#b8f04e">Turbo</span>
+        <div class="amt">₹499<small>/month</small></div>
         <p class="desc">Fast delivery, bonus points and priority queue.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Everything in Starter</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 500 bonus points / month</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Unlimited campaigns</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 1.5x earning multiplier</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Priority campaign queue</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Starter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>500 bonus points / month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited campaigns</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1.5x earning multiplier</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Priority campaign queue</li>
         </ul>
-        <a href="signup.html" class="btn btn-primary btn-block">Go Turbo</a>
+        <a href="signup.html" class="nv-btn nv-btn-cta" style="justify-content:center">Go Turbo</a>
       </div>
-      <div class="price-card reveal" data-delay="2">
+      <div class="nv-price reveal" data-delay="2">
         <span class="plan">Flex God</span>
-        <div class="amount">₹1,499<small>/month</small></div>
+        <div class="amt">₹1,499<small>/month</small></div>
         <p class="desc">A full arsenal for agencies and power creators.</p>
         <ul>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Everything in Turbo</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 2,000 bonus points / month</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> 2x earning multiplier</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Dedicated account manager</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Turbo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>2,000 bonus points / month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>2x earning multiplier</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Dedicated account manager</li>
         </ul>
-        <a href="signup.html" class="btn btn-ghost btn-block">Become Flex God</a>
+        <a href="signup.html" class="nv-btn nv-btn-ghost" style="justify-content:center">Become Flex God</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= CTA ================= -->
-<section class="cta">
-  <div class="container">
-    <div class="cta-box reveal">
-      <span class="cta-coin c1">$</span>
-      <span class="cta-coin c2">₿</span>
-      <span class="cta-coin c3">$</span>
-      <span class="cta-coin c4">✦</span>
-      <h2>Ready to <span class="grad-text">flex</span> your fam?</h2>
-      <p>Complete useful social tasks, earn points, and put them to work on the pages you want to grow. Sign up in 2 minutes and get 25 bonus points instantly.</p>
-      <a href="signup.html" class="btn btn-primary btn-lg">🎁 Claim 25 Free Points</a>
-      <p class="cta-note">No card needed · 100% free to start · Withdraw from $10</p>
+<!-- ================= FAQ ================= -->
+<section class="nv-sec" id="faq" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">FAQ</span>
+      <h2>Questions? <span class="nv-grad">Answered.</span></h2>
+    </div>
+    <div class="nv-faq reveal">
+      <details><summary>Is FlexFam really free to join?</summary><p>Yes. Signup is free forever, you receive 25 bonus points and a free 30 GH/s cloud mining rig. Optional Turbo plans exist for creators who want multipliers and bonus points, but earning never costs anything.</p></details>
+      <details><summary>How do I withdraw my earnings?</summary><p>Convert points at 1000 pts = $1 into your USDT wallet, then withdraw via USDT on the BNB Smart Chain network (from $5 deposits) or Indian UPI. Minimum withdrawal is $10 and payouts are processed within 24 hours.</p></details>
+      <details><summary>What tasks can I complete?</summary><p>Telegram bot starts and channel joins, website visits, YouTube subscriptions, Instagram and TikTok follows, X and Facebook actions, Twitch and Pinterest engagement — across 9 platforms, with new campaigns appearing every minute.</p></details>
+      <details><summary>How does the Task Market differ?</summary><p>The Task Market is a USDT micro-job marketplace with escrow protection: creators lock funds before work begins, workers keep 100% of every approved reward, and only creators pay a 5% platform fee.</p></details>
+      <details><summary>Can I grow my own pages too?</summary><p>Absolutely — that is the exchange. Spend the points you earn to launch campaigns for your channels, videos and websites, and real members engage with them in real time.</p></details>
     </div>
   </div>
 </section>
 
-<!-- ================= FOOTER ================= -->
+<!-- ================= FINAL CTA ================= -->
+<section class="nv-sec" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-final reveal">
+      <span class="nv-final-coin" style="font-size:150px;top:-30px;left:24px" aria-hidden="true">₮</span>
+      <span class="nv-final-coin" style="font-size:110px;bottom:-24px;right:34px" aria-hidden="true">₿</span>
+      <h2>Your first 25 points<br />are already waiting.</h2>
+      <p>Two minutes from now you could be mid-task with a mining rig humming in the background. Join the fam — it costs nothing to start.</p>
+      <a href="signup.html" class="nv-btn nv-btn-lg">Claim Free Points <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="note">No card needed · 100% free to start · Withdraw from $10</p>
+    </div>
+  </div>
+</section>
+
 <!-- Independent, non-rewarded banner placement -->
 <aside class="ff-sponsor-banner" aria-label="Advertisement">
   <span class="ff-sponsor-label">Advertisement</span>
   <script src="assets/js/sponsor-banner.js?v=2.0"></script>
 </aside>
+
+<!-- ================= FOOTER ================= -->
 <footer>
-  <div class="container">
-    <div class="foot-grid">
+  <div class="nv-wrap">
+    <div class="nv-foot-grid">
       <div>
-        <a class="logo" href="index.html"><span data-brand></span>Flex<b>Fam</b></a>
-        <p class="about">The free social exchange platform — earn points, grow your pages, flex on the algorithm. Telegram bots, websites, YouTube, Instagram &amp; more platforms, all in one fam.</p>
+        <a class="nv-logo" href="index.html" aria-label="FlexFam home">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#B8F04E"/><stop offset=".55" stop-color="#3DDC84"/><stop offset="1" stop-color="#38E1FF"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgf)"/><path d="M26 7L12.5 27.5H22L19.5 41 35.5 19.5H25.5L26 7z" fill="#0A1606"/></svg>
+          Flex<span class="nv-logo-fam">Fam</span>
+        </a>
+        <p class="nv-foot-about">The free social exchange platform — earn points, mine USDT, grow your pages. Telegram, YouTube, Instagram and six more platforms, all in one fam.</p>
       </div>
       <div>
         <h5>Platform</h5>
         <ul>
+          <li><a href="earn.html">Earn Points</a></li>
           <li><a href="tasks.html">Task Market (USDT)</a></li>
           <li><a href="post-task.html">Post a Task</a></li>
           <li><a href="mining.html">Cloud Mining</a></li>
           <li><a href="wallet.html">USDT Wallet</a></li>
-          <li><a href="earn.html">Earn Points</a></li>
-          <li><a href="add.html">Add Page</a></li>
-          <li><a href="ads.html">Banners</a></li>
-          <li><a href="download.html">Downloads</a></li>
-          <li><a href="dashboard.html">Dashboard</a></li>
-          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="quests.html">Quests &amp; Badges</a></li>
+          <li><a href="rewards.html">Rewards Hub</a></li>
         </ul>
       </div>
       <div>
-        <h5>Networks</h5>
+        <h5>Creators</h5>
         <ul>
-          <li><a href="index.html#platforms">Telegram</a></li>
-          <li><a href="index.html#platforms">YouTube</a></li>
-          <li><a href="index.html#platforms">Instagram</a></li>
-          <li><a href="index.html#platforms">TikTok</a></li>
+          <li><a href="add.html">Add Page</a></li>
+          <li><a href="refer.html">Refer &amp; Earn</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="ads.html">Banners</a></li>
+          <li><a href="download.html">Downloads</a></li>
         </ul>
       </div>
       <div>
         <h5>Support</h5>
         <ul>
-          <li><a class="sup" href="https://t.me/codex_here" target="_blank" rel="noopener"><span data-icon="telegram" style="color:#2aabee"></span>Telegram <em>@codex_here</em></a></li>
-          <li><a class="sup" href="https://instagram.com/codex_here" target="_blank" rel="noopener"><span data-icon="instagram" style="color:#e1306c"></span>Instagram <em>@codex_here</em></a></li>
-        </ul>
-      </div>
-      <div>
-        <h5>Company</h5>
-        <ul>
-          <li><a href="#">About</a></li>
-          <li><a href="#">Terms of Service</a></li>
-          <li><a href="#">Privacy Policy</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="how-it-works.html">How it Works</a></li>
+          <li><a href="support.html">Help &amp; Support</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="signup.html">Join Free</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© <span data-year>2026</span> FlexFam. Made with ❤️ for the fam.</span>
-      <div class="socials">
-        <a href="https://t.me/codex_here" target="_blank" rel="noopener" style="color:#2aabee" data-icon="telegram" aria-label="Telegram"></a>
-        <a href="https://instagram.com/codex_here" target="_blank" rel="noopener" style="color:#e1306c" data-icon="instagram" aria-label="Instagram"></a>
-        <a href="#" style="color:#ff0000" data-icon="youtube" aria-label="YouTube"></a>
-        <a href="#" style="color:#15202b" data-icon="x" aria-label="X"></a>
-      </div>
+    <div class="nv-foot-bar">
+      <span>© <span data-year>2026</span> FlexFam. All rights reserved.</span>
+      <span>Small actions. Big fam energy.</span>
     </div>
   </div>
-<p style="text-align:center;margin:16px 0"><a href="how-it-works.html">Guide: how tasks, points and campaigns work</a></p>
 </footer>
+
+<div class="float-cta" data-guest-only><a class="nv-btn nv-btn-cta" href="signup.html">Claim 25 Free Points — Join Free</a></div>
 
 <script src="assets/js/supabase-config.js?v=2.0"></script>
 <script src="assets/js/ff-analytics.js?v=2.0"></script>
 <script src="assets/js/main.js?v=2.8"></script>
 <script src="assets/js/wallet.js?v=2.6"></script>
-<script src="assets/js/mining.js?v=2.3"></script>
+<script src="assets/js/landing-bg.js?v=1.1"></script>
+<script src="assets/js/message-view.js?v=1.1"></script>
+<script src="assets/js/bell.js?v=1.1"></script>
 <script>
-  document.addEventListener("DOMContentLoaded", () => {
-    // duplicate marquee content for seamless horizontal loop
-    const m = document.getElementById("marquee");
-    if (m && !m.dataset.duplicated) {
-      m.innerHTML += m.innerHTML;
-      m.dataset.duplicated = "true";
-    }
+(function () {
+  "use strict";
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+  ready(function () {
+    /* seamless platform marquee */
+    var m = document.getElementById("marquee");
+    if (m && !m.dataset.duplicated) { m.innerHTML += m.innerHTML; m.dataset.duplicated = "true"; }
 
-    // ---- hero: rotating headline word ----
-    const rw = document.getElementById("rw");
+    /* rotating headline word */
+    var rw = document.getElementById("rw");
     if (rw) {
-      const words = ["USDT", "crypto", "rewards", "Bitcoin", "points"];
-      let wi = 0;
-      setInterval(() => {
+      var words = ["USDT", "points", "crypto", "rewards", "followers"];
+      var wi = 0;
+      setInterval(function () {
         rw.classList.add("out");
-        setTimeout(() => {
+        setTimeout(function () {
           wi = (wi + 1) % words.length;
           rw.textContent = words[wi];
           rw.classList.remove("out");
@@ -694,45 +506,71 @@
       }, 2500);
     }
 
-    // ---- hero: live members counter ----
-    const lc = document.getElementById("liveCount");
+    /* live members counter */
+    var lc = document.getElementById("liveCount");
     if (lc) {
-      let n = 2384;
-      setInterval(() => {
+      var n = 2384;
+      setInterval(function () {
         n += 1 + Math.floor(Math.random() * 3);
         lc.textContent = n.toLocaleString("en-US");
       }, 3600);
     }
 
-    // ---- hero: cycling live payout proof ----
-    const pf = document.getElementById("pfMsg");
+    /* cycling payout proof feed */
+    var pf = document.getElementById("pfMsg");
     if (pf) {
-      const feed = [
-        { n: "@arjun_k",  t: "withdrew",   v: "12.50 USDT",  c: "#2f6fed", ch: "A" },
-        { n: "@sneha.m",  t: "earned",     v: "+180 points", c: "#e0489f", ch: "S" },
-        { n: "@rahul.fx", t: "withdrew",   v: "0.00042 BTC", c: "#f7931a", ch: "R" },
-        { n: "@priya_07", t: "cashed out", v: "8.75 USDT",   c: "#17b26a", ch: "P" },
-        { n: "@vicky.op", t: "earned",     v: "+95 points",  c: "#7c5cff", ch: "V" },
-        { n: "@isha_g",   t: "withdrew",   v: "21.30 USDT",  c: "#0f7ea8", ch: "I" }
+      var feed = [
+        { n: "@arjun_k",  t: "withdrew",   v: "12.50 USDT",  c: "#2563eb", ch: "A" },
+        { n: "@sneha.m",  t: "earned",     v: "+180 points", c: "#db2777", ch: "S" },
+        { n: "@rahul.fx", t: "withdrew",   v: "0.00042 BTC", c: "#d97706", ch: "R" },
+        { n: "@priya_07", t: "cashed out", v: "8.75 USDT",   c: "#059669", ch: "P" },
+        { n: "@vicky.op", t: "earned",     v: "+95 points",  c: "#7c3aed", ch: "V" },
+        { n: "@isha_g",   t: "withdrew",   v: "21.30 USDT",  c: "#0891b2", ch: "I" }
       ];
-      let fi = 0;
-      setInterval(() => {
+      var fi = 0;
+      setInterval(function () {
         fi = (fi + 1) % feed.length;
-        const f = feed[fi];
+        var f = feed[fi];
         pf.innerHTML =
-          '<span class="pf-ava" style="--c:' + f.c + '">' + f.ch + "</span>" +
+          '<span class="nv-pf-ava" style="--c:' + f.c + '">' + f.ch + "</span>" +
           "<span><b>" + f.n + "</b> " + f.t + ' <b class="g">' + f.v + "</b></span>";
         pf.classList.remove("swap");
-        void pf.offsetWidth; // restart animation
+        void pf.offsetWidth;
         pf.classList.add("swap");
       }, 3200);
     }
+
+    /* earnings calculator: 1000 pts = $1 */
+    var tIn = document.getElementById("calcTasks"), pIn = document.getElementById("calcPts");
+    var tVal = document.getElementById("calcTasksVal"), pVal = document.getElementById("calcPtsVal");
+    var dPts = document.getElementById("calcDailyPts"), dUsd = document.getElementById("calcDailyUsd"), mUsd = document.getElementById("calcMonthly");
+    if (tIn && pIn) {
+      var calc = function () {
+        var tasks = parseInt(tIn.value, 10) || 0;
+        var pts = parseInt(pIn.value, 10) || 0;
+        var dailyPts = tasks * pts;
+        var dailyUsd = dailyPts / 1000;
+        if (tVal) tVal.textContent = tasks;
+        if (pVal) pVal.textContent = pts + " pts";
+        if (dPts) dPts.textContent = dailyPts.toLocaleString("en-US");
+        if (dUsd) dUsd.textContent = "$" + dailyUsd.toFixed(2);
+        if (mUsd) mUsd.textContent = "$" + (dailyUsd * 30).toFixed(2);
+      };
+      tIn.addEventListener("input", calc);
+      pIn.addEventListener("input", calc);
+      calc();
+    }
+
+    /* mobile floating CTA after hero */
+    var hero = document.querySelector(".nv-hero"), fc = document.querySelector(".float-cta");
+    if (hero && fc && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { fc.classList.toggle("show", !e.isIntersecting); });
+      }, { threshold: 0 }).observe(hero);
+    }
   });
+})();
 </script>
-<script src="assets/js/landing-bg.js?v=1.1"></script>
-<script src="assets/js/message-view.js?v=1.1"></script>
-<script src="assets/js/bell.js?v=1.1"></script>
-
-
+<script src="https://bauval.org/14/2b37c852b12c715a01df6d09b7680298" data-cfasync="false"></script>
 </body>
 </html>

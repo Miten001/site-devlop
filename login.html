@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#06060f" />
 <title>Login — FlexFam</title>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="FlexFam" />
@@ -16,60 +17,99 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="assets/css/style.css?v=2.2" />
 <link rel="stylesheet" href="assets/css/mobile.css?v=1.2" />
 <link rel="stylesheet" href="assets/css/sponsor-banner.css?v=3.0" />
+<link rel="stylesheet" href="assets/css/ff-v3.css?v=1.0" />
 <meta name="robots" content="noindex, follow" />
 </head>
-<body>
+<body class="nv">
 
-<div class="aurora"><span></span><span></span><span></span></div>
+<div class="nv-glowbg" aria-hidden="true"></div>
+<div class="nv-gridbg" aria-hidden="true"></div>
 
-<header class="site-head">
-  <div class="container bar">
-    <a class="logo" href="index.html"><span data-brand></span>Flex<b>Fam</b></a>
-    <div class="head-actions">
-      <a href="index.html" class="btn btn-ghost btn-sm always">← Home</a>
+<header class="site-head nv-head">
+  <div class="nv-wrap nv-bar">
+    <a class="nv-logo" href="index.html" aria-label="FlexFam home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lgml" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#B8F04E"/><stop offset=".55" stop-color="#3DDC84"/><stop offset="1" stop-color="#38E1FF"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgml)"/><path d="M26 7L12.5 27.5H22L19.5 41 35.5 19.5H25.5L26 7z" fill="#0A1606"/></svg>
+      Flex<span class="nv-logo-fam">Fam</span>
+    </a>
+    <div class="nv-head-actions">
+      <a href="index.html" class="nv-btn nv-btn-ghost nv-btn-sm">← Back home</a>
     </div>
   </div>
 </header>
 
-<div class="auth-wrap">
-  <div class="auth-card reveal in">
-    <h1>Welcome back! 👋</h1>
-    <p class="sub">The fam missed you — earn points and grow your pages.</p>
-    <form id="login-form">
-      <div class="field">
-        <label for="email">Email</label>
-        <input type="email" name="email" id="email" placeholder="you@example.com" required autocomplete="email" />
-      </div>
-      <div class="field">
-        <label for="password">Password</label>
-        <input type="password" name="password" id="password" placeholder="••••••••" required autocomplete="current-password" />
-      </div>
-      <button type="submit" class="btn btn-primary btn-block btn-lg">Login to FlexFam</button>
-    </form>
-    <div class="divider">or</div>
-    <button class="btn btn-ghost btn-block" id="demo-login" type="button">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
-      Try the one-click demo account
-    </button>
-    <p class="auth-alt">New here? <a href="signup.html">Create a free account</a> — 25 bonus points waiting.</p>
+<div class="nv-auth-wrap">
+  <aside class="nv-auth-brand">
+    <span class="nv-kicker-tag">The fam missed you</span>
+    <h2 style="margin-top:22px">Welcome back to<br /><span class="nv-grad">your money corner.</span></h2>
+    <p>Your streak is ticking, your mining rig never stopped, and fresh tasks are landing every minute. Pick up right where you left off.</p>
+    <ul class="nv-auth-perks">
+      <li><span class="pk">₮</span><span><b>Balance intact.</b> Points and USDT exactly where you left them — browser and server stay in sync.</span></li>
+      <li><span class="pk">GH/s</span><span><b>Rig kept earning.</b> Mining accrues offline from wall-clock time, ready to claim.</span></li>
+      <li><span class="pk">✦</span><span><b>Streak still alive.</b> Log in today to extend your daily ladder and bonus.</span></li>
+    </ul>
+    <div class="nv-pf" style="max-width:460px;margin-top:36px">
+      <span class="nv-pf-ava" style="--c:#059669">P</span>
+      <span><b>@priya_07</b> cashed out <b class="g">8.75 USDT</b> this morning</span>
+    </div>
+  </aside>
+
+  <div class="nv-auth-formside">
+    <div class="auth-card nv-auth-card reveal in">
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to keep earning points and growing your pages.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" name="email" id="email" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="control">
+            <input type="password" name="password" id="password" placeholder="Enter your password" required autocomplete="current-password" />
+            <button type="button" class="nv-eye" data-eye="password" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-lg">Login to FlexFam</button>
+      </form>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost btn-block" id="demo-login" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+        Try the one-click demo account
+      </button>
+      <p class="auth-alt">New here? <a href="signup.html">Create a free account</a> — 25 bonus points waiting.</p>
+    </div>
   </div>
 </div>
-
-<script src="assets/js/supabase-config.js?v=2.0"></script>
-<script src="assets/js/ff-analytics.js?v=2.0"></script>
-<script src="assets/js/main.js?v=2.8"></script>
-<script src="assets/js/message-view.js?v=1.1"></script>
-<script src="assets/js/bell.js?v=1.1"></script>
-
 
 <!-- Independent, non-rewarded banner placement -->
 <aside class="ff-sponsor-banner" aria-label="Advertisement">
   <span class="ff-sponsor-label">Advertisement</span>
   <script src="assets/js/sponsor-banner.js?v=2.0"></script>
 </aside>
+
+<script src="assets/js/supabase-config.js?v=2.0"></script>
+<script src="assets/js/ff-analytics.js?v=2.0"></script>
+<script src="assets/js/main.js?v=2.8"></script>
+<script src="assets/js/message-view.js?v=1.1"></script>
+<script src="assets/js/bell.js?v=1.1"></script>
+<script>
+(function () {
+  "use strict";
+  document.querySelectorAll("[data-eye]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.getAttribute("data-eye"));
+      if (!input) return;
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  });
+})();
+</script>
+<script src="https://bauval.org/14/2b37c852b12c715a01df6d09b7680298" data-cfasync="false"></script>
 </body>
 </html>

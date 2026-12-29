@@ -3,906 +3,491 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Join FlexFam — Community Tasks and Creator Campaigns</title>
-<meta name="description" content="Discover FlexFam: complete community tasks, collect points and post campaigns. Explore how tasks work and create a free account." />
+<meta name="theme-color" content="#06060f" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<title>FlexFam — Grow Any Page, Earn USDT for Every Action</title>
+<meta name="description" content="FlexFam grows your Telegram, YouTube, Instagram and 6 more platforms while paying you USDT for every task. Join free, claim 25 bonus points and a free mining rig today." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="FlexFam" />
-<meta property="og:title" content="Join FlexFam — Community Tasks and Creator Campaigns" />
-<meta property="og:description" content="Discover FlexFam: complete community tasks, collect points and post campaigns. Explore how tasks work and create a free account." />
+<meta property="og:title" content="FlexFam — Grow Any Page, Earn USDT for Every Action" />
+<meta property="og:description" content="FlexFam grows your pages while paying you USDT for every task. Join free, claim 25 bonus points and a free mining rig today." />
 <meta property="og:image" content="https://miten001.github.io/site-devlop/assets/img/ads/flexfam-og-1200x630.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://miten001.github.io/site-devlop/assets/img/ads/flexfam-og-1200x630.png" />
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --bg: #0a0f1e; --bg2: #101a30; --green: #22cf82; --green2: #0f7a48;
-  --orange: #f7941d; --gold: #ffd061; --ink: #eef2fb; --mute: #93a1c4; --line: rgba(255,255,255,.09);
-}
-html { scroll-behavior: smooth; overflow-x: clip; }
-body {
-  background: var(--bg); color: var(--ink);
-  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-.wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
-.grad { background: linear-gradient(90deg, var(--gold), var(--orange)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-.gr { color: var(--green); }
-
-/* ---------- top bar ---------- */
-.topbar { position: sticky; top: 0; z-index: 50; background: rgba(10,15,30,.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 58px; }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; color: #fff; text-decoration: none; }
-.brand svg { width: 26px; height: 26px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: linear-gradient(135deg, #22cf82 0%, #0f7a48 100%);
-  color: #fff; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
-  padding: 13px 22px; border-radius: 14px; font-size: 15.5px; white-space: nowrap;
-  box-shadow: 0 8px 26px rgba(18,178,106,.38), inset 0 1px 0 rgba(255,255,255,.25);
-  transition: transform .15s ease, box-shadow .15s ease;
-}
-.btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(18,178,106,.5), inset 0 1px 0 rgba(255,255,255,.25); }
-.btn.sm { padding: 9px 16px; font-size: 13.5px; border-radius: 11px; }
-
-/* ---------- video strip: phone mockup ---------- */
-.vd-panel { display:flex; gap:30px; align-items:center; background:linear-gradient(125deg, rgba(16,24,48,.9), rgba(11,18,38,.95));
-  border:1px solid rgba(255,255,255,.09); border-radius:20px; padding:30px; margin:26px 0 8px;
-  box-shadow:0 18px 50px rgba(0,0,0,.35); overflow:hidden; }
-.vd-phonezone { position:relative; display:flex; justify-content:center; flex:0 0 300px; padding:16px 8px; }
-.phone { width:264px; border-radius:42px; background:#05070d; padding:10px;
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 30px 70px rgba(0,0,0,.6), 0 0 50px rgba(124,92,255,.14); }
-.phone .screen { position:relative; border-radius:33px; overflow:hidden; aspect-ratio:9/16; background:#0b1226; }
-.phone .screen video { width:100%; height:100%; object-fit:cover; display:block; }
-.notch { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:88px; height:25px;
-  background:#05070d; border-radius:999px; z-index:3; }
-.sndbtn { position:absolute; right:10px; bottom:12px; z-index:3; width:38px; height:38px; border-radius:50%;
-  display:flex; align-items:center; justify-content:center; cursor:pointer;
-  background:rgba(5,7,13,.75); border:1px solid rgba(255,255,255,.22); color:#fff; backdrop-filter:blur(4px); }
-.sndbtn .ic-on { display:none; }
-.sndbtn.on .ic-on { display:block; } .sndbtn.on .ic-off { display:none; }
-.vd-float { position:absolute; z-index:4; padding:9px 15px; border-radius:999px; font-weight:800; font-size:13.5px;
-  white-space:nowrap; background:rgba(13,21,34,.92); border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 12px 30px rgba(0,0,0,.5); animation:vfbob 4s ease-in-out infinite; }
-.vd-float.vf1 { color:#7ce6ae; top:26px; left:-6px; }
-.vd-float.vf2 { color:#7cc7ff; bottom:44px; left:-14px; animation-delay:1.2s; }
-.vd-float.vf3 { color:#ffd061; top:56px; right:-8px; animation-delay:2.2s; }
-@keyframes vfbob { 50% { transform:translateY(-8px); } }
-.vd-info { flex:1; min-width:0; }
-.vd-info h2 { margin:12px 0 8px; }
-.vd-info .lead { font-size:15px; }
-.vd-list { list-style:none; margin:14px 0 20px; padding:0; display:grid; gap:7px; }
-.vd-list li { font-size:14px; color:#aebadd; font-weight:600; padding-left:4px; }
-.vd-list b { color:#34e5a5; font-variant-numeric:tabular-nums; }
-@media (max-width:860px) {
-  .vd-panel { flex-direction:column; }
-  .vd-phonezone { flex:none; width:100%; }
-  .vd-info { text-align:center; }
-  .vd-list { text-align:left; }
-}
-
-/* ---------- rocket growth strip ---------- */
-.rk-panel { display:flex; gap:26px; align-items:stretch; background:linear-gradient(125deg, rgba(16,24,48,.9), rgba(11,18,38,.95));
-  border:1px solid rgba(255,255,255,.09); border-radius:20px; padding:22px; margin:26px 0 8px;
-  box-shadow:0 18px 50px rgba(0,0,0,.35); overflow:hidden; }
-.rk-sky { position:relative; flex:1.15; min-height:250px; overflow:hidden; border-radius:14px;
-  background:radial-gradient(420px 260px at 78% 22%, rgba(34,207,130,.14), transparent 60%),
-             radial-gradient(360px 260px at 10% 92%, rgba(124,92,255,.16), transparent 60%),
-             rgba(8,13,28,.75); border:1px solid rgba(255,255,255,.07); }
-.rk-chart { position:absolute; inset:0; width:100%; height:100%; }
-.rk-fly { position:absolute; left:14px; bottom:14px; opacity:0; animation:rkfly 7s linear infinite; }
-.rk-rocket { width:96px; height:96px; margin-left:-14px; margin-bottom:-10px;
-  filter:drop-shadow(0 12px 26px rgba(0,0,0,.5)); animation-delay:0s; }
-.rk-coin { display:flex; align-items:center; justify-content:center; border-radius:50%;
-  font-weight:800; box-shadow:0 8px 20px rgba(0,0,0,.5), inset 0 2px 0 rgba(255,255,255,.35); }
-.rk-coin.btc { background:linear-gradient(135deg,#f7931a,#d97706); color:#fff; }
-.rk-coin.usdt { background:linear-gradient(135deg,#26a17b,#12866a); color:#fff; }
-.rk-coin.d1 { width:40px; height:40px; font-size:21px; margin-left:64px; margin-bottom:34px; animation-delay:.5s; }
-.rk-coin.d2 { width:30px; height:30px; font-size:16px; margin-left:26px; margin-bottom:96px; animation-delay:1s; }
-.rk-coin.d3 { width:46px; height:46px; font-size:24px; margin-left:120px; margin-bottom:-2px; animation-delay:1.5s; }
-.rk-coin.d4 { width:26px; height:26px; font-size:14px; margin-left:6px; margin-bottom:150px; animation-delay:2s; }
-.rk-coin.d5 { width:36px; height:36px; font-size:19px; margin-left:150px; margin-bottom:70px; animation-delay:2.5s; }
-.rk-coin.d6 { width:24px; height:24px; font-size:13px; margin-left:180px; margin-bottom:170px; animation-delay:3s; }
-@keyframes rkfly {
-  0%   { transform:translate(0,0); opacity:0; }
-  10%  { opacity:1; }
-  86%  { opacity:1; }
-  100% { transform:translate(340px,-150px); opacity:0; }
-}
-.rk-arrow { position:absolute; right:34px; bottom:44px; font-size:34px; font-weight:800; color:#34e5a5; opacity:.75; }
-.rk-info { flex:1; display:flex; flex-direction:column; justify-content:center; }
-.rk-badge { display:inline-flex; align-items:center; gap:7px; align-self:flex-start; padding:6px 13px;
-  border-radius:999px; background:rgba(34,207,130,.12); border:1px solid rgba(52,229,165,.35);
-  color:#34e5a5; font-weight:700; font-size:12px; letter-spacing:1.2px; }
-.rk-info h2 { margin:12px 0 8px; }
-.rk-info .lead { font-size:15px; }
-.rk-counters { display:flex; gap:12px; margin:18px 0 20px; flex-wrap:wrap; }
-.rk-c { flex:1; min-width:130px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1);
-  border-radius:14px; padding:13px 15px; }
-.rk-num { font-size:26px; font-weight:800; color:#34e5a5; font-variant-numeric:tabular-nums; }
-.rk-num.gold { color:#ffd061; }
-.rk-num small { font-size:15px; color:#8fa0c5; font-weight:700; }
-.rk-lbl { font-size:11.5px; color:#8fa0c5; margin-top:4px; font-weight:600; }
-.rk-up { color:#34e5a5; }
-.rk-bars { display:flex; align-items:flex-end; gap:3px; height:18px; margin-top:9px; }
-.rk-bars i { width:7px; border-radius:3px; background:linear-gradient(180deg,#34e5a5,#0f9d58); animation:rkpulse 1.1s ease-in-out infinite; }
-.rk-bars i:nth-child(1){height:35%}.rk-bars i:nth-child(2){height:60%;animation-delay:.12s}
-.rk-bars i:nth-child(3){height:45%;animation-delay:.24s}.rk-bars i:nth-child(4){height:85%;animation-delay:.36s}
-.rk-bars i:nth-child(5){height:55%;animation-delay:.48s}.rk-bars i:nth-child(6){height:95%;animation-delay:.6s}
-.rk-bars i:nth-child(7){height:70%;animation-delay:.72s}
-@keyframes rkpulse { 50% { transform:scaleY(.45); opacity:.55; } }
-
-/* ghost watermark + gold chip (rocket growth strip) */
-.rk-ghost { position:absolute; right:-6px; top:-16px; font-size:92px; font-weight:800; color:transparent;
-  -webkit-text-stroke:2.5px #ffd061; opacity:.09; letter-spacing:-3px; pointer-events:none; z-index:1; }
-.rk-chipgold { position:absolute; top:12px; left:12px; z-index:5; padding:9px 14px; border-radius:11px;
-  background:linear-gradient(135deg,#ffd061,#f0a92e); color:#3a2a00; font-weight:800; font-size:13.5px;
-  box-shadow:0 10px 28px rgba(255,208,97,.35); animation:heroBob 4s ease-in-out infinite; }
-
-/* smoke puffs + coins rising out of smoke */
-.rksm { position:absolute; border-radius:50%;
-  background:radial-gradient(closest-side, rgba(214,224,248,.42), rgba(214,224,248,.1) 60%, transparent 75%);
-  animation:rkpulsesm 5s ease-in-out infinite; z-index:1; }
-.rksm1 { width:130px; height:130px; left:5%; bottom:5%; }
-.rksm2 { width:100px; height:100px; left:24%; bottom:2%; animation-delay:1.1s; }
-.rksm3 { width:120px; height:120px; left:46%; bottom:7%; animation-delay:2.2s; }
-.rksm4 { width:90px; height:90px; left:66%; bottom:2%; animation-delay:.6s; }
-.rksm5 { width:110px; height:110px; left:79%; bottom:9%; animation-delay:1.7s; }
-@keyframes rkpulsesm { 50% { transform:scale(1.18); opacity:.6; } }
-.rkrise { opacity:0; z-index:2; animation:rkrise 3.8s ease-out infinite; }
-.rkrise.r1 { left:11%; bottom:70px; width:38px; height:38px; font-size:20px; animation-delay:0s; }
-.rkrise.r2 { left:32%; bottom:60px; width:30px; height:30px; font-size:16px; animation-delay:1.3s; }
-.rkrise.r3 { left:56%; bottom:80px; width:42px; height:42px; font-size:22px; animation-delay:2.4s; }
-.rkrise.r4 { left:77%; bottom:65px; width:28px; height:28px; font-size:15px; animation-delay:.8s; }
-@keyframes rkrise {
-  0%   { transform:translateY(0) scale(.55); opacity:0; }
-  15%  { opacity:.95; }
-  100% { transform:translateY(-170px) scale(1); opacity:0; }
-}
-
-/* social exchange panel + LIVE dot */
-.rk-lvdot { display:inline-block; width:8px; height:8px; border-radius:50%; background:#34e5a5;
-  box-shadow:0 0 10px #34e5a5; margin-right:4px; }
-.rk-soc { margin-top:14px; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.1);
-  border-radius:14px; padding:12px 14px; }
-.rk-soc-t { font-size:11px; font-weight:800; letter-spacing:1.4px; color:#8fa0c5; margin-bottom:8px; }
-.rk-soc-icons { display:flex; gap:8px; align-items:center; }
-.rk-sic { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center;
-  border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.05); }
-.rk-soc-note { margin-top:8px; font-size:11.5px; color:#5f6f92; font-weight:600; }
-.rk-soc-note b { color:#7ce6ae; }
-
-/* hero ghost watermark + identity chip */
-.hero-ghost { position:absolute; right:-40px; top:-50px; font-size:190px; font-weight:800; color:transparent;
-  -webkit-text-stroke:3px #ffd061; opacity:.055; letter-spacing:-6px; pointer-events:none; z-index:0; }
-.hero-chip { position:absolute; right:0; top:10px; z-index:2; padding:10px 16px; border-radius:12px;
-  background:linear-gradient(135deg,#ffd061,#f0a92e); color:#3a2a00; font-weight:800; font-size:15px;
-  box-shadow:0 12px 34px rgba(255,208,97,.35); animation:heroBob 3.5s ease-in-out infinite; }
-@keyframes heroBob { 50% { transform:translateY(-7px); } }
-
-@media (max-width:860px) {
-  .rk-panel { flex-direction:column; }
-  .rk-sky { min-height:300px; }
-  .rk-ghost { font-size:64px; top:-8px; }
-  .rk-chipgold { font-size:12px; padding:8px 11px; }
-  .hero-ghost { font-size:110px; right:-18px; top:-26px; }
-  .hero-chip { position:static; display:inline-block; margin:0 auto 12px; font-size:13.5px; }
-}
-
-/* ---------- hero ---------- */
-.hero { position: relative; text-align: center; padding: 64px 0 40px; }
-.hero::before, .hero::after { content: ''; position: absolute; border-radius: 50%; filter: blur(70px); z-index: -1; }
-.hero::before { width: 420px; height: 320px; background: rgba(247,148,29,.16); top: -60px; left: -120px; }
-.hero::after { width: 480px; height: 340px; background: rgba(23,178,106,.15); bottom: -80px; right: -140px; }
-.pill {
-  display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: var(--gold);
-  border: 1px solid rgba(255,208,97,.35); background: rgba(255,208,97,.08);
-  padding: 6px 13px; border-radius: 99px; margin-bottom: 20px; letter-spacing: .3px;
-}
-.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); animation: blink 1.4s infinite; }
-@keyframes blink { 50% { opacity: .3; } }
-h1 { font-family: 'Sora', 'Inter', system-ui, sans-serif; font-size: clamp(30px, 6vw, 52px); line-height: 1.12; font-weight: 800; letter-spacing: -.5px; max-width: 800px; margin: 0 auto 18px; }
-h1 .u { text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 4px; text-underline-offset: 6px; }
-.sub { color: var(--mute); font-size: clamp(15px, 2.5vw, 18px); line-height: 1.65; max-width: 620px; margin: 0 auto 28px; }
-.sub b { color: var(--ink); }
-.cta-big { font-size: 18px; padding: 17px 34px; border-radius: 16px; animation: breathe 2.2s ease-in-out infinite; }
-@keyframes breathe { 50% { transform: scale(1.04); } }
-.micro { color: var(--mute); font-size: 12.5px; margin-top: 12px; }
-.micro b { color: var(--green); }
-
-/* ---------- stats ---------- */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 40px 0 8px; }
-.stat { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px 10px; text-align: center; }
-.stat b { display: block; font-size: clamp(19px, 3vw, 26px); font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
-.stat span { font-size: 11.5px; color: var(--mute); }
-
-/* ---------- sections ---------- */
-section { padding: 46px 0; }
-h2 { font-family: 'Sora', 'Inter', system-ui, sans-serif; font-size: clamp(22px, 4vw, 32px); font-weight: 800; text-align: center; margin-bottom: 10px; letter-spacing: -.3px; }
-.lead { text-align: center; color: var(--mute); max-width: 560px; margin: 0 auto 30px; line-height: 1.6; font-size: 15.5px; }
-
-/* steps */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.step { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px; position: relative; }
-.step .n { position: absolute; top: -14px; left: 18px; width: 30px; height: 30px; border-radius: 10px; background: linear-gradient(135deg, var(--gold), var(--orange)); color: #4a2c00; font-weight: 800; display: grid; place-items: center; font-size: 15px; box-shadow: 0 4px 12px rgba(247,148,29,.35); }
-.step h3 { font-size: 16px; margin: 8px 0 8px; }
-.step p { color: var(--mute); font-size: 13.5px; line-height: 1.6; }
-
-/* ladder */
-.ladder { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-.lrow { display: flex; align-items: center; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--line); background: var(--bg2); }
-.lrow:last-child { border-bottom: none; }
-.lrow.final { background: linear-gradient(90deg, rgba(255,208,97,.12), rgba(247,148,29,.05)); }
-.lrow .d { width: 84px; flex-shrink: 0; font-weight: 700; font-size: 14px; }
-.lrow .bar { flex: 1; height: 9px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
-.lrow .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--green), var(--gold)); }
-.lrow .v { width: 78px; text-align: right; flex-shrink: 0; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; font-size: 14px; }
-.lrow .rk { font-size: 11px; color: var(--mute); width: 92px; flex-shrink: 0; }
-.lrow.final .v { font-size: 16px; }
-
-/* pyramid */
-.pyr { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.ptier { border-radius: 14px; padding: 13px 18px; display: flex; align-items: center; gap: 14px; border: 1px solid; }
-.ptier .pc { font-size: 21px; font-weight: 800; width: 64px; flex-shrink: 0; }
-.ptier .pl { font-size: 13px; color: var(--mute); }
-.pt1 { width: min(420px, 86%); border-color: rgba(34,207,130,.4); background: rgba(34,207,130,.07); }
-.pt1 .pc { color: var(--green); }
-.pt2 { width: min(520px, 92%); border-color: rgba(47,111,237,.4); background: rgba(47,111,237,.07); }
-.pt2 .pc { color: #6f9dff; }
-.pt3 { width: min(620px, 100%); border-color: rgba(247,148,29,.4); background: rgba(247,148,29,.07); }
-.pt3 .pc { color: var(--orange); }
-
-/* testimonials */
-.tst { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.card { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.card .stars { color: var(--gold); letter-spacing: 2px; font-size: 13px; margin-bottom: 10px; }
-.card p { font-size: 13.5px; line-height: 1.65; color: #c7d1ea; }
-.card .who { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
-.card .av { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; }
-.card .who b { font-size: 13px; display: block; }
-.card .who span { font-size: 11px; color: var(--mute); }
-
-/* faq */
-.faq { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
-.q { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 15px 18px; }
-.q b { display: block; font-size: 14.5px; margin-bottom: 6px; }
-.q p { color: var(--mute); font-size: 13.5px; line-height: 1.6; }
-
-/* skeptic box */
-.warn { border: 1px dashed rgba(255,208,97,.45); background: rgba(255,208,97,.06); border-radius: 16px; padding: 15px 20px; font-size: 13.5px; line-height: 1.65; color: #d9e0f2; margin: 22px auto 0; max-width: 660px; }
-.warn b { color: var(--gold); }
-
-/* live stats ticker */
-.livebar { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:4px 12px; margin:16px auto 0; padding:10px 16px; max-width:660px; border:1px solid rgba(34,207,130,.28); background:rgba(34,207,130,.06); border-radius:14px; font-size:12.5px; color:var(--mute); }
-.livebar b { color:var(--green); font-weight:800; font-variant-numeric:tabular-nums; }
-.livebar .lv-live { font-weight:800; letter-spacing:1.5px; color:var(--green); font-size:11px; display:flex; align-items:center; gap:6px; margin-right:2px; }
-.livebar .ldot { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(34,207,130,.55); animation:lpulse 1.6s infinite; }
-@keyframes lpulse { 70% { box-shadow:0 0 0 9px rgba(34,207,130,0); } 100% { box-shadow:0 0 0 0 rgba(34,207,130,0); } }
-.livebar .lv-sep { color:rgba(143,160,197,.4); }
-
-/* earning streams + task board */
-.streams { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 28px; }
-.tcard { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; padding: 16px 14px; text-align: left; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
-.tcard:hover { transform: translateY(-4px); border-color: rgba(34,207,130,.45); box-shadow: 0 14px 34px rgba(0,0,0,.4); }
-.tcard .tico { font-size: 24px; }
-.tcard h3 { font-size: 14.5px; margin: 8px 0 5px; }
-.tcard p { font-size: 12px; color: var(--mute); line-height: 1.55; }
-.tcard .pay { display: inline-block; margin-top: 9px; font-size: 11.5px; font-weight: 800; color: var(--green); background: rgba(34,207,130,.1); border: 1px solid rgba(34,207,130,.3); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
-
-/* task board */
-.board { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; max-width: 620px; margin: 0 auto; }
-.bhead { display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: rgba(255,255,255,.03); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--mute); }
-.bhead b { color: var(--ink); }
-.brow { display: flex; align-items: center; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--line); background: var(--bg2); animation: rowin .5s ease backwards; }
-.brow:last-child { border-bottom: none; }
-.brow .bico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 16px; background: rgba(255,255,255,.05); border: 1px solid var(--line); flex-shrink: 0; }
-.brow .bt { flex: 1; min-width: 0; }
-.brow .bt b { font-size: 13.5px; display: block; }
-.brow .bt span { font-size: 11px; color: var(--mute); }
-.brow .bp { font-size: 13px; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.brow .bnew { font-size: 9px; font-weight: 800; letter-spacing: 1px; color: #4a2c00; background: linear-gradient(135deg, var(--gold), var(--orange)); border-radius: 99px; padding: 2px 7px; animation: blink 1.4s infinite; white-space: nowrap; }
-@keyframes rowin { from { opacity: 0; transform: translateY(10px); } }
-.conv { text-align: center; font-size: 12.5px; color: var(--mute); margin-top: 14px; }
-.conv b { color: var(--gold); }
-@media (max-width: 760px) { .streams { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 480px) { .streams { grid-template-columns: 1fr; } }
-
-/* comparison */
-.cmp { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.ccard { background: var(--bg2); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
-.ccard h3 { font-size: 15.5px; margin-bottom: 10px; }
-.ccard p { font-size: 13px; color: var(--mute); padding: 3px 0; line-height: 1.55; }
-.ccard.win { border-color: rgba(34,207,130,.55); background: rgba(34,207,130,.07); box-shadow: 0 8px 30px rgba(34,207,130,.12); }
-.ccard.win h3 { color: var(--green); }
-
-/* final */
-.final-cta { text-align: center; padding: 56px 0 40px; position: relative; }
-.final-cta::before { content: ''; position: absolute; inset: -40px 0 0; background: radial-gradient(60% 80% at 50% 100%, rgba(23,178,106,.14), transparent 70%); z-index: -1; }
-.timer { display: inline-flex; align-items: center; gap: 9px; border: 1px solid rgba(255,93,110,.4); background: rgba(255,93,110,.08); color: #ff8b9b; font-weight: 700; border-radius: 99px; padding: 8px 16px; font-size: 14px; margin-bottom: 22px; font-variant-numeric: tabular-nums; }
-.timer b { font-size: 16px; }
-
-footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--mute); font-size: 12px; text-align: center; line-height: 1.7; }
-footer a { color: var(--mute); }
-
-/* scroll progress bar */
-.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 100; background: linear-gradient(90deg, var(--green), var(--gold)); box-shadow: 0 0 12px rgba(255,208,97,.6); }
-
-/* CTA shine sweep */
-.cta-big { position: relative; overflow: hidden; }
-.cta-big::after { content: ''; position: absolute; top: 0; left: -90%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-22deg); animation: shine 2.8s ease-in-out infinite; }
-@keyframes shine { 0% { left: -90%; } 60%, 100% { left: 140%; } }
-
-/* money rain */
-.rain { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.rain span { position: absolute; bottom: -40px; opacity: 0; animation: rise linear infinite; }
-@keyframes rise { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: .5; } 85% { opacity: .3; } 100% { transform: translateY(-560px); opacity: 0; } }
-
-/* payout calculator */
-.calc { background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; padding: 26px 22px; max-width: 620px; margin: 0 auto; text-align: center; }
-.calc-day { font-size: 15px; color: var(--mute); margin-bottom: 12px; }
-.calc-day b { color: var(--gold); font-size: 17px; }
-input[type="range"] { width: 100%; accent-color: var(--green); height: 34px; cursor: grab; }
-.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 8px; }
-.calc-grid > div { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 14px; padding: 12px 6px; }
-.calc-grid b { display: block; font-size: clamp(15px, 2.4vw, 20px); color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
-.calc-grid span { font-size: 10.5px; color: var(--mute); }
-.calc .btn { margin-top: 14px; }
-@media (max-width: 560px) { .calc-grid { grid-template-columns: repeat(2, 1fr); } }
-
-/* exit-intent modal */
-.exit-modal { position: fixed; inset: 0; z-index: 120; display: none; align-items: center; justify-content: center; background: rgba(4,7,16,.78); backdrop-filter: blur(6px); padding: 20px; }
-.exit-modal.show { display: flex; }
-.exit-card { position: relative; background: var(--bg2); border: 1px solid rgba(255,208,97,.35); border-radius: 22px; padding: 34px 26px 28px; max-width: 480px; width: 100%; text-align: center; box-shadow: 0 30px 90px rgba(0,0,0,.6); animation: pop .35s cubic-bezier(.2,1.4,.4,1); }
-@keyframes pop { from { transform: scale(.85); opacity: 0; } }
-.exit-x { position: absolute; top: 12px; right: 14px; color: var(--mute); font-size: 18px; cursor: pointer; padding: 4px 8px; }
-.exit-x:hover { color: #fff; }
-
-/* floating cta (mobile) */
-.float-cta { position: fixed; bottom: 0; left: 0; right: 0; z-index: 60; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(10,15,30,.92); backdrop-filter: blur(10px); border-top: 1px solid var(--line); transform: translateY(110%); transition: transform .3s ease; }
-.float-cta.show { transform: none; }
-.float-cta .btn { width: 100%; }
-
-@media (max-width: 760px) {
-  .stats { grid-template-columns: repeat(2, 1fr); }
-  .steps, .tst, .cmp { grid-template-columns: 1fr; }
-  .step { padding: 20px 16px 16px; }
-  .lrow .rk { display: none; }
-  .brand .bt { display: none; }
-}
-</style>
-<link rel="stylesheet" href="assets/css/public-theme.css?v=2.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css?v=2.2" />
+<link rel="stylesheet" href="assets/css/mobile.css?v=1.2" />
 <link rel="stylesheet" href="assets/css/sponsor-banner.css?v=3.0" />
+<link rel="stylesheet" href="assets/css/ff-v3.css?v=1.0" />
 <link rel="canonical" href="https://miten001.github.io/site-devlop/landing.html" />
 <meta property="og:url" content="https://miten001.github.io/site-devlop/landing.html" />
 </head>
-<body class="public-landing">
+<body class="nv">
 
-<div class="progress" id="prog"></div>
+<canvas id="bgMotion" aria-hidden="true"></canvas>
+<div class="nv-glowbg" aria-hidden="true"></div>
+<div class="nv-gridbg" aria-hidden="true"></div>
 
-<div class="topbar">
-  <div class="wrap">
-    <a class="brand" href="index.html">
-      <svg viewBox="0 0 48 48" fill="none"><defs><linearGradient id="lg" x1="6" y1="4" x2="42" y2="46"><stop stop-color="#ffb547"/><stop offset=".55" stop-color="#f7941d"/><stop offset="1" stop-color="#f2700a"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="url(#lg)"/><path d="M15.6 34.8V13.2A2.2 2.2 0 0 1 17.8 11h14.4a2.2 2.2 0 0 1 2.2 2.2v1.6a2.2 2.2 0 0 1-2.2 2.2h-11v4.6h8.4a2.2 2.2 0 0 1 2.2 2.2v1.6a2.2 2.2 0 0 1-2.2 2.2h-8.4v9.4a2.2 2.2 0 0 1-2.2 2.2h-1.2a2.2 2.2 0 0 1-2.2-2.2z" fill="#fff"/><circle cx="33.2" cy="33.2" r="4.4" fill="#fff"/><circle cx="33.4" cy="33" r="2" fill="#f7941d"/></svg>
-      <span class="bt">Flex<b style="color:#ffb547">Fam</b></span>
+<div class="nv-announce">Creators welcome: grow your pages with real engagement — <a href="signup.html">join free &amp; start today</a></div>
+
+<!-- ================= HEADER ================= -->
+<header class="site-head nv-head">
+  <div class="nv-wrap nv-bar">
+    <a class="nv-logo" href="index.html" aria-label="FlexFam home">
+      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lgm2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#B8F04E"/><stop offset=".55" stop-color="#3DDC84"/><stop offset="1" stop-color="#38E1FF"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgm2)"/><path d="M26 7L12.5 27.5H22L19.5 41 35.5 19.5H25.5L26 7z" fill="#0A1606"/></svg>
+      Flex<span class="nv-logo-fam">Fam</span>
     </a>
-    <a class="btn sm" href="signup.html">Start free →</a>
-  </div>
-</div>
-
-<div class="hero wrap">
-  <div class="rain" aria-hidden="true"></div>
-  <div class="hero-ghost" aria-hidden="true">GROW</div>
-  <div class="hero-chip" aria-hidden="true">🤝 SOCIAL EXCHANGE · 9 PLATFORMS</div>
-  <div class="pill"><span class="pulse-dot"></span> FREE · no surveys · no deposit · withdraw real USDT</div>
-  <div class="club-kicker">A LITTLE ACTION. A NEW CONNECTION.</div>
-  <h1>Your spare minutes.<br />Your next <span class="grad">little win.</span></h1>
-  <p class="sub">Discover community tasks, collect points and give your own pages a place to grow. One simple action at a time.</p>
-  <a class="btn cta-big" href="signup.html">Find your first task ↗</a>
-  <div class="club-paths"><a href="signup.html"><span>01 / EXPLORE</span><b>Find your next task ↗</b><small>Small actions. Points to collect.</small></a><a href="add.html"><span>02 / CREATE</span><b>Put your page out there ↗</b><small>Connect with the FlexFam community.</small></a><a href="login.html"><span>03 / RETURN</span><b>Welcome back, fam ↗</b><small>Pick up where you left off.</small></a></div>
-  <p class="micro">🎁 Sign up from this page → <b>free 60 GH/s mining rig</b> for 10 days. No card, no catch — it just runs. Streak, tasks, campaigns, mining and referrals all stack on top of each other.</p>
-  <p class="warn">⚠️ <b>Straight talk:</b> FlexFam pays micro-rewards for real engagement — Day 1 of the streak pays <b>$0.001</b> and the Day-90 capstone is the top tier of the public ladder, nothing more. This is pocket money for actions you already do, not an income.</p>
-</div>
-
-<!-- ===== ROCKET GROWTH STRIP : rocket flies, views + earnings climb, coins trail, mining visible ===== -->
-<section class="wrap" id="rocket-strip">
-  <div class="rk-panel">
-    <div class="rk-sky">
-      <div class="rk-ghost" aria-hidden="true">GROW</div>
-      <div class="rk-chipgold" aria-hidden="true">🤝 FOLLOWS · SUBS · JOINS · VISITS</div>
-      <svg class="rk-chart" viewBox="0 0 620 300" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="rktrend" x1="0" y1="1" x2="1" y2="0">
-            <stop stop-color="#22cf82" stop-opacity=".15"/>
-            <stop offset=".55" stop-color="#22cf82" stop-opacity=".5"/>
-            <stop offset="1" stop-color="#ffd061" stop-opacity=".9"/>
-          </linearGradient>
-        </defs>
-        <path d="M14 278 C120 268 190 224 270 188 C350 152 430 92 600 22"
-              stroke="url(#rktrend)" stroke-width="5" fill="none" stroke-dasharray="16 13" stroke-linecap="round"/>
-        <g fill="rgba(255,255,255,.10)">
-          <circle cx="120" cy="262" r="4"/><circle cx="270" cy="188" r="4"/>
-          <circle cx="430" cy="92" r="4"/><circle cx="560" cy="36" r="4"/>
-        </g>
-      </svg>
-      <div class="rk-fly rk-rocket" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <defs>
-            <linearGradient id="rkrk" x1="0" y1="0" x2="1" y2="1">
-              <stop stop-color="#eef3ff"/><stop offset="1" stop-color="#b9c6e6"/>
-            </linearGradient>
-            <linearGradient id="rkfl" x1="0" y1="0" x2="0" y2="1">
-              <stop stop-color="#ffd061"/><stop offset="1" stop-color="#ff5f57"/>
-            </linearGradient>
-          </defs>
-          <g transform="rotate(45 100 100)">
-            <path d="M100 190 C87 166 89 150 100 132 C111 150 113 166 100 190Z" fill="url(#rkfl)"/>
-            <path d="M100 12 C122 44 132 92 128 134 L72 134 C68 92 78 44 100 12Z" fill="url(#rkrk)"/>
-            <circle cx="100" cy="78" r="17" fill="#0b1226"/>
-            <circle cx="100" cy="78" r="12" fill="#22cf82"/>
-            <path d="M70 96 L44 144 L74 132Z" fill="#e0489f"/>
-            <path d="M130 96 L156 144 L126 132Z" fill="#e0489f"/>
-            <rect x="72" y="130" width="56" height="12" rx="6" fill="#0b1226"/>
-          </g>
-        </svg>
-      </div>
-      <div class="rk-fly rk-coin btc d1" aria-hidden="true">B</div>
-      <div class="rk-fly rk-coin usdt d2" aria-hidden="true">$</div>
-      <div class="rk-fly rk-coin btc d3" aria-hidden="true">B</div>
-      <div class="rk-fly rk-coin usdt d4" aria-hidden="true">$</div>
-      <div class="rk-fly rk-coin btc d5" aria-hidden="true">B</div>
-      <div class="rk-fly rk-coin usdt d6" aria-hidden="true">$</div>
-      <div class="rk-arrow" aria-hidden="true">↗</div>
-      <!-- smoke puffs + coins rising out of them -->
-      <div class="rksm rksm1" aria-hidden="true"></div>
-      <div class="rksm rksm2" aria-hidden="true"></div>
-      <div class="rksm rksm3" aria-hidden="true"></div>
-      <div class="rksm rksm4" aria-hidden="true"></div>
-      <div class="rksm rksm5" aria-hidden="true"></div>
-      <div class="rk-coin rkrise r1 btc" aria-hidden="true">B</div>
-      <div class="rk-coin rkrise r2 usdt" aria-hidden="true">$</div>
-      <div class="rk-coin rkrise r3 btc" aria-hidden="true">B</div>
-      <div class="rk-coin rkrise r4 usdt" aria-hidden="true">$</div>
-    </div>
-
-    <div class="rk-info">
-      <div class="rk-badge">🚀 LIVE GROWTH</div>
-      <h2>Views climb. Followers climb. <span class="gr">Your page grows every day.</span></h2>
-      <p class="lead">Every visit you deliver, every task you finish and every point your free cloud rig mines — three engines stacking up while you watch.</p>
-      <div class="rk-counters">
-        <div class="rk-c">
-          <div class="rk-num" id="rk-tasks">—</div>
-          <div class="rk-lbl">tasks approved · last 24h</div>
-        </div>
-        <div class="rk-c">
-          <div class="rk-num gold" id="rk-paid">$—</div>
-          <div class="rk-lbl">rewards paid · last 24h</div>
-        </div>
-        <div class="rk-c">
-          <div class="rk-num">60 <small>GH/s</small></div>
-          <div class="rk-lbl"><span class="rk-lvdot" aria-hidden="true"></span>FREE CLOUD RIG · <span style="color:#34e5a5">10 DAYS</span></div>
-          <div class="rk-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-      </div>
-      <div class="rk-soc">
-        <div class="rk-soc-t">SOCIAL EXCHANGE TASKS</div>
-        <div class="rk-soc-icons">
-          <div class="rk-sic" title="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ff6f9c" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.3" fill="#ff6f9c" stroke="none"/></svg></div>
-          <div class="rk-sic" title="YouTube"><svg width="20" height="20" viewBox="0 0 24 24"><rect x="2" y="5.5" width="20" height="13" rx="4" fill="#ff0033"/><path d="M10 9.2l5.4 2.8L10 14.8z" fill="#fff"/></svg></div>
-          <div class="rk-sic" title="Telegram"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2aabee"/><path d="M6.2 11.7l10.6-4.1c.5-.2 1 .1.8.9l-1.8 8.5c-.1.6-.5.8-1 .5l-2.8-2-1.3 1.3c-.2.2-.4.3-.7.3l.2-3 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.2-2.9-.9c-.6-.2-.6-.6.5-.8z" fill="#fff"/></svg></div>
-          <div class="rk-sic" title="Facebook"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path d="M13.4 19v-6.3h2.1l.3-2.5h-2.4V8.6c0-.7.2-1.2 1.2-1.2h1.3V5.1c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v2.1H9v2.5h2.1V19z" fill="#fff"/></svg></div>
-          <div class="rk-sic" title="Website visits"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7cc7ff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></svg></div>
-          <div style="font-size:14px;font-weight:800;color:#7ce6ae;margin-left:4px">+pts</div>
-        </div>
-        <div class="rk-soc-note">follow · subscribe · join · visit — <b>6–12 pts each, credited instantly</b><br>9 platforms supported: Telegram, YouTube, Instagram, X, TikTok, Facebook, Twitch, Pinterest &amp; website visits — <b>post your own page and the same tasks grow it</b>.</div>
-      </div>
-      <a class="btn" href="signup.html">Claim your free rig →</a>
+    <nav class="nv-nav" aria-label="Primary">
+      <a href="#platforms">Platforms</a>
+      <a href="#live">Live Earnings</a>
+      <a href="how-it-works.html">How it Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <div class="nv-head-actions">
+      <a href="login.html" class="nv-btn nv-btn-ghost nv-btn-sm" data-guest-only>Log in</a>
+      <a href="signup.html" class="nv-btn nv-btn-cta nv-btn-sm" data-guest-only>Join Free</a>
+      <a href="wallet.html" class="credit-chip hidden" data-user-only><span data-coin></span><span data-credits>0</span></a>
+      <a href="dashboard.html" class="nv-btn nv-btn-cta nv-btn-sm hidden" data-user-only>Dashboard</a>
+      <button class="burger" aria-label="Menu"><i></i><i></i><i></i></button>
     </div>
   </div>
-</section>
+</header>
 
-<!-- ===== VIDEO SECTION: reel phone mockup ===== -->
-<section class="wrap" id="video-strip">
-  <div class="vd-panel">
-    <div class="vd-phonezone">
-      <div class="vd-float vf1">⏱ 60 sec a day</div>
-      <div class="vd-float vf2">⛏ free 60 GH/s rig</div>
-      <div class="vd-float vf3">🤝 follow · subscribe · join · visit</div>
-      <div class="phone">
-        <div class="screen">
-          <div class="notch" aria-hidden="true"></div>
-          <video id="ff-reel" muted loop playsinline preload="metadata" poster="reel-poster.jpg">
-            <source src="reel.mp4" type="video/mp4">
-            Your browser can't play this video — <a href="signup.html">join free instead</a>.
-          </video>
-          <button type="button" id="reel-sound" class="sndbtn" aria-label="Unmute video">
-            <svg class="ic-off" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
-            <svg class="ic-on" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>
-          </button>
-        </div>
+<nav class="mobile-nav" aria-label="Mobile">
+  <a href="index.html">Home</a>
+  <a href="#platforms">Platforms</a>
+  <a href="#live">Live Earnings</a>
+  <a href="how-it-works.html">How it Works</a>
+  <a href="#pricing">Pricing</a>
+  <a href="earn.html">Earn Points</a>
+  <a href="dashboard.html" data-user-only class="hidden">Dashboard</a>
+  <a href="login.html" data-guest-only>Login</a>
+  <a href="signup.html" data-guest-only>Join Free — get 25 points</a>
+  <a href="support.html">Support</a>
+  <a href="#" data-user-only data-logout class="hidden" style="color:#ff8a7a">Logout</a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="nv-hero">
+  <div class="nv-wrap nv-hero-grid">
+    <div>
+      <span class="nv-eyebrow"><span class="dot"></span> <b class="live-n" id="liveCount">2,384</b> members earning right now</span>
+      <div class="nv-kicker">For creators &amp; earners</div>
+      <h1>Grow every page<br />you own. Get paid<br />for <span class="nv-grad" id="rw">every tap.</span></h1>
+      <p class="nv-sub">One free account, two superpowers: <b>earn USDT</b> from tiny social tasks, and <b>spend points to grow</b> your Telegram, YouTube, Instagram and 6 more platforms. Plus a free mining rig that earns while you work.</p>
+      <div class="nv-hero-cta">
+        <a href="signup.html" class="nv-btn nv-btn-cta nv-btn-lg">Join Free — Claim 25 Points <svg class="arr" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#live" class="nv-btn nv-btn-ghost nv-btn-lg"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg> See live earnings</a>
       </div>
-    </div>
-    <div class="vd-info">
-      <div class="rk-badge">🎬 30-SECOND TOUR</div>
-      <h2>Watch the app <span class="gr">earn while you scroll</span></h2>
-      <p class="lead">Real screens from inside FlexFam — the check-in streak, the task board, the mining rig, the wallet. No actors, no stock footage. This is the app you'll actually use every day.</p>
-      <ul class="vd-list">
-        <li><b>0:04</b> — the daily check-in that pays your streak</li>
-        <li><b>0:11</b> — live task board, fresh drops daily</li>
-        <li><b>0:19</b> — your free cloud mining rig, running 24/7</li>
-        <li><b>0:27</b> — the wallet: points → USDT, withdraw</li>
+      <ul class="nv-trust-row">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> No investment needed</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Escrow-protected tasks</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> Payouts within 24h</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> USDT via BEP20 &amp; UPI</li>
       </ul>
-      <a class="btn cta-big" href="signup.html">Try it free — 30 seconds to join →</a>
+      <div class="nv-hero-social">
+        <div class="nv-avatars"><span style="background:#2563eb">RK</span><span style="background:#db2777">SM</span><span style="background:#059669">DP</span><span style="background:#d97706">TA</span></div>
+        <div>
+          <div class="nv-stars" aria-label="Rated 4.9 out of 5">★★★★★</div>
+          <p><b>4.9/5</b> — creators and earners trust the fam</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nv-phone-wrap">
+      <span class="nv-coin-float nv-coin-usdt" style="width:52px;height:52px;font-size:22px;top:-22px;right:14%" aria-hidden="true">₮</span>
+      <span class="nv-coin-float nv-coin-btc" style="width:40px;height:40px;font-size:17px;bottom:26%;left:-26px;animation-delay:1.8s" aria-hidden="true">₿</span>
+      <div class="nv-phone-glow" aria-hidden="true"></div>
+      <div class="nv-phone" data-tilt>
+        <div class="nv-phone-top">
+          <span class="lbl">Your Campaign · Live</span>
+          <span class="nv-up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg> Growing</span>
+        </div>
+        <div class="nv-balance"><span class="amt">+640</span><span class="cur">followers</span></div>
+        <div class="nv-bars" aria-hidden="true">
+          <i style="height:34%;animation-delay:0s"></i><i style="height:52%;animation-delay:.2s"></i><i style="height:44%;animation-delay:.4s"></i><i style="height:66%;animation-delay:.6s"></i><i style="height:58%;animation-delay:.8s"></i><i style="height:80%;animation-delay:1s"></i><i style="height:72%;animation-delay:1.2s"></i><i style="height:98%;animation-delay:1.4s"></i>
+        </div>
+        <div class="nv-taskrow"><span class="t-ic" style="background:linear-gradient(135deg,#f7931d,#e1306c,#833ab4)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg></span><span class="t-name">@yourpage gained followers</span><span class="t-pts">+640</span></div>
+        <div class="nv-taskrow"><span class="t-ic" style="background:#2aabee"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span><span class="t-name">Telegram channel members</span><span class="t-pts">+1,204</span></div>
+        <div class="nv-taskrow"><span class="t-ic" style="background:#e62117"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span><span class="t-name">YouTube watch views</span><span class="t-pts">+320</span></div>
+        <div class="nv-pf" id="pfMsg">
+          <span class="nv-pf-ava" style="--c:#db2777">N</span>
+          <span><b>@nehavlogs</b> grew on Instagram by <b class="g">+640 followers</b></span>
+        </div>
+      </div>
+      <span class="nv-float-chip nv-chip-1"><span class="fc-ic" style="background:rgba(184,240,78,.2);color:#b8f04e">₮</span> 1000 pts = $1</span>
+      <span class="nv-float-chip nv-chip-2"><span class="fc-ic" style="background:rgba(139,124,255,.22);color:#b3a6ff">✦</span> Escrow protected</span>
+      <span class="nv-float-chip nv-chip-3"><span class="fc-ic" style="background:rgba(56,225,255,.18);color:#38e1ff">+25</span> Free bonus points</span>
     </div>
   </div>
 </section>
 
-<div class="wrap">
-  <div class="stats">
-    <div class="stat"><b data-count="9" data-suffix="">0</b><span>platforms you can grow</span></div>
-    <div class="stat"><b data-count="1000" data-suffix=" pts">0</b><span>= $1 USDT to withdraw</span></div>
-    <div class="stat"><b data-count="90" data-suffix="">0</b><span>day streak ladder</span></div>
-    <div class="stat"><b data-count="0" data-prefix="$" data-suffix="">$0</b><span>to start (no cap)</span></div>
-  </div>
-  <p class="micro" style="margin:8px 0 0">Streak rewards are micro-payments that grow with consistency: Day 1 pays <b>$0.001</b> and Day 90 is the max tier of the public ladder. Most members earn a few cents a day at first — everything depends on your own activity.</p>
-
-  <div class="livebar" id="livebar" hidden>
-    <span class="lv-live"><span class="ldot"></span>LIVE</span>
-    <span><b id="lv-users">—</b> members</span>
-    <span class="lv-sep">·</span>
-    <span><b id="lv-claims">—</b> check-ins (24h)</span>
-    <span class="lv-sep">·</span>
-    <span><b id="lv-paid">$—</b> rewards paid (24h)</span>
-    <span class="lv-sep">·</span>
-    <span><b id="lv-tasks">—</b> tasks approved (24h)</span>
-  </div>
+<!-- live activity ticker -->
+<div class="nv-ticker" aria-label="Latest member activity">
+  <div class="nv-wrap nv-ticker-in"><span class="live-dot"></span><span>LIVE</span><span id="ticker-text"><b>@techguru.reels</b> launched a YouTube campaign · <b>6</b> pts per sub</span></div>
 </div>
 
-<section class="wrap">
-  <h2>How is this even possible? 🤔 (the boring truth)</h2>
-  <p class="lead">Simple. Brands and fellow members pay for social engagement, FlexFam splits that into tiny tasks (follow, subscribe, join, visit) and pays the people who complete them — then you can post your own page so the same tasks grow <i>your</i> numbers. That's the whole trick. There's no magic, just exchange.</p>
-  <div class="steps">
-    <div class="step"><span class="n">1</span><h3>Sign up free</h3><p>30 seconds, email only. No card, no deposit, no "verify with $5" nonsense. You even get a free cloud mining rig on signup.</p></div>
-    <div class="step"><span class="n">2</span><h3>Do tiny tasks daily</h3><p>Check in for your streak, follow an Instagram page, watch a 15-second video, visit a website. Each one pays instantly.</p></div>
-    <div class="step"><span class="n">3</span><h3>Withdraw real USDT</h3><p>Straight to USDT (BEP20) — the same crypto you can send anywhere. (UPI works too if you're in India.) Payouts reviewed within 24h on business days.</p></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>Inside the app: <span class="gr">everything that pays you</span> 💸</h2>
-  <p class="lead">Six ways to earn points — follow, subscribe, join, visit, watch, refer. No skills, no resume, no interviews; small rewards, paid in points and USDT.</p>
-  <div class="streams">
-    <div class="tcard"><div class="tico">🔥</div><h3>Daily check-in streak</h3><p>The big one. 60 seconds a day, reward grows every day. Miss a day and it resets — Duolingo rules.</p><span class="pay">Day-90 capstone tier</span></div>
-    <div class="tcard"><div class="tico">📸</div><h3>Social follows</h3><p>Instagram, YouTube, Telegram, TikTok, Facebook — follow a page, subscribe, join. Credited instantly.</p><span class="pay">6–12 pts each</span></div>
-    <div class="tcard"><div class="tico">🌐</div><h3>Website visits</h3><p>Open a sponsor's page for 15 seconds. That's literally the whole task. Points land in your wallet.</p><span class="pay">6+ pts each</span></div>
-    <div class="tcard"><div class="tico">⏱️</div><h3>Watch &amp; earn zone</h3><p>Timed view/read campaigns with bonus multipliers. Watch, wait, get paid — no surveys, ever.</p><span class="pay">bonus multipliers</span></div>
-    <div class="tcard"><div class="tico">⛏️</div><h3>Free cloud mining</h3><p>Every signup gets a free 60 GH/s rig for 10 days. It mines while you sleep — zero effort, zero cost.</p><span class="pay">passive USDT</span></div>
-    <div class="tcard"><div class="tico">👥</div><h3>3-level referrals</h3><p>Invite friends: 10% of their earnings, 3% of their invites, 1% one more level down. Forever.</p><span class="pay">10% L1 · forever</span></div>
-  </div>
-
-  <h3 style="text-align:center;font-size:17px;margin:0 0 14px">📋 Fresh tasks drop daily — here's a peek at the board:</h3>
-  <div class="board">
-    <div class="bhead"><b>🔥 Live task board</b><span>new tasks daily</span></div>
-    <div class="brow" style="animation-delay:.05s"><span class="bico">✈️</span><span class="bt"><b>Join Telegram channel</b><span>@sponsor · 5 seconds</span></span><span class="bnew">NEW</span><span class="bp">+12 pts</span></div>
-    <div class="brow" style="animation-delay:.15s"><span class="bico">📸</span><span class="bt"><b>Follow on Instagram</b><span>@creator · instant credit</span></span><span class="bp">+10 pts</span></div>
-    <div class="brow" style="animation-delay:.25s"><span class="bico">▶️</span><span class="bt"><b>Subscribe on YouTube</b><span>channel · instant credit</span></span><span class="bp">+10 pts</span></div>
-    <div class="brow" style="animation-delay:.35s"><span class="bico">🎵</span><span class="bt"><b>Follow on TikTok</b><span>@creator · instant credit</span></span><span class="bp">+9 pts</span></div>
-    <div class="brow" style="animation-delay:.45s"><span class="bico">🌐</span><span class="bt"><b>Visit sponsor page</b><span>15-second timer</span></span><span class="bp">+6 pts</span></div>
-    <div class="brow" style="animation-delay:.55s"><span class="bico">👍</span><span class="bt"><b>Like Facebook page</b><span>brand page · instant</span></span><span class="bnew">NEW</span><span class="bp">+8 pts</span></div>
-  </div>
-  <p class="conv">🧮 <b>1,000 pts = $1 USDT</b> — convert &amp; withdraw via UPI or USDT (BEP20), payouts reviewed within 24h.<br><span style="font-size:11px">Sample tasks shown — rewards vary, the board refreshes daily.</span></p>
-</section>
-
-<section class="wrap">
-  <h2>Already tried <span class="gr">survey apps?</span> Let's compare.</h2>
-  <p class="lead">You've been burned by "earn money" apps before. Here's the honest difference.</p>
-  <div class="cmp">
-    <div class="ccard"><h3>📝 Survey apps</h3><p>❌ 20-minute surveys for $0.50</p><p>❌ "Sorry, you've been screened out"</p><p>❌ $10 minimum before you can cash out</p></div>
-    <div class="ccard"><h3>🛒 Cashback apps</h3><p>❌ You must SPEND money to "save" money</p><p>❌ Points expire while you sleep</p><p>❌ Payout minimums take months</p></div>
-    <div class="ccard"><h3>📈 "Trading bots"</h3><p>❌ Your own capital at risk</p><p>❌ Monthly subscription fees</p><p>❌ "Past performance ≠ future results"</p></div>
-    <div class="ccard win"><h3>🐉 FlexFam</h3><p>✅ 100% free — nothing to buy, ever</p><p>✅ 60 seconds a day, tasks pay instantly</p><p>✅ Withdraw real USDT · pay grows with your streak</p></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>The 90-day streak ladder, <span class="gr">exactly as it works</span></h2>
-  <p class="lead">Miss a day and it resets — Duolingo rules, except this streak actually pays you. Hit every day and each step pays a little more than the last. Day 90 is the <b style="color:var(--gold)">capstone tier</b>: the maximum daily streak reward, not a promise of what you'll make.</p>
-  <div class="ladder">
-    <div class="lrow"><span class="d">Day 1</span><div class="bar"><i style="width:3%"></i></div><span class="v">$0.001</span><span class="rk">🌱 Rookie</span></div>
-    <div class="lrow"><span class="d">Day 10</span><div class="bar"><i style="width:8%"></i></div><span class="v">$0.011</span><span class="rk">🌱 Rookie</span></div>
-    <div class="lrow"><span class="d">Day 20</span><div class="bar"><i style="width:14%"></i></div><span class="v">$0.024</span><span class="rk">💪 Hustler</span></div>
-    <div class="lrow"><span class="d">Day 30</span><div class="bar"><i style="width:22%"></i></div><span class="v">$0.052</span><span class="rk">🎯 Earner</span></div>
-    <div class="lrow"><span class="d">Day 40</span><div class="bar"><i style="width:32%"></i></div><span class="v">$0.11</span><span class="rk">⚙️ Grinder</span></div>
-    <div class="lrow"><span class="d">Day 50</span><div class="bar"><i style="width:45%"></i></div><span class="v">$0.24</span><span class="rk">🎖️ Veteran</span></div>
-    <div class="lrow"><span class="d">Day 60</span><div class="bar"><i style="width:60%"></i></div><span class="v">$0.53</span><span class="rk">🚀 Expert</span></div>
-    <div class="lrow"><span class="d">Day 70</span><div class="bar"><i style="width:75%"></i></div><span class="v">$1.16</span><span class="rk">🏅 Master</span></div>
-    <div class="lrow"><span class="d">Day 80</span><div class="bar"><i style="width:88%"></i></div><span class="v">$2.53</span><span class="rk">👑 Grandmaster</span></div>
-    <div class="lrow final"><span class="d">Day 90+</span><div class="bar"><i style="width:100%"></i></div><span class="v">$5.50 · max tier</span><span class="rk">⚡ Godlike</span></div>
-  </div>
-</section>
-
-<section class="wrap">
-  <h2>Don't believe it? <span class="gr">Check the math yourself</span> 🎮</h2>
-  <p class="lead">Drag the slider — see exactly what each streak day pays, from Day 1 up. No signup needed to check, and no numbers hidden.</p>
-  <div class="calc">
-    <div class="calc-day"><b id="calc-d">Day 30</b> of your streak</div>
-    <input type="range" id="calc-slider" min="1" max="120" value="30" step="1" aria-label="Streak day" />
-    <div class="calc-grid">
-      <div><b id="calc-day-payout">$0.052</b><span>per day</span></div>
-      <div><b id="calc-week">$0.36</b><span>per week</span></div>
-      <div><b id="calc-year">$19</b><span>per year</span></div>
-      <div><b id="calc-rate">×52</b><span>vs Day 1</span></div>
+<!-- ================= LIVE STATS ================= -->
+<section class="nv-sec" id="live" style="padding:70px 0 10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal" style="margin-bottom:34px">
+      <span class="nv-kicker-tag">Live right now</span>
+      <h2>Real numbers, <span class="nv-grad">refreshed every minute.</span></h2>
     </div>
-    <p class="micro" id="calc-rank" style="margin:6px 0 0">🎯 Earner — Day 90 is the top streak tier</p>
-    <a class="btn cta-big" href="signup.html">Start my Day 1 — free →</a>
+    <div class="nv-livebar reveal" id="livebar" hidden>
+      <span><b id="lv-users">—</b> members</span>
+      <span><b id="lv-claims">—</b> check-ins (24h)</span>
+      <span><b id="lv-paid">$—</b> rewards paid (24h)</span>
+      <span><b id="lv-tasks">—</b> tasks approved (24h)</span>
+    </div>
+    <div class="nv-stats" style="margin-top:18px">
+      <div class="nv-stat reveal"><div class="num nv-grad" id="rk-tasks">—</div><div class="lbl">Tasks approved in 24h</div></div>
+      <div class="nv-stat reveal" data-delay="1"><div class="num nv-grad" id="rk-paid">$—</div><div class="lbl">Rewards paid in 24h</div></div>
+      <div class="nv-stat reveal" data-delay="2"><div class="num nv-grad" data-count="9">0</div><div class="lbl">Platforms you can grow</div></div>
+      <div class="nv-stat reveal" data-delay="3"><div class="num nv-grad"><span data-count="90">0</span>-day</div><div class="lbl">Daily streak ladder</div></div>
+    </div>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>Invite 3 friends. Earn from <span class="gr">their friends too.</span></h2>
-  <p class="lead">Every person you invite pays you 10% of their earnings — forever. Their invites? Another 3%. And one more level below that: 1%. While you sleep.</p>
-  <div class="pyr">
-    <div class="ptier pt1"><span class="pc">10%</span><span class="pl"><b style="color:var(--ink)">Level 1</b> — your direct invites</span></div>
-    <div class="ptier pt2"><span class="pc">3%</span><span class="pl"><b style="color:var(--ink)">Level 2</b> — their invites</span></div>
-    <div class="ptier pt3"><span class="pc">1%</span><span class="pl"><b style="color:var(--ink)">Level 3</b> — their invites' invites</span></div>
+<!-- ================= PLATFORMS ================= -->
+<section class="nv-sec" id="platforms" style="padding-top:60px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">9 platforms</span>
+      <h2>Wherever your audience lives,<br /><span class="nv-grad">FlexFam grows it.</span></h2>
+      <p>Run campaigns or complete tasks on every major network — engagement from real members, tracked on your dashboard in real time.</p>
+    </div>
+    <div class="reveal" style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:900px;margin:0 auto">
+      <span class="nv-plat"><span class="p-dot" style="--pc:#2aabee"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></span>Telegram</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:#e62117"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></span>YouTube</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:linear-gradient(135deg,#f7931d,#e1306c,#833ab4)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="#fff" stroke="none"/></svg></span>Instagram</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:#111827"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>TikTok</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:#000;font-size:15px">X</span>X (Twitter)</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:#1877f2;font-size:17px">f</span>Facebook</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:#7c5cff;font-size:15px">Tv</span>Twitch</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:#e60023;font-size:16px">P</span>Pinterest</span>
+      <span class="nv-plat"><span class="p-dot" style="--pc:#0aa15e"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg></span>Website Visits</span>
+    </div>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>Don't take my word for it 👀</h2>
-  <p class="lead">Real members, real withdrawals — results vary with your streak and tasks.</p>
-  <div class="tst">
-    <div class="card"><div class="stars">★★★★★</div><p>"I've uninstalled every survey app I've ever downloaded. First time the math actually works — Day 52 and my streak alone covers my Spotify + Netflix."</p><div class="who"><span class="av" style="background:linear-gradient(135deg,#7c5cff,#e0489f)">R</span><div><b>Jake R.</b><span>Austin, TX · Day 52 streak</span></div></div></div>
-    <div class="card"><div class="stars">★★★★★</div><p>"The 3-level referral thing is unfair — in a good way. Dropped my invite link in two group chats and now their activity pays me daily too."</p><div class="who"><span class="av" style="background:linear-gradient(135deg,#22cf82,#0f7a48)">P</span><div><b>Madison T.</b><span>Columbus, OH · 15 invites</span></div></div></div>
-    <div class="card"><div class="stars">★★★★☆</div><p>"Cashed out to USDT, hit my wallet the next day. Small at first — but the ladder literally doubles every 10 days. Day 68 today."</p><div class="who"><span class="av" style="background:linear-gradient(135deg,#f7941d,#f2700a)">A</span><div><b>Trey W.</b><span>Atlanta, GA · Day 68 streak</span></div></div></div>
+<!-- ================= EARN + GROW ================= -->
+<section class="nv-sec" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">Earn &amp; grow</span>
+      <h2>Work once. <span class="nv-grad">Benefit twice.</span></h2>
+      <p>Complete campaigns to earn points, then reinvest points into your own growth — or cash out as USDT. Your call, every day.</p>
+    </div>
+    <div class="nv-cards">
+      <a class="nv-card reveal" href="earn.html" style="--a:#38e1ff;--a-soft:rgba(56,225,255,.13)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+        <h3>Earn Points</h3>
+        <p>Short social tasks across 9 platforms pay points instantly. Stack tasks, streaks and quests into one balance.</p>
+        <span class="c-link">Start tasks <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="nv-card reveal" data-delay="1" href="add.html" style="--a:#b8f04e;--a-soft:rgba(184,240,78,.13)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></span>
+        <h3>Launch Campaigns</h3>
+        <p>Set your payout per action (1–20 points) and the community delivers real engagement while you watch the dashboard.</p>
+        <span class="c-link">Add your page <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="nv-card reveal" data-delay="2" href="mining.html" style="--a:#8b7cff;--a-soft:rgba(139,124,255,.15)">
+        <span class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span>
+        <h3>Mine in Background</h3>
+        <p>Free 30 GH/s starter rig mines around the clock. Top up with USDT or points when you want more hashrate.</p>
+        <span class="c-link">Power the rig <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+    <p style="text-align:center;margin-top:40px"><a class="nv-btn nv-btn-ghost" href="how-it-works.html">New here? Read How it Works <svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 </section>
 
-<section class="wrap">
-  <h2>Wait — what's the catch? 😅</h2>
-  <div class="faq">
-    <div class="q"><b>Is it really free?</b><p>Yes. No deposit, no card, no fees to join. FlexFam earns from task creators and advertisers — members get paid for the work.</p></div>
-    <div class="q"><b>How do I withdraw?</b><p>USDT on BEP20 — send it to any exchange or wallet. (UPI works too if you're in India.) Request from the wallet page — payouts are reviewed within 24h on business days.</p></div>
-    <div class="q"><b>Why does the streak reset if I miss a day?</b><p>That's what makes the Day-90 capstone the top tier — it rewards showing up every single day. Set a reminder — checking in takes 60 seconds.</p></div>
-    <div class="q"><b>How much will I realistically earn?</b><p>Small money, honestly. Each social task pays 6–12 points and Day 1 of the streak pays $0.001; the ladder only reaches its top tier after 90 unbroken days. Treat it as pocket change for things you already do — never as a wage.</p></div>
-    <div class="q"><b>What does "social exchange" mean here?</b><p>Mutual growth: you complete follow / subscribe / join / visit tasks for other members, and you post your own page so they do the same for you. Same task types across 9 platforms, including X, TikTok, Twitch, Pinterest and plain website visits.</p></div>
-    <div class="q"><b>Can I earn without inviting anyone?</b><p>Absolutely — streak, tasks, campaigns and mining all pay solo. Referrals just multiply it.</p></div>
+<!-- ================= TESTIMONIALS ================= -->
+<section class="nv-sec" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">Member stories</span>
+      <h2>Creators grow. <span class="nv-grad">Earners cash out.</span></h2>
+    </div>
+    <div class="nv-testis">
+      <div class="nv-testi reveal">
+        <div class="nv-stars">★★★★★</div>
+        <p class="q">"Launched a Telegram campaign with points from tasks and crossed 5,000 members in six weeks. The same account paid for its own growth."</p>
+        <div class="nv-testi-who"><span class="ava" style="--c:#2563eb">RK</span><span><b>Rohan K.</b><span>Channel owner · Jaipur</span></span></div>
+      </div>
+      <div class="nv-testi reveal" data-delay="1">
+        <div class="nv-stars">★★★★★</div>
+        <p class="q">"Task Market escrow sold me. I post logo jobs, funds lock upfront, and finished work pays out in USDT the moment I approve."</p>
+        <div class="nv-testi-who"><span class="ava" style="--c:#7c3aed">SM</span><span><b> Sana M.</b><span>Designer · Hyderabad</span></span></div>
+      </div>
+      <div class="nv-testi reveal" data-delay="2">
+        <div class="nv-stars">★★★★★</div>
+        <p class="q">"Ten minutes of tasks each morning, mining claim, streak saved. Small money, zero risk, and my pages grow on the side."</p>
+        <div class="nv-testi-who"><span class="ava" style="--c:#059669">DP</span><span><b>Deep P.</b><span>Student · Surat</span></span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<div class="final-cta wrap">
-  <div class="pill" style="margin-bottom:16px">👀 Still scrolling? Here's the deal</div>
-  <div class="timer">🎁 Free 60 GH/s mining rig for new signups — offer refreshes in <b id="cd">14:59</b></div>
-  <h2>Do small social tasks today.<br><span class="gr">Grow your own pages</span> every day after.</h2>
-  <p class="sub" style="margin-bottom:26px">Follows, subs, joins and visits — <b>paid in points and real USDT</b>, with a 90-day streak ladder whose Day-90 capstone is the top tier. Start free; the app is the same for everyone.</p>
-  <a class="btn cta-big" href="signup.html">Start my Day 1 — free →</a>
-  <p class="micro">No card · No deposit · No surveys · Paid in USDT</p>
-</div>
+<!-- ================= PRICING ================= -->
+<section class="nv-sec" id="pricing" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-sec-head reveal">
+      <span class="nv-kicker-tag">Simple pricing</span>
+      <h2>Free forever. <span class="nv-grad">Turbo when ready.</span></h2>
+    </div>
+    <div class="nv-prices">
+      <div class="nv-price reveal">
+        <span class="plan">Starter</span>
+        <div class="amt">₹0<small>/forever</small></div>
+        <p class="desc">Everything core, unlimited earning.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Unlimited point earning</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>All 9 platforms supported</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>3 active campaigns</li>
+        </ul>
+        <a href="signup.html" class="nv-btn nv-btn-ghost" style="justify-content:center">Join Free</a>
+      </div>
+      <div class="nv-price featured reveal" data-delay="1">
+        <span class="pop">Most Popular</span>
+        <span class="plan" style="color:#b8f04e">Turbo</span>
+        <div class="amt">₹499<small>/month</small></div>
+        <p class="desc">Bonus points and priority delivery.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Starter</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>500 bonus points / month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>1.5x earning multiplier</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Priority campaign queue</li>
+        </ul>
+        <a href="signup.html" class="nv-btn nv-btn-cta" style="justify-content:center">Go Turbo</a>
+      </div>
+      <div class="nv-price reveal" data-delay="2">
+        <span class="plan">Flex God</span>
+        <div class="amt">₹1,499<small>/month</small></div>
+        <p class="desc">Full arsenal for power creators.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Turbo</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>2,000 bonus points / month</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>2x earning multiplier</li>
+        </ul>
+        <a href="signup.html" class="nv-btn nv-btn-ghost" style="justify-content:center">Become Flex God</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="nv-sec" style="padding-top:10px">
+  <div class="nv-wrap">
+    <div class="nv-final reveal">
+      <span class="nv-final-coin" style="font-size:150px;top:-30px;left:24px" aria-hidden="true">₮</span>
+      <span class="nv-final-coin" style="font-size:110px;bottom:-24px;right:34px" aria-hidden="true">✦</span>
+      <h2>Grow today. Earn tonight.</h2>
+      <p>Create your free account, claim 25 bonus points and a free mining rig, then finish your first task in under two minutes.</p>
+      <a href="signup.html" class="nv-btn nv-btn-lg">Claim 25 Free Points <svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="note">No card needed · 100% free to start · Withdraw from $10</p>
+    </div>
+  </div>
+</section>
 
 <!-- Independent, non-rewarded banner placement -->
 <aside class="ff-sponsor-banner" aria-label="Advertisement">
   <span class="ff-sponsor-label">Advertisement</span>
   <script src="assets/js/sponsor-banner.js?v=2.0"></script>
 </aside>
+
+<!-- ================= FOOTER ================= -->
 <footer>
-  <div class="wrap">FlexFam — free social exchange platform: earn points &amp; USDT for small social tasks · <a href="index.html">home</a> · <a href="ads.html">banners</a> · <a href="download.html">downloads</a> · <a href="login.html">login</a><br>
-  Earnings depend entirely on your own activity, streak and referrals — there is no guaranteed income. Streak figures shown are the public 90-day ladder tiers, with Day 90 as the capstone (maximum) tier. This is not financial advice — don't quit your job over a streak app. 🐉</div>
-<p style="text-align:center;margin:16px 0"><a href="how-it-works.html">Guide: how tasks, points and campaigns work</a></p>
+  <div class="nv-wrap">
+    <div class="nv-foot-grid">
+      <div>
+        <a class="nv-logo" href="index.html" aria-label="FlexFam home">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><defs><linearGradient id="lgf2" x1="0" y1="0" x2="48" y2="48"><stop stop-color="#B8F04E"/><stop offset=".55" stop-color="#3DDC84"/><stop offset="1" stop-color="#38E1FF"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lgf2)"/><path d="M26 7L12.5 27.5H22L19.5 41 35.5 19.5H25.5L26 7z" fill="#0A1606"/></svg>
+          Flex<span class="nv-logo-fam">Fam</span>
+        </a>
+        <p class="nv-foot-about">The free social exchange platform — earn points, mine USDT, grow your pages. Nine platforms, one fam.</p>
+      </div>
+      <div>
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="earn.html">Earn Points</a></li>
+          <li><a href="tasks.html">Task Market (USDT)</a></li>
+          <li><a href="mining.html">Cloud Mining</a></li>
+          <li><a href="wallet.html">USDT Wallet</a></li>
+          <li><a href="quests.html">Quests &amp; Badges</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Creators</h5>
+        <ul>
+          <li><a href="add.html">Add Page</a></li>
+          <li><a href="refer.html">Refer &amp; Earn</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Support</h5>
+        <ul>
+          <li><a href="how-it-works.html">How it Works</a></li>
+          <li><a href="support.html">Help &amp; Support</a></li>
+          <li><a href="ads.html">Banners</a></li>
+          <li><a href="download.html">Downloads</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="nv-foot-bar">
+      <span>© <span data-year>2026</span> FlexFam. All rights reserved.</span>
+      <span>Grow every page. Earn from every tap.</span>
+    </div>
+  </div>
 </footer>
 
-<div class="exit-modal" id="exit-modal">
-  <div class="exit-card">
-    <span class="exit-x" id="exit-close">✕</span>
-    <div class="pill" style="margin-bottom:14px"><span class="pulse-dot"></span> wait — one second</div>
-    <h2 style="font-size:clamp(20px,4vw,26px)">Your free <span class="grad">60 GH/s rig</span> is still on the table 🎁</h2>
-    <p class="sub" style="margin:12px auto 20px">Day 1 takes 60 seconds. You'll see <b>points, real USDT payouts and your own page growing</b> — and you can leave any time, no card was ever asked for.</p>
-    <a class="btn cta-big" href="signup.html">Claim my free rig now →</a>
-    <p class="micro" style="margin-top:12px">No card · No deposit · Leave anytime</p>
+<div class="float-cta" data-guest-only><a class="nv-btn nv-btn-cta" href="signup.html">Join Free — Claim 25 Points</a></div>
+
+<!-- exit offer -->
+<div class="nv-exit" id="exitModal" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+  <div class="nv-exit-card">
+    <button class="nv-exit-close" id="exit-close" type="button" aria-label="Close">✕</button>
+    <span class="nv-kicker-tag">Before you go</span>
+    <h2 id="exitTitle">Your 25 free points<br />are still unclaimed</h2>
+    <p>Join in two minutes, grab the welcome bonus and a free mining rig, and finish your first earning task today. It costs nothing.</p>
+    <a href="signup.html" class="nv-btn nv-btn-cta nv-btn-lg" id="exit-cta" style="margin-top:26px">Claim My Free Points</a>
   </div>
 </div>
 
-<div class="float-cta"><a class="btn" href="signup.html">Start free — Day 1 →</a></div>
-
+<script src="assets/js/supabase-config.js?v=2.0"></script>
+<script src="assets/js/ff-analytics.js?v=2.0"></script>
+<script src="assets/js/main.js?v=2.8"></script>
+<script src="assets/js/wallet.js?v=2.6"></script>
+<script src="assets/js/landing-bg.js?v=1.1"></script>
+<script src="assets/js/message-view.js?v=1.1"></script>
+<script src="assets/js/bell.js?v=1.1"></script>
 <script>
 (function () {
-  /* reel video: autoplay jab screen me ho, bahar ho to pause (data bachao) */
-  try {
-    var vid = document.getElementById("ff-reel");
-    var calm = false;
-    try { calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-    if (vid) {
-      if (!calm && "IntersectionObserver" in window) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (en) {
-            if (en.isIntersecting) { vid.play().catch(function () {}); }
-            else { vid.pause(); }
+  "use strict";
+  function ready(fn) {
+    if (document.readyState !== "loading") fn();
+    else document.addEventListener("DOMContentLoaded", fn);
+  }
+  ready(function () {
+    /* rotating headline word */
+    var rw = document.getElementById("rw");
+    if (rw) {
+      var words = ["every tap.", "every task.", "every day.", "every scroll."];
+      var wi = 0;
+      setInterval(function () {
+        rw.classList.add("out");
+        setTimeout(function () {
+          wi = (wi + 1) % words.length;
+          rw.textContent = words[wi];
+          rw.classList.remove("out");
+        }, 300);
+      }, 2600);
+    }
+
+    /* live members counter */
+    var lc = document.getElementById("liveCount");
+    if (lc) {
+      var n = 2384;
+      setInterval(function () {
+        n += 1 + Math.floor(Math.random() * 3);
+        lc.textContent = n.toLocaleString("en-US");
+      }, 3600);
+    }
+
+    /* cycling proof feed */
+    var pf = document.getElementById("pfMsg");
+    if (pf) {
+      var feed = [
+        { n: "@nehavlogs",    t: "grew on Instagram by", v: "+640 followers", c: "#db2777", ch: "N" },
+        { n: "@techguru.reels", t: "earned",             v: "+180 points",    c: "#2563eb", ch: "T" },
+        { n: "@desifoodies",  t: "withdrew",             v: "15.00 USDT",     c: "#d97706", ch: "D" },
+        { n: "@kavyacreates", t: "claimed",              v: "+25 bonus pts",  c: "#059669", ch: "K" },
+        { n: "@fitwithsimran", t: "cashed out",          v: "9.40 USDT",      c: "#7c3aed", ch: "F" }
+      ];
+      var fi = 0;
+      setInterval(function () {
+        fi = (fi + 1) % feed.length;
+        var f = feed[fi];
+        pf.innerHTML =
+          '<span class="nv-pf-ava" style="--c:' + f.c + '">' + f.ch + "</span>" +
+          "<span><b>" + f.n + "</b> " + f.t + ' <b class="g">' + f.v + "</b></span>";
+        pf.classList.remove("swap");
+        void pf.offsetWidth;
+        pf.classList.add("swap");
+      }, 3200);
+    }
+
+    /* live stats ticker — real numbers from Supabase; stays hidden until first successful load */
+    var LB = document.getElementById("livebar");
+    if (LB) {
+      var lvSet = function (id, v, pre) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = (pre || "") + Number(v).toLocaleString("en-US");
+      };
+      var lvLoad = function () {
+        fetch("https://ekrqtlbwaotgdtrpqhrc.supabase.co/rest/v1/rpc/live_stats", {
+          method: "POST",
+          headers: { "apikey": "sb_publishable_Q1b_FF9Htl4j30dHashaQQ_8ydq1MU8",
+                     "Authorization": "Bearer sb_publishable_Q1b_FF9Htl4j30dHashaQQ_8ydq1MU8",
+                     "Content-Type": "application/json" },
+          body: "{}"
+        }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+          if (!d || typeof d.claims_24h === "undefined") return;
+          lvSet("lv-users", d.users_total || 0);
+          lvSet("lv-claims", d.claims_24h || 0);
+          lvSet("lv-paid", d.paid_24h || 0, "$");
+          lvSet("lv-tasks", d.tasks_24h || 0);
+          LB.hidden = false;
+          var rkT = document.getElementById("rk-tasks"), rkP = document.getElementById("rk-paid");
+          if (rkT) rkT.textContent = Number(d.tasks_24h || 0).toLocaleString("en-US");
+          if (rkP) rkP.textContent = "$" + Number(d.paid_24h || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }).catch(function () {});
+      };
+      lvLoad();
+      setInterval(lvLoad, 60000);
+    }
+
+    /* exit offer — desktop only, once per browser */
+    var em = document.getElementById("exitModal");
+    if (em) {
+      var closeBtn = document.getElementById("exit-close");
+      var hide = function () { em.classList.remove("show"); };
+      try {
+        if (!window.matchMedia("(pointer: fine)").matches && window.matchMedia("(pointer: coarse)").matches) { /* touch: skip */ }
+        else if (!localStorage.getItem("ff_exit_shown")) {
+          document.addEventListener("mouseleave", function (e) {
+            if (!e.relatedTarget && e.clientY <= 8) {
+              try { localStorage.setItem("ff_exit_shown", "1"); } catch (_) {}
+              em.classList.add("show");
+            }
           });
-        }, { threshold: 0.35 });
-        io.observe(vid);
-      }
-      var btn = document.getElementById("reel-sound");
-      if (btn) {
-        btn.addEventListener("click", function () {
-          vid.muted = !vid.muted;
-          btn.classList.toggle("on", !vid.muted);
-          btn.setAttribute("aria-label", vid.muted ? "Unmute video" : "Mute video");
-          if (!vid.muted) vid.play().catch(function () {});
-        });
-      }
+        }
+      } catch (_) {}
+      if (closeBtn) closeBtn.addEventListener("click", hide);
+      var cta = document.getElementById("exit-cta");
+      if (cta) cta.addEventListener("click", hide);
+      em.addEventListener("click", function (e) { if (e.target === em) hide(); });
     }
-  } catch (e) {}
 
-  /* rocket strip counters are NOT decorative placeholders — they stay at "—"
-     until the real live_stats RPC below answers, so nothing invented is shown. */
-  /* referral pass-through: ?ref= / ?r= from ads/reddit -> carried to signup links */
-  try {
-    var q = new URLSearchParams(location.search);
-    var rc = q.get("ref") || q.get("r");
-    if (rc) {
-      document.querySelectorAll('a[href="signup.html"]').forEach(function (a) {
-        a.href = "signup.html?ref=" + encodeURIComponent(rc);
-      });
+    /* mobile floating CTA after hero */
+    var hero = document.querySelector(".nv-hero"), fc = document.querySelector(".float-cta");
+    if (hero && fc && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { fc.classList.toggle("show", !e.isIntersecting); });
+      }, { threshold: 0 }).observe(hero);
     }
-  } catch (e) {}
-
-  /* count-up stats */
-  var counted = false;
-  function countUp() {
-    if (counted) return; counted = true;
-    document.querySelectorAll("[data-count]").forEach(function (el) {
-      var target = parseFloat(el.getAttribute("data-count")) || 0;
-      var pre = el.getAttribute("data-prefix") || "";
-      var suf = el.getAttribute("data-suffix") || "";
-      var t0 = performance.now(), dur = 1400;
-      function tick(t) {
-        var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        var v = target * e;
-        el.textContent = pre + (target % 1 ? v.toFixed(1) : Math.round(v).toLocaleString("en-US")) + suf;
-        if (p < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    });
-  }
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) countUp(); }); }, { threshold: .4 });
-    io.observe(document.querySelector(".stats"));
-  } else { countUp(); }
-
-  /* 15-min urgency countdown (localStorage me persist) */
-  var KEY = "ff_landing_cd";
-  var end = parseInt(localStorage.getItem(KEY) || "0", 10);
-  if (!end || end < Date.now()) { end = Date.now() + 15 * 60 * 1000; localStorage.setItem(KEY, String(end)); }
-  var cd = document.getElementById("cd");
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  setInterval(function () {
-    var left = Math.max(0, end - Date.now());
-    var m = Math.floor(left / 60000), s = Math.floor((left % 60000) / 1000);
-    cd.textContent = pad(m) + ":" + pad(s);
-    if (left <= 0) { end = Date.now() + 15 * 60 * 1000; localStorage.setItem(KEY, String(end)); }
-  }, 1000);
-
-  /* money rain */
-  var rain = document.querySelector(".rain");
-  if (rain) {
-    ["💵","💰","🪙","💵","💰","🪙","💵","💰","🪙","💵","💰","🪙"].forEach(function (em) {
-      var s = document.createElement("span");
-      s.textContent = em;
-      s.style.left = (3 + Math.random() * 92) + "%";
-      s.style.animationDuration = (7 + Math.random() * 7) + "s";
-      s.style.animationDelay = (Math.random() * 9) + "s";
-      s.style.fontSize = (15 + Math.random() * 14) + "px";
-      rain.appendChild(s);
-    });
-  }
-
-  /* scroll progress bar */
-  var prog = document.getElementById("prog");
-  window.addEventListener("scroll", function () {
-    var h = document.documentElement;
-    prog.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%";
-  }, { passive: true });
-
-  /* ladder bars animate in */
-  var lad = document.querySelector(".ladder");
-  if (lad) {
-    var bars = lad.querySelectorAll(".bar i");
-    bars.forEach(function (b) { b.dataset.w = b.style.width; b.style.width = "0"; b.style.transition = "width 1.1s cubic-bezier(.22,1,.36,1)"; });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (es, io) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { bars.forEach(function (b, i) { setTimeout(function () { b.style.width = b.dataset.w; }, i * 90); }); io.disconnect(); }
-        });
-      }, { threshold: .25 }).observe(lad);
-    } else bars.forEach(function (b) { b.style.width = b.dataset.w; });
-  }
-
-  /* payout calculator — real ladder math */
-  var sl = document.getElementById("calc-slider");
-  if (sl) {
-    var L = [0.001,0.002,0.003,0.004,0.006,0.007,0.008,0.009,0.010,0.011,
-             0.012,0.013,0.014,0.015,0.017,0.018,0.019,0.021,0.022,0.024,
-             0.026,0.028,0.030,0.033,0.035,0.039,0.041,0.044,0.048,0.052,
-             0.056,0.061,0.066,0.072,0.077,0.083,0.089,0.097,0.100,0.110,
-             0.12,0.13,0.14,0.15,0.16,0.18,0.19,0.21,0.22,0.24,
-             0.26,0.28,0.31,0.33,0.36,0.39,0.42,0.45,0.49,0.53,
-             0.57,0.62,0.67,0.73,0.78,0.85,0.92,0.99,1.07,1.16,
-             1.25,1.36,1.47,1.58,1.71,1.85,2.00,2.16,2.34,2.53,
-             2.73,2.95,3.19,3.45,3.73,4.03,4.36,4.71,5.09,5.50];
-    var RK = [[91,"⚡ Godlike"],[81,"🐉 Legend"],[71,"👑 Grandmaster"],[61,"🏅 Master"],[51,"🚀 Expert"],[41,"🎖️ Veteran"],[31,"⚙️ Grinder"],[21,"🎯 Earner"],[11,"💪 Hustler"],[1,"🌱 Rookie"]];
-    function fmt(v) { return "$" + (v >= 1 ? v.toFixed(2) : v.toFixed(3)); }
-    function upd() {
-      var d = parseInt(sl.value, 10);
-      var pay = d >= 91 ? 5.5 : L[d - 1];
-      var rk = ""; for (var i = 0; i < RK.length; i++) if (d >= RK[i][0]) { rk = RK[i][1]; break; }
-      document.getElementById("calc-d").textContent = "Day " + d;
-      document.getElementById("calc-day-payout").textContent = fmt(pay) + (d >= 91 ? " (max)" : "");
-      document.getElementById("calc-week").textContent = fmt(pay * 7);
-      document.getElementById("calc-year").textContent = "$" + Math.floor(pay * 365).toLocaleString("en-US");
-      /* "vs Day 1" multiple instead of an hourly-rate claim */
-      document.getElementById("calc-rate").textContent = "×" + Math.max(1, Math.round(pay / L[0])).toLocaleString("en-US");
-      document.getElementById("calc-rank").textContent = rk + (d >= 91 ? " — Day-90 capstone tier reached" : " — keep going, Day 90 is the top streak tier");
-    }
-    sl.addEventListener("input", upd);
-    upd();
-  }
-
-  /* exit-intent (once per session) */
-  var em = document.getElementById("exit-modal");
-  if (em && !localStorage.getItem("ff_exit_shown")) {
-    document.addEventListener("mouseout", function (e) {
-      if (!e.relatedTarget && e.clientY <= 8) {
-        localStorage.setItem("ff_exit_shown", "1");
-        em.classList.add("show");
-      }
-    });
-    document.getElementById("exit-close").addEventListener("click", function () { em.classList.remove("show"); });
-    em.addEventListener("click", function (e) { if (e.target === em) em.classList.remove("show"); });
-  }
-
-  /* live stats ticker — real numbers from Supabase; stays hidden until first successful load */
-  var LB = document.getElementById("livebar");
-  if (LB) {
-    var lvSet = function (id, v, pre) {
-      var el = document.getElementById(id);
-      if (el) el.textContent = (pre || "") + Number(v).toLocaleString("en-US");
-    };
-    var lvLoad = function () {
-      fetch("https://ekrqtlbwaotgdtrpqhrc.supabase.co/rest/v1/rpc/live_stats", {
-        method: "POST",
-        headers: { "apikey": "sb_publishable_Q1b_FF9Htl4j30dHashaQQ_8ydq1MU8",
-                   "Authorization": "Bearer sb_publishable_Q1b_FF9Htl4j30dHashaQQ_8ydq1MU8",
-                   "Content-Type": "application/json" },
-        body: "{}"
-      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-        if (!d || typeof d.claims_24h === "undefined") return;
-        lvSet("lv-users", d.users_total || 0);
-        lvSet("lv-claims", d.claims_24h || 0);
-        lvSet("lv-paid", d.paid_24h || 0, "$");
-        lvSet("lv-tasks", d.tasks_24h || 0);
-        LB.hidden = false;
-        /* same real payload feeds the rocket strip — no invented numbers */
-        var rkT = document.getElementById("rk-tasks"), rkP = document.getElementById("rk-paid");
-        if (rkT) rkT.textContent = Number(d.tasks_24h || 0).toLocaleString("en-US");
-        if (rkP) rkP.textContent = "$" + Number(d.paid_24h || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }).catch(function () {});
-    };
-    lvLoad();
-    setInterval(lvLoad, 60000);
-  }
-
-  /* mobile floating CTA after hero */
-  var hero = document.querySelector(".hero"), fc = document.querySelector(".float-cta");
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { fc.classList.toggle("show", !e.isIntersecting); });
-    }, { threshold: 0 }).observe(hero);
-  }
+  });
 })();
 </script>
-
-
-
+<script src="https://bauval.org/14/2b37c852b12c715a01df6d09b7680298" data-cfasync="false"></script>
 </body>
 </html>
