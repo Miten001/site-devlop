@@ -246,7 +246,7 @@ body.nv .mobile-nav a.active { color: var(--nv-gold); }
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(242,243,255,0.75);
 }
-/* Pretty italic-serif accent word ("every day.") with a gradient underline */
+/* Pretty italic-serif accent word with a gradient underline */
 .nv-accent-it {
   position: relative;
   display: inline-block;
