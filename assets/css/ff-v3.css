@@ -384,6 +384,47 @@ body.nv .mobile-nav a.active { color: var(--nv-gold); }
   to   { opacity: 1;   transform: scale(1.25) rotate(25deg); }
 }
 
+/* Payout goal meter under the hero card */
+.nv-hero-right { min-width: 0; }
+.nv-goal {
+  margin-top: 30px; padding: 22px 24px 16px; border-radius: 24px;
+  background: linear-gradient(160deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,194,77,0.28);
+  box-shadow: 0 24px 50px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.nv-goal-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.nv-goal-label { font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--nv-mute); }
+.nv-goal-amt { font-family: "Bricolage Grotesque", sans-serif; font-size: 25px; font-weight: 800; color: #fff; }
+.nv-goal-amt .goal-of { font-family: "Inter", sans-serif; font-size: 13px; font-weight: 600; color: var(--nv-mute); }
+.nv-goal-bar {
+  position: relative; height: 16px; border-radius: 99px; margin-top: 20px;
+  background: rgba(255,255,255,0.08); box-shadow: inset 0 2px 6px rgba(0,0,0,0.4);
+}
+.nv-goal-fill {
+  height: 100%; width: 0; border-radius: 99px;
+  background: linear-gradient(92deg, #FFC24D, #FF7A59 55%, #FF5C7A);
+  box-shadow: 0 0 18px rgba(255,122,89,0.55);
+  transition: width 1.8s cubic-bezier(.22,1,.36,1);
+}
+.nv-goal.in .nv-goal-fill { width: 74%; }
+.nv-goal-coin {
+  position: absolute; top: 50%; left: 0; transform: translate(-50%,-50%);
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 16px; font-weight: 800; color: #3A1C00;
+  background: radial-gradient(circle at 32% 30%, #FFE9B8, #F5A623 62%, #D97E06);
+  box-shadow: 0 8px 20px rgba(245,166,35,.55);
+  transition: left 1.8s cubic-bezier(.22,1,.36,1);
+}
+.nv-goal.in .nv-goal-coin { left: 74%; }
+.nv-goal-ticks { display: flex; justify-content: space-between; margin-top: 10px; font-size: 11.5px; font-weight: 700; color: var(--nv-mute); }
+.nv-goal-ticks .goal-max { color: var(--nv-gold); }
+.nv-goal-note { margin-top: 12px; font-size: 13.5px; color: var(--nv-dim); }
+.nv-goal-note b { color: var(--nv-gold); }
+.nv-goal-note a { color: var(--nv-gold); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 920px) {
+  .nv-goal { max-width: 440px; margin-left: auto; margin-right: auto; }
+}
+
 /* ---- ticker ---- */
 .nv-ticker {
   border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08);
@@ -661,5 +702,6 @@ body.nv .reveal[data-delay="3"] { transition-delay: .36s; }
 @media (prefers-reduced-motion: reduce) {
   .nv-marquee, .nv-bars i, .nv-float-chip, .nv-coin-float, .nv-rig-bars .rb i, .nv-eyebrow .dot, .nv-ticker .live-dot, .nv-moneybg .nv-money, .nv-accent-it, .nv-phone::after, .nv-phone-glow, .nv-spark { animation: none !important; }
   body.nv .reveal { opacity: 1; transform: none; transition: none; }
+  .nv-goal-fill, .nv-goal-coin { transition: none; }
   .btn-hot { animation: none; }
 }
