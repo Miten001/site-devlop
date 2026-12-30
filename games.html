@@ -108,11 +108,11 @@
     <section class="gm-card">
       <h3>🎡 Lucky Spin</h3>
       <p class="desc">One spin every day. Where the wheel stops, that many points are yours.</p>
-      <span class="gm-reward">Win $10–$120 pts · daily</span>
+      <span class="gm-reward">Win 10–120 pts · daily</span>
       <div class="gm-play">
         <div class="gm-wheel-wrap">
           <div class="gm-wheel-pointer"></div>
-          <div class="gm-wheel" id="gmWheel"><span class="gm-wheel-hub">$</span></div>
+          <div class="gm-wheel" id="gmWheel"><span class="gm-wheel-hub">⭐</span></div>
         </div>
       </div>
       <p class="gm-status" id="gmSpinStatus"></p>
@@ -569,7 +569,7 @@
     G.PRIZES.forEach(function (p, i) {
       var s = document.createElement("span");
       s.className = "seg";
-      s.textContent = "$" + p;
+      s.textContent = p + " pts";
       var mid = i * 60 + 30;
       s.style.transform = "translate(-50%,-50%) rotate(" + mid + "deg) translateY(-84px)";
       wheel.appendChild(s);
