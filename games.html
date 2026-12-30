@@ -40,7 +40,7 @@
 .gm-tt-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
 .gm-tt-stat{background:#fff;border:1px solid #e5d9b8;border-radius:14px;padding:10px 16px;min-width:110px}.gm-tt-stat b{display:block;font-size:22px;color:#087653}.gm-tt-stat span{font-size:12px;color:#7a8a81;font-weight:700}
 .gm-tt-area{position:relative;height:300px;display:flex;align-items:center;justify-content:center;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.gm-tt-coin{width:230px;height:230px;border-radius:50%;border:10px solid #e8a91c;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f5b942 55%,#d98e04);font-size:96px;font-weight:900;color:#7a4d00;cursor:pointer;box-shadow:0 18px 40px #d98e0455,inset 0 -12px 24px #b97a0066;transition:transform .07s;-webkit-tap-highlight-color:transparent}
+.gm-tt-coin{width:230px;height:230px;border-radius:50%;border:none;padding:0;background:none;cursor:pointer;box-shadow:0 18px 40px #d98e0455;transition:transform .07s;-webkit-tap-highlight-color:transparent;overflow:hidden}.gm-tt-coin img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;pointer-events:none;transform:scale(1.04)}
 .gm-tt-coin:active{transform:scale(.93)}
 .gm-tt-coin:disabled{opacity:.5;cursor:default}
 .gm-tt-float{position:absolute;font-weight:900;font-size:26px;color:#087653;pointer-events:none;animation:ttfloat .85s ease-out forwards;text-shadow:0 2px 0 #fff}
@@ -159,7 +159,7 @@
     <!-- Tap Tap -->
     <section class="gm-card gm-taptap" data-extra="tap">
       <h3>👆 Tap Tap Coin</h3>
-      <p class="desc">Big coin ko tap-tap karo! Har tap par points, energy time ke saath refill hoti hai (ad click par energy nahi milti). Level upgrade karo to per-tap points badhenge. Ye Tap Tap points <b>demo/local points</b> hain (is browser me save) — guaranteed USDT nahi.</p>
+      <p class="desc">Tap-tap the big anime coin! Every tap earns points, and energy refills over time (clicking ads does not refill energy). Upgrade your level to earn more points per tap. These Tap Tap points are <b>demo/local points</b> (saved in this browser) — not guaranteed USDT.</p>
       <span class="gm-reward" id="gmTtReward">+1 pt per tap</span>
       <div class="gm-tt-stats">
         <div class="gm-tt-stat"><b id="gmTtPoints">0</b><span>Tap Points</span></div>
@@ -167,7 +167,7 @@
         <div class="gm-tt-stat"><b id="gmTtCombo">0/300</b><span>Daily Combo Taps</span></div>
       </div>
       <div class="gm-tt-area" id="gmTapArea">
-        <button type="button" class="gm-tt-coin" id="gmTapBtn" aria-label="Tap the big coin">🪙</button>
+        <button type="button" class="gm-tt-coin" id="gmTapBtn" aria-label="Tap the anime coin"><img src="assets/anime-coin.svg" alt="Anime coin" draggable="false"></button>
       </div>
       <div class="gm-tt-bar"><i id="gmTtEnergyFill" style="width:100%"></i></div>
       <p class="gm-status">⚡ Energy: <b id="gmTtEnergy">500</b>/<span id="gmTtEnergyMax">500</span> · refill <span id="gmTtRefill">20</span>/min</p>
@@ -862,7 +862,7 @@ var now=new Date(),parts=S.birthday.split("-"),isToday=Number(parts[1])===now.ge
 if(isToday&&S.birthdayClaimedYear!==now.getFullYear()){el("gmBirthdayBtn").textContent="Claim Birthday Bonus 🎉";status("gmBirthdayStatus","🎂 Happy Birthday! Your bonus is ready to claim!")}
 else if(isToday){status("gmBirthdayStatus","Birthday bonus claimed this year ✓")}
 else{el("gmBirthdayBtn").textContent="Save Birthday";status("gmBirthdayStatus","Saved ✓ Come back on your birthday to claim +"+cfg.birthday.reward+" demo pts")}}
-el("gmBirthdayBtn").onclick=function(){var v=el("gmBirthday").value;if(!v){status("gmBirthdayStatus","Pehle apni birthday date select karo");return}
+el("gmBirthdayBtn").onclick=function(){var v=el("gmBirthday").value;if(!v){status("gmBirthdayStatus","Please select your birthday date first");return}
 S.birthday=v;var now=new Date(),parts=v.split("-");
 if(Number(parts[1])===now.getMonth()+1&&Number(parts[2])===now.getDate()&&S.birthdayClaimedYear!==now.getFullYear()){
 S.birthdayClaimedYear=now.getFullYear();award(cfg.birthday.reward);status("gmBirthdayStatus","🎉 Happy Birthday! +"+cfg.birthday.reward+" demo pts added!");el("gmBirthdayBtn").textContent="Save Birthday";return}
@@ -877,7 +877,7 @@ return '<div class="gm-post">'+(post.seed?"":'<button type="button" data-del="'+
 "<b>"+esc(post.name)+"</b>"+esc(post.msg)+"<br><small>"+esc(post.day)+"</small></div>"}).join("");
 w.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){S.wall.splice(Number(b.getAttribute("data-del")),1);save();renderWall()}})}
 el("gmWallBtn").onclick=function(){var name=el("gmWallName").value.trim().slice(0,24)||"Fam Member";
-var msg=el("gmWallMsg").value.trim().slice(0,140);if(!msg){status("gmWallStatus","Pehle kuch likho ✍️");return}
+var msg=el("gmWallMsg").value.trim().slice(0,140);if(!msg){status("gmWallStatus","Please write something first ✍️");return}
 S.wall.unshift({name:name,msg:msg,day:today()});S.wall=S.wall.slice(0,50);el("gmWallMsg").value="";
 if(S.wallBonusDay!==today()){S.wallBonusDay=today();award(cfg.famwall.reward);status("gmWallStatus","Posted! +"+cfg.famwall.reward+" demo pts for today's first post 🎉")}
 else{save();status("gmWallStatus","Posted on the Fam Wall ✓")}
@@ -908,7 +908,7 @@ if(S.week!==weekKey)S={week:weekKey,entries:[],voted:{}};
 function save(){try{localStorage.flexfam_meme_v1=JSON.stringify(S)}catch(e){el("gmMemeStatus").textContent="Image too large to save in browser — try a smaller photo."}}
 var imgData="";
 el("gmMemeFile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;
-if(f.size>1500000){el("gmMemeStatus").textContent="Photo 1.5MB se chhoti rakho (demo browser storage).";return}
+if(f.size>1500000){el("gmMemeStatus").textContent="Please keep the photo under 1.5MB (demo browser storage).";return}
 var r=new FileReader();r.onload=function(){imgData=r.result;var im=el("gmMemePreview");im.src=imgData;im.style.display="block"};r.readAsDataURL(f)});
 function render(){var w=el("gmMemeWall");
 var seed=S.entries.length?[]:[{name:"FlexFam",caption:"Demo entry — your meme will appear here!",votes:12,seed:1}];
@@ -917,14 +917,14 @@ return '<div class="gm-post">'+(e.img?'<img src="'+e.img+'" alt="Meme entry" sty
 "<b>"+esc(e.name)+"</b>"+esc(e.caption)+"<br><small>❤️ "+(e.votes||0)+" votes"+(e.seed?" · demo":"")+"</small> "+
 (e.seed?"":'<button type="button" data-vote="'+(idx-seed.length)+'">Vote ❤️</button>')+"</div>"}).join("");
 w.querySelectorAll("[data-vote]").forEach(function(b){b.onclick=function(){var i=Number(b.getAttribute("data-vote"));
-if(S.voted[i]){el("gmMemeStatus").textContent="Is entry ko vote de diya hai ✓";return}
+if(S.voted[i]){el("gmMemeStatus").textContent="You have already voted for this entry ✓";return}
 S.voted[i]=1;S.entries[i].votes=(S.entries[i].votes||0)+1;save();render();
 el("gmMemeStatus").textContent="Vote counted (demo) ❤️"}})}
 el("gmMemeBtn").onclick=function(){var cap=el("gmMemeCaption").value.trim().slice(0,80);
-if(!imgData&&!cap){el("gmMemeStatus").textContent="Pehle meme photo select karo ya caption likho 😂";return}
+if(!imgData&&!cap){el("gmMemeStatus").textContent="Please select a meme photo or write a caption first 😂";return}
 S.entries.unshift({name:el("gmMemeName").value.trim().slice(0,24)||"Fam Member",caption:cap,img:imgData,votes:0});
 S.entries=S.entries.slice(0,20);save();render();
-el("gmMemeStatus").textContent="Meme submitted (demo/local) 🎉 Winner Sunday ko announce hoga!"};
+el("gmMemeStatus").textContent="Meme submitted (demo/local) 🎉 The winner will be announced on Sunday!"};
 render();
 })();
 </script>
@@ -960,7 +960,7 @@ var cb=el("gmTtComboBtn");
 cb.disabled=!(S.comboTaps>=tc.comboTarget&&!S.comboClaimed);
 cb.textContent=S.comboClaimed?"🎁 Combo Claimed ✓":"🎁 Claim Daily Combo +"+tc.comboBonus;
 save()}
-el("gmTapBtn").addEventListener("pointerdown",function(e){refill();if(S.energy<1||S.dayTaps>=tc.dailyTapLimit){if(S.dayTaps>=tc.dailyTapLimit)el("gmTapStatus").textContent="Daily tap limit complete ✓ Kal phir tap karo!";render();return}
+el("gmTapBtn").addEventListener("pointerdown",function(e){refill();if(S.energy<1||S.dayTaps>=tc.dailyTapLimit){if(S.dayTaps>=tc.dailyTapLimit)el("gmTapStatus").textContent="Daily tap limit reached ✓ Come back tomorrow to tap again!";render();return}
 S.energy-=1;S.dayTaps++;S.points+=perTap();S.comboTaps++;
 var area=el("gmTapArea"),r=area.getBoundingClientRect(),f=document.createElement("span");
 f.className="gm-tt-float";f.textContent="+"+perTap();
@@ -969,7 +969,7 @@ area.appendChild(f);setTimeout(function(){f.remove()},860);
 if(navigator.vibrate)navigator.vibrate(8);
 render()});
 el("gmTtUpgrade").onclick=function(){if(S.level>=10||S.points<upCost())return;S.points-=upCost();S.level++;render();
-el("gmTapStatus").innerHTML="🎉 Level up! Ab har tap +"+perTap()+" pts"};
+el("gmTapStatus").innerHTML="🎉 Level up! Now every tap earns +"+perTap()+" pts"};
 el("gmTtComboBtn").onclick=function(){if(S.comboTaps<tc.comboTarget||S.comboClaimed)return;
 S.comboClaimed=1;S.points+=tc.comboBonus;render();
 el("gmTapStatus").innerHTML="🎁 Daily combo complete! +"+tc.comboBonus+" demo pts"};

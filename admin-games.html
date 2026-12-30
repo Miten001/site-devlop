@@ -7,8 +7,8 @@ button{background:linear-gradient(130deg,#087653,#065b43);color:#fff;border:0;bo
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#fff;border:1px solid #dce8e1;border-radius:16px;padding:16px}.stat b{font-size:26px;display:block}
 .warn{background:#fff8e9;border:1px solid #dbc89f;border-radius:14px;padding:15px;line-height:1.6}.msg{color:#087653;font-weight:800}@media(max-width:560px){.row{grid-template-columns:1fr 70px 95px}}
 </style></head><body><header><a href="admin.html">← Admin Panel</a><a href="games.html">View Games →</a></header>
-<main class="wrap"><h1>🎮 Games Admin</h1><p>Har feature on/off karo aur reward points set karo.</p>
-<div class="warn"><b>Note:</b> Settings abhi is browser ke localStorage me save hoti hain — sirf isi device/browser par apply hongi. Sab users ke liye backend (Supabase) jodna hoga; uske liye SQL file ready hai: <code>supabase-games.sql</code>. Password chat me mat bhejo — Supabase SQL Editor me khud paste karna hoga.</div>
+<main class="wrap"><h1>🎮 Games Admin</h1><p>Turn each feature on or off and set its reward points.</p>
+<div class="warn"><b>Note:</b> Settings are currently saved in this browser's localStorage — they apply only on this device/browser. For all users, the backend (Supabase) must be connected; the SQL file for that is ready: <code>supabase-games.sql</code>. Do not send your password in chat — paste it yourself in the Supabase SQL Editor.</div>
 <section class="stats" id="stats" style="margin-top:16px"></section>
 <section class="card"><h2>Feature Controls</h2><div class="row"><b>Feature</b><b>On/Off</b><b>Reward Points</b></div><div id="rows"></div><br>
 <div class="row"><span>👆 Tap Tap Energy Max / Refill per min</span><input type="number" id="tap-energy" min="10"><input type="number" id="tap-refill" min="1"></div>
