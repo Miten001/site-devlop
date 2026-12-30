@@ -18,6 +18,24 @@
 <link rel="stylesheet" href="assets/css/ff-v3.css?v=2.4" />
 <link rel="stylesheet" href="assets/css/games.css?v=1.0" />
 <meta name="robots" content="noindex, follow" />
+<style>
+/* Extra features 4-8 (demo/local) */
+.gm-extra-note{grid-column:1/-1;background:#fff8e9;border:1px solid #dbc89f;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.55}
+.gm-numrow,.gm-petrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.gm-num,.gm-petpick{width:44px;height:44px;border-radius:12px;border:1px solid #cddfd4;background:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.gm-num.sel,.gm-petpick.sel{background:#087653;color:#fff;border-color:#087653}
+.gm-num:disabled,.gm-petpick:disabled{opacity:.55;cursor:default}
+.gm-petface{font-size:64px;text-align:center;line-height:1.2}
+.gm-happy{height:10px;background:#eee2cf;border-radius:99px;overflow:hidden;margin:8px 0}.gm-happy i{display:block;height:100%;background:linear-gradient(90deg,#f5b942,#087653)}
+.gm-map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:12px auto}
+.gm-tile{aspect-ratio:1;border-radius:14px;border:1px solid #e2d3ae;background:linear-gradient(145deg,#fff3d6,#f7e3b0);font-size:26px;cursor:pointer}
+.gm-tile:disabled{cursor:default;opacity:.9}.gm-tile.coin{background:#d9f2e3}.gm-tile.empty{background:#f3ede0;opacity:.65}
+.gm-input{width:100%;padding:11px;border:1px solid #cddfd4;border-radius:11px;margin:6px 0;font:inherit;background:#fff}
+.gm-wall{max-height:260px;overflow:auto;display:grid;gap:8px;margin-top:10px;text-align:left}
+.gm-post{background:#fffaf0;border:1px solid #e5efe9;border-radius:12px;padding:10px 12px;font-size:14px;overflow-wrap:anywhere}
+.gm-post b{display:block}.gm-post small{color:#7a8a81}.gm-post button{float:right;border:0;background:none;cursor:pointer}
+@media(max-width:560px){.gm-num,.gm-petpick{width:40px;height:40px}}
+</style>
 </head>
 <body>
 
@@ -216,6 +234,58 @@
         <button class="btn btn-hot btn-block" type="button" data-claim="referral" data-done-text="Referral bonus claimed ✓">Claim Referral Bonus</button>
       </div>
       <p class="gm-status" id="gmRefStatus"></p>
+    </section>
+
+    <!-- Extra features 4-8 -->
+    <div class="gm-extra-note">✨ <b>New:</b> Luck Number, Virtual Pet, Treasure Map, Birthday Bonus &amp; Fam Wall. These extra points are <b>demo/local points saved in this browser only</b> — not guaranteed USDT. Extra demo points: <b id="gmExtraPoints">0</b></div>
+
+    <section class="gm-card" data-extra="luck">
+      <h3>🍀 Luck Number</h3>
+      <p class="desc">Pick today's lucky number (1–9). If it matches the daily lucky number, you win the bonus. One try per day.</p>
+      <span class="gm-reward" data-extra-reward="luck">+70 pts</span>
+      <div class="gm-numrow" id="gmLuckRow"></div>
+      <p class="gm-status" id="gmLuckStatus"></p>
+      <button class="btn btn-primary btn-block" id="gmLuckBtn" type="button" disabled>Try My Luck</button>
+    </section>
+
+    <section class="gm-card" data-extra="pet">
+      <h3>🐾 Virtual Pet</h3>
+      <p class="desc">Adopt a pet and feed it every day. Daily feeding earns points and keeps your pet happy.</p>
+      <span class="gm-reward" data-extra-reward="pet">+20 pts / day</span>
+      <div class="gm-petface" id="gmPetFace">🐶</div>
+      <div class="gm-petrow" id="gmPetRow"></div>
+      <input class="gm-input" id="gmPetName" maxlength="20" placeholder="Pet name (e.g. Coco)" />
+      <div class="gm-happy"><i id="gmPetHappy" style="width:50%"></i></div>
+      <p class="gm-status" id="gmPetStatus"></p>
+      <button class="btn btn-hot btn-block" id="gmPetBtn" type="button">Feed My Pet 🍖</button>
+    </section>
+
+    <section class="gm-card" data-extra="treasure">
+      <h3>🗺️ Treasure Map</h3>
+      <p class="desc">3 coins are hidden on the map. You get 5 digs today — every coin you find pays out.</p>
+      <span class="gm-reward" data-extra-reward="treasure">+15 pts / coin</span>
+      <div class="gm-map" id="gmMap"></div>
+      <p class="gm-status" id="gmTreasureStatus"></p>
+    </section>
+
+    <section class="gm-card" data-extra="birthday">
+      <h3>🎂 Birthday Bonus</h3>
+      <p class="desc">Save your birthday. On your special day, come back here and claim your birthday bonus (demo/local).</p>
+      <span class="gm-reward" data-extra-reward="birthday">+200 pts</span>
+      <input class="gm-input" id="gmBirthday" type="date" />
+      <p class="gm-status" id="gmBirthdayStatus"></p>
+      <button class="btn btn-primary btn-block" id="gmBirthdayBtn" type="button">Save Birthday</button>
+    </section>
+
+    <section class="gm-card" data-extra="famwall">
+      <h3>🧱 Fam Wall</h3>
+      <p class="desc">Say hello to the fam! Posts save in this browser (demo wall). First post of the day earns a bonus.</p>
+      <span class="gm-reward" data-extra-reward="famwall">+10 pts / day</span>
+      <input class="gm-input" id="gmWallName" maxlength="24" placeholder="Your name" />
+      <input class="gm-input" id="gmWallMsg" maxlength="140" placeholder="Write something nice… (max 140)" />
+      <button class="btn btn-hot btn-block" id="gmWallBtn" type="button">Post on Fam Wall</button>
+      <p class="gm-status" id="gmWallStatus"></p>
+      <div class="gm-wall" id="gmWall"></div>
     </section>
   </div>
 
@@ -707,6 +777,103 @@
   }).catch(function (err) {
     el("gmMode").textContent = "Could not load games — " + err.message;
   });
+})();
+</script>
+
+<script>
+/* Extra features 4-8: Luck Number, Virtual Pet, Treasure Map, Birthday Bonus, Fam Wall.
+   Demo/local only: state in localStorage flexfam_extra_v1, admin toggles/rewards in
+   flexfam_games_config (same browser). Points here are demo points, not guaranteed USDT. */
+(function(){
+"use strict";
+var DEF={luck:{on:1,reward:70},pet:{on:1,reward:20},treasure:{on:1,reward:15},birthday:{on:1,reward:200},famwall:{on:1,reward:10}};
+var cfg={};try{cfg=JSON.parse(localStorage.flexfam_games_config||"{}")}catch(e){}
+Object.keys(DEF).forEach(function(k){cfg[k]=Object.assign({},DEF[k],cfg[k]||{})});
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function today(){return new Date().toISOString().slice(0,10)}
+function hash(str){var x=0;for(var i=0;i<str.length;i++){x=((x<<5)-x+str.charCodeAt(i))|0}return Math.abs(x)}
+var S;try{S=JSON.parse(localStorage.flexfam_extra_v1||"{}")}catch(e){S={}}
+S.points=S.points||0;S.pet=S.pet||{face:"🐶",name:"",happy:50,lastFed:null,feedStreak:0};
+S.wall=Array.isArray(S.wall)?S.wall:[];
+function save(){localStorage.flexfam_extra_v1=JSON.stringify(S);el("gmExtraPoints").textContent=S.points}
+function award(n){S.points+=Number(n||0);save()}
+function status(id,msg){el(id).textContent=msg||""}
+document.querySelectorAll("[data-extra]").forEach(function(c){if(!cfg[c.getAttribute("data-extra")].on)c.style.display="none"});
+document.querySelectorAll("[data-extra-reward]").forEach(function(n){var k=n.getAttribute("data-extra-reward");n.textContent="+"+cfg[k].reward+" pts"+(k==="pet"||k==="famwall"?" / day":k==="treasure"?" / coin":"")});
+
+/* Luck Number */
+var luckPick=null,lucky=1+(hash("luck-"+today())%9);
+for(var i=1;i<=9;i++){(function(n){var b=document.createElement("button");b.type="button";b.className="gm-num";b.textContent=n;
+b.onclick=function(){luckPick=n;document.querySelectorAll(".gm-num").forEach(function(x){x.classList.toggle("sel",x===b)});el("gmLuckBtn").disabled=false};
+el("gmLuckRow").appendChild(b)})(i)}
+if(S.luckDay===today()){el("gmLuckBtn").disabled=true;status("gmLuckStatus","Played today ✓ Today's lucky number was "+lucky+". Come back tomorrow!")}
+el("gmLuckBtn").onclick=function(){if(S.luckDay===today()||!luckPick)return;S.luckDay=today();
+if(luckPick===lucky){award(cfg.luck.reward);status("gmLuckStatus","🎉 Match! Lucky number "+lucky+" — +"+cfg.luck.reward+" demo pts")}
+else{save();status("gmLuckStatus","No match — today's lucky number was "+lucky+". Try again tomorrow!")}
+el("gmLuckBtn").disabled=true};
+
+/* Virtual Pet */
+["🐶","🐱","🐰","🦊","🐼"].forEach(function(f){var b=document.createElement("button");b.type="button";b.className="gm-petpick";b.textContent=f;
+if(S.pet.face===f)b.classList.add("sel");
+b.onclick=function(){S.pet.face=f;save();renderPet();document.querySelectorAll(".gm-petpick").forEach(function(x){x.classList.toggle("sel",x===b)})};
+el("gmPetRow").appendChild(b)});
+function renderPet(){el("gmPetFace").textContent=S.pet.face;el("gmPetName").value=S.pet.name||"";
+el("gmPetHappy").style.width=Math.max(5,Math.min(100,S.pet.happy||50))+"%";
+var fed=S.pet.lastFed===today();el("gmPetBtn").disabled=fed;
+status("gmPetStatus",(S.pet.name?S.pet.name+" · ":"")+"Feed streak: "+(S.pet.feedStreak||0)+" day(s)"+(fed?" · Fed today ✓":" · Hungry — feed me!"))}
+el("gmPetBtn").onclick=function(){if(S.pet.lastFed===today())return;
+var y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+S.pet.feedStreak=S.pet.lastFed===y?(S.pet.feedStreak||0)+1:1;S.pet.lastFed=today();
+S.pet.name=el("gmPetName").value.trim().slice(0,20);S.pet.happy=Math.min(100,(S.pet.happy||50)+20);
+award(cfg.pet.reward);renderPet();status("gmPetStatus","Yummy! +"+cfg.pet.reward+" demo pts · Feed streak: "+S.pet.feedStreak+" day(s)")};
+renderPet();
+
+/* Treasure Map */
+if(!S.treasure||S.treasure.day!==today()){var spots=[];var seed=hash("treasure-"+today());
+while(spots.length<3){seed=(seed*1103515245+12345)%2147483648;var v=seed%9;if(spots.indexOf(v)<0)spots.push(v)}
+S.treasure={day:today(),spots:spots,dug:[],found:0};save()}
+function renderMap(){var m=el("gmMap");m.innerHTML="";
+for(var t=0;t<9;t++){(function(idx){var b=document.createElement("button");b.type="button";b.className="gm-tile";b.textContent="🏝️";
+var dug=S.treasure.dug.indexOf(idx)>=0,coin=S.treasure.spots.indexOf(idx)>=0;
+if(dug){b.disabled=true;b.textContent=coin?"🪙":"🕳️";b.classList.add(coin?"coin":"empty")}
+if(S.treasure.dug.length>=5)b.disabled=true;
+b.onclick=function(){if(S.treasure.dug.length>=5||dug)return;S.treasure.dug.push(idx);
+if(coin){S.treasure.found++;award(cfg.treasure.reward);status("gmTreasureStatus","🪙 Coin found! +"+cfg.treasure.reward+" demo pts · Found "+S.treasure.found+"/3 · Digs left: "+(5-S.treasure.dug.length))}
+else{save();status("gmTreasureStatus","Empty hole… Digs left: "+(5-S.treasure.dug.length)+" · Coins found: "+S.treasure.found+"/3")}
+renderMap()};
+m.appendChild(b)})(t)}
+if(S.treasure.dug.length>=5)status("gmTreasureStatus","No digs left today. Found "+S.treasure.found+"/3 coins — new map tomorrow!")}
+renderMap();
+
+/* Birthday Bonus */
+if(S.birthday)el("gmBirthday").value=S.birthday;
+function birthdayState(){if(!S.birthday){status("gmBirthdayStatus","Save your birthday to unlock the bonus on your day 🎂");return}
+var now=new Date(),parts=S.birthday.split("-"),isToday=Number(parts[1])===now.getMonth()+1&&Number(parts[2])===now.getDate();
+if(isToday&&S.birthdayClaimedYear!==now.getFullYear()){el("gmBirthdayBtn").textContent="Claim Birthday Bonus 🎉";status("gmBirthdayStatus","🎂 Happy Birthday! Your bonus is ready to claim!")}
+else if(isToday){status("gmBirthdayStatus","Birthday bonus claimed this year ✓")}
+else{el("gmBirthdayBtn").textContent="Save Birthday";status("gmBirthdayStatus","Saved ✓ Come back on your birthday to claim +"+cfg.birthday.reward+" demo pts")}}
+el("gmBirthdayBtn").onclick=function(){var v=el("gmBirthday").value;if(!v){status("gmBirthdayStatus","Pehle apni birthday date select karo");return}
+S.birthday=v;var now=new Date(),parts=v.split("-");
+if(Number(parts[1])===now.getMonth()+1&&Number(parts[2])===now.getDate()&&S.birthdayClaimedYear!==now.getFullYear()){
+S.birthdayClaimedYear=now.getFullYear();award(cfg.birthday.reward);status("gmBirthdayStatus","🎉 Happy Birthday! +"+cfg.birthday.reward+" demo pts added!");el("gmBirthdayBtn").textContent="Save Birthday";return}
+save();birthdayState()};
+birthdayState();
+
+/* Fam Wall */
+function renderWall(){var w=el("gmWall");
+var seed=S.wall.length?[]:[{name:"FlexFam",msg:"Welcome to the Fam Wall! (demo posts save in this browser)",day:today(),seed:1}];
+w.innerHTML=seed.concat(S.wall).map(function(post,idx){
+return '<div class="gm-post">'+(post.seed?"":'<button type="button" data-del="'+(idx-seed.length)+'" aria-label="Delete post">✕</button>')+
+"<b>"+esc(post.name)+"</b>"+esc(post.msg)+"<br><small>"+esc(post.day)+"</small></div>"}).join("");
+w.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){S.wall.splice(Number(b.getAttribute("data-del")),1);save();renderWall()}})}
+el("gmWallBtn").onclick=function(){var name=el("gmWallName").value.trim().slice(0,24)||"Fam Member";
+var msg=el("gmWallMsg").value.trim().slice(0,140);if(!msg){status("gmWallStatus","Pehle kuch likho ✍️");return}
+S.wall.unshift({name:name,msg:msg,day:today()});S.wall=S.wall.slice(0,50);el("gmWallMsg").value="";
+if(S.wallBonusDay!==today()){S.wallBonusDay=today();award(cfg.famwall.reward);status("gmWallStatus","Posted! +"+cfg.famwall.reward+" demo pts for today's first post 🎉")}
+else{save();status("gmWallStatus","Posted on the Fam Wall ✓")}
+renderWall()};
+renderWall();save();
 })();
 </script>
 </body>
