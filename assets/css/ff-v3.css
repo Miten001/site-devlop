@@ -700,7 +700,7 @@ body.nv .reveal[data-delay="3"] { transition-delay: .36s; }
   .nv-balance .amt { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nv-marquee, .nv-bars i, .nv-float-chip, .nv-coin-float, .nv-rig-bars .rb i, .nv-eyebrow .dot, .nv-ticker .live-dot, .nv-moneybg .nv-money, .nv-accent-it, .nv-phone::after, .nv-phone-glow, .nv-spark { animation: none !important; }
+  .nv-marquee, .nv-bars i, .nv-float-chip, .nv-coin-float, .nv-rig-bars .rb i, .nv-eyebrow .dot, .nv-ticker .live-dot, .nv-accent-it, .nv-phone::after, .nv-phone-glow, .nv-spark { animation: none !important; }
   body.nv .reveal { opacity: 1; transform: none; transition: none; }
   .nv-goal-fill, .nv-goal-coin { transition: none; }
   .btn-hot { animation: none; }
