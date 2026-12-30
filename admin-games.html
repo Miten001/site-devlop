@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Admin — FlexFam Games</title><link rel="icon" href="assets/favicon.svg"><style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#fffaf0;color:#142d28}header{background:#fff;border-bottom:1px solid #dce8e1;padding:14px 20px;display:flex;justify-content:space-between}header a{color:#065b43;font-weight:800;text-decoration:none}
+.wrap{max-width:960px;margin:auto;padding:26px 18px 60px}.card{background:#fff;border:1px solid #dce8e1;border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 30px #173b2810}
+.row{display:grid;grid-template-columns:1fr 90px 120px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #e5efe9}input[type=number]{padding:9px;border:1px solid #cddfd4;border-radius:9px;width:100%}
+button{background:linear-gradient(130deg,#087653,#065b43);color:#fff;border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer}.ghost{background:#fff;color:#065b43;border:1px solid #bcdcca}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.stat{background:#fff;border:1px solid #dce8e1;border-radius:16px;padding:16px}.stat b{font-size:26px;display:block}
+.warn{background:#fff8e9;border:1px solid #dbc89f;border-radius:14px;padding:15px;line-height:1.6}.msg{color:#087653;font-weight:800}@media(max-width:560px){.row{grid-template-columns:1fr 70px 95px}}
+</style></head><body><header><a href="admin.html">← Admin Panel</a><a href="games.html">View Games →</a></header>
+<main class="wrap"><h1>🎮 Games Admin</h1><p>Har feature on/off karo aur reward points set karo.</p>
+<div class="warn"><b>Note:</b> Settings abhi is browser ke localStorage me save hoti hain — sirf isi device/browser par apply hongi. Sab users ke liye backend (Supabase) jodna hoga; uske liye SQL file ready hai: <code>supabase-games.sql</code>. Password chat me mat bhejo — Supabase SQL Editor me khud paste karna hoga.</div>
+<section class="stats" id="stats" style="margin-top:16px"></section>
+<section class="card"><h2>Feature Controls</h2><div class="row"><b>Feature</b><b>On/Off</b><b>Reward Points</b></div><div id="rows"></div><br>
+<button onclick="saveCfg()">Save Settings</button> <button class="ghost" onclick="exportCfg()">Export JSON</button> <button class="ghost" onclick="resetAll()">Reset Demo Data</button><p class="msg" id="msg"></p></section>
+</main><script>
+const DEF={spin:{on:1,reward:50,label:'🎡 Daily Spin + Streak'},leaderboard:{on:1,reward:0,label:'🏆 Leaderboard'},referral:{on:1,reward:100,label:'👥 Referral'},quiz:{on:1,reward:30,label:'🧠 Daily Quiz'},activity:{on:1,reward:0,label:'⚡ Live Activity'},join:{on:1,reward:40,label:'📣 Telegram/WhatsApp Join'},prediction:{on:1,reward:60,label:'₿ BTC Prediction'},tap:{on:1,reward:1,label:'👆 Tap Game'},mystery:{on:1,reward:80,label:'🎁 Mystery Box'},team:{on:1,reward:50,label:'⚔️ Team Battle'},video:{on:1,reward:25,label:'▶️ Watch Video'},scratch:{on:1,reward:45,label:'🎟️ Scratch Card'},level:{on:1,reward:0,label:'🥇 Level System'},giveaway:{on:1,reward:0,label:'💸 Sunday Giveaway'}};
+let cfg;try{cfg={...DEF,...JSON.parse(localStorage.flexfam_games_config||'{}')}}catch(e){cfg=DEF}
+rows.innerHTML=Object.keys(DEF).map(k=>`<div class="row"><span>${DEF[k].label}</span><input type="checkbox" id="on-${k}" ${cfg[k].on?'checked':''} style="width:22px;height:22px"><input type="number" id="rw-${k}" value="${cfg[k].reward}" min="0"></div>`).join('');
+function saveCfg(){Object.keys(DEF).forEach(k=>cfg[k]={on:document.getElementById('on-'+k).checked?1:0,reward:+document.getElementById('rw-'+k).value||0,label:DEF[k].label});localStorage.flexfam_games_config=JSON.stringify(cfg);msg.textContent='✅ Settings save ho gayi (is browser me). Games page refresh karke dekho.'}
+function exportCfg(){let a=document.createElement('a');a.href='data:application/json,'+encodeURIComponent(JSON.stringify(cfg,null,2));a.download='flexfam-games-config.json';a.click()}
+function resetAll(){if(confirm('Demo points/streak reset karein?')){localStorage.removeItem('flexfam_games_state');location.reload()}}
+let S={};try{S=JSON.parse(localStorage.flexfam_games_state||'{}')}catch(e){}
+stats.innerHTML=[['Demo Points',S.points||0],['Streak',(S.streak||0)+' days'],['Team',S.team||'—'],['Energy Left',S.energy??100]].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');
+</script></body></html>
