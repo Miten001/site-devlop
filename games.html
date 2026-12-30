@@ -27,7 +27,7 @@
 .gm-num,.gm-petpick{width:44px;height:44px;border-radius:12px;border:1px solid #cddfd4;background:#fff;font-weight:800;font-size:17px;cursor:pointer}
 .gm-num.sel,.gm-petpick.sel{background:#087653;color:#fff;border-color:#087653}
 .gm-num:disabled,.gm-petpick:disabled{opacity:.55;cursor:default}
-.gm-petface{font-size:64px;text-align:center;line-height:1.2}
+.gm-petface{font-size:64px;text-align:center;line-height:1.2}.gm-petface img{width:180px;height:180px;object-fit:cover;border-radius:24px;display:block;margin:6px auto;box-shadow:0 8px 24px rgba(0,0,0,.15)}
 .gm-happy{height:10px;background:#eee2cf;border-radius:99px;overflow:hidden;margin:8px 0}.gm-happy i{display:block;height:100%;background:linear-gradient(90deg,#f5b942,#087653)}
 .gm-map{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:260px;margin:12px auto}
 .gm-tile{aspect-ratio:1;border-radius:14px;border:1px solid #e2d3ae;background:linear-gradient(145deg,#fff3d6,#f7e3b0);font-size:26px;cursor:pointer}
@@ -278,7 +278,7 @@
       <h3>🐾 Virtual Pet</h3>
       <p class="desc">Adopt a pet and feed it every day. Daily feeding earns points and keeps your pet happy.</p>
       <span class="gm-reward" data-extra-reward="pet">+20 pts / day</span>
-      <div class="gm-petface" id="gmPetFace">🐶</div>
+      <div class="gm-petface" id="gmPetFace"><img src="assets/anime-pet.svg" alt="Anime virtual pet" width="180" height="180" loading="lazy"></div>
       <div class="gm-petrow" id="gmPetRow"></div>
       <input class="gm-input" id="gmPetName" maxlength="20" placeholder="Pet name (e.g. Coco)" />
       <div class="gm-happy"><i id="gmPetHappy" style="width:50%"></i></div>
@@ -1017,7 +1017,7 @@ el("gmLuckBtn").disabled=true};
 if(S.pet.face===f)b.classList.add("sel");
 b.onclick=function(){S.pet.face=f;save();renderPet();document.querySelectorAll(".gm-petpick").forEach(function(x){x.classList.toggle("sel",x===b)})};
 el("gmPetRow").appendChild(b)});
-function renderPet(){el("gmPetFace").textContent=S.pet.face;el("gmPetName").value=S.pet.name||"";
+function renderPet(){/* anime pet image stays */el("gmPetName").value=S.pet.name||"";
 el("gmPetHappy").style.width=Math.max(5,Math.min(100,S.pet.happy||50))+"%";
 var fed=S.pet.lastFed===today();el("gmPetBtn").disabled=fed;
 status("gmPetStatus",(S.pet.name?S.pet.name+" · ":"")+"Feed streak: "+(S.pet.feedStreak||0)+" day(s)"+(fed?" · Fed today ✓":" · Hungry — feed me!"))}
