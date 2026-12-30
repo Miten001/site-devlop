@@ -51,7 +51,7 @@ alter table public.game_state
   add column if not exists join_day date,
   add column if not exists team_day date,
   add column if not exists activity_day date,
-  add column if not exists referral_day date;
+  add column if not exists referral_day date,
   add column if not exists energy_day date;
 
 create table if not exists public.game_events (
