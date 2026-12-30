@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fff7ee" />
+<title>Games — FlexFam</title>
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="FlexFam" />
+<meta property="og:title" content="Games — FlexFam" />
+<meta property="og:description" content="Play FlexFam games daily: lucky spin, quiz, mystery box, scratch card, coin tap and dice prediction. Every reward goes straight to your points wallet." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/style.css?v=2.2" />
+<link rel="stylesheet" href="assets/css/mobile.css?v=1.2" />
+<link rel="stylesheet" href="assets/css/ff-v3.css?v=2.4" />
+<link rel="stylesheet" href="assets/css/games.css?v=1.0" />
+<meta name="robots" content="noindex, follow" />
+</head>
+<body>
+
+<header class="site-head">
+  <div class="container bar">
+    <a class="logo" href="index.html"><span data-brand></span>Flex<b>Fam</b></a>
+    <div class="head-actions">
+      <a href="dashboard.html" class="btn btn-ghost btn-sm always hidden" data-user-only>Dashboard</a>
+      <a href="signup.html" class="btn btn-hot btn-sm always" data-guest-only>Join Free</a>
+      <a href="index.html" class="btn btn-ghost btn-sm always">← Home</a>
+    </div>
+  </div>
+</header>
+
+<main class="container gm-wrap">
+  <section class="gm-hero">
+    <h1>FlexFam <span class="grad-text">Games</span> 🎮</h1>
+    <p class="sub">Fresh rewards every day (reset 00:00 UTC). Spin the wheel, crack the quiz, scratch a card, tap the coin — every point lands straight in your wallet.</p>
+    <div class="gm-links">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="earn.html">Earn Points</a>
+      <a href="quests.html">Daily Quests</a>
+      <a href="rewards.html">Rewards Hub</a>
+      <a href="refer.html">Refer &amp; Earn</a>
+    </div>
+    <div class="gm-stats">
+      <div class="gm-stat">
+        <div class="lbl">Game Points</div>
+        <div class="val"><span id="gmPoints">0</span><small> pts</small></div>
+      </div>
+      <div class="gm-stat">
+        <div class="lbl">Tap Energy</div>
+        <div class="val"><span id="gmEnergyText">100</span><small>/100</small></div>
+        <div class="gm-energybar"><i id="gmEnergyFill"></i></div>
+      </div>
+      <div class="gm-stat">
+        <div class="lbl">Day Streak</div>
+        <div class="val">🔥 <span id="gmStreak">0</span><small> days</small></div>
+      </div>
+      <div class="gm-stat">
+        <div class="lbl">Level</div>
+        <div class="val" id="gmLevel">Bronze</div>
+        <div id="gmLevelNext" style="font-size:12.5px;color:var(--ink-mute);margin-top:4px">Next: Silver at 200 pts</div>
+      </div>
+    </div>
+    <span class="gm-mode local" id="gmMode">Loading games…</span>
+    <span class="gm-ref" id="gmRefChip">Your code: <code class="gm-ref-code">—</code></span>
+    <div class="gm-sqlnote hidden" id="gmSqlNote">Server games are not activated yet, so you are playing in demo mode (points save in this browser). Admin: run <b>supabase-games.sql</b> once in the Supabase SQL editor to go live.</div>
+  </section>
+
+  <div class="gm-grid">
+    <!-- Lucky Spin -->
+    <section class="gm-card">
+      <h3>🎡 Lucky Spin</h3>
+      <p class="desc">One spin every day. Where the wheel stops, that many points are yours.</p>
+      <span class="gm-reward">Win $10–$120 pts · daily</span>
+      <div class="gm-play">
+        <div class="gm-wheel-wrap">
+          <div class="gm-wheel-pointer"></div>
+          <div class="gm-wheel" id="gmWheel"><span class="gm-wheel-hub">$</span></div>
+        </div>
+      </div>
+      <p class="gm-status" id="gmSpinStatus"></p>
+      <button class="btn btn-hot btn-block" id="gmSpinBtn" type="button">Spin the Wheel</button>
+    </section>
+
+    <!-- Quiz -->
+    <section class="gm-card">
+      <h3>🧠 Quiz of the Day</h3>
+      <p class="desc">Answer today's question correctly to claim the reward. Wrong picks just bounce — try again.</p>
+      <span class="gm-reward" data-reward-for="quiz">+30 pts</span>
+      <p class="gm-quiz-q" id="gmQuizQ" style="margin-top:16px">Loading question…</p>
+      <div class="gm-quiz-opts" id="gmQuizOpts"></div>
+      <p class="gm-status" id="gmQuizStatus"></p>
+    </section>
+
+    <!-- Mystery Box -->
+    <section class="gm-card">
+      <h3>🎁 Mystery Box</h3>
+      <p class="desc">Pick one of three boxes. One is hiding today's prize — the others are empty.</p>
+      <span class="gm-reward" data-reward-for="mystery">+80 pts</span>
+      <div class="gm-play">
+        <div class="gm-boxes">
+          <button type="button" class="gm-box" data-box="0" aria-label="Mystery box 1">🎁</button>
+          <button type="button" class="gm-box" data-box="1" aria-label="Mystery box 2">🎁</button>
+          <button type="button" class="gm-box" data-box="2" aria-label="Mystery box 3">🎁</button>
+        </div>
+      </div>
+      <p class="gm-status" id="gmMysteryStatus"></p>
+      <button class="btn btn-ghost btn-block" type="button" disabled>Pick a box above</button>
+    </section>
+
+    <!-- Scratch Card -->
+    <section class="gm-card">
+      <h3>🪙 Scratch Card</h3>
+      <p class="desc">Scratch the foil with your finger or mouse to reveal today's bonus, then claim it.</p>
+      <span class="gm-reward" data-reward-for="scratch">+45 pts</span>
+      <div class="gm-play">
+        <div class="gm-scratch-wrap">
+          <div class="gm-scratch-prize">You found<br><span data-reward-for="scratch">+45 pts</span>!</div>
+          <canvas class="gm-scratch-canvas" id="gmScratchCanvas" width="340" height="124"></canvas>
+        </div>
+      </div>
+      <p class="gm-status" id="gmScratchStatus"></p>
+      <button class="btn btn-primary btn-block" id="gmScratchBtn" type="button" disabled>Claim Scratch Bonus</button>
+    </section>
+
+    <!-- Coin Tap -->
+    <section class="gm-card">
+      <h3>💵 Coin Tap</h3>
+      <p class="desc">Every tap is worth 1 point. You have 100 energy taps a day — they refill tomorrow (UTC).</p>
+      <span class="gm-reward" data-reward-for="tap">+1 pt per tap</span>
+      <div class="gm-play">
+        <div class="gm-tap-area" id="gmTapArea">
+          <button type="button" class="gm-tapcoin" id="gmTapBtn" aria-label="Tap the coin">$</button>
+        </div>
+      </div>
+      <p class="gm-status" id="gmTapStatus"></p>
+      <button class="btn btn-ghost btn-block" type="button" disabled>Tap the coin above</button>
+    </section>
+
+    <!-- Dice Prediction -->
+    <section class="gm-card">
+      <h3>🎲 Dice Prediction</h3>
+      <p class="desc">Guess tomorrow's dice roll (1–6). Call it exactly and the full reward is yours.</p>
+      <span class="gm-reward" data-reward-for="prediction">+60 pts</span>
+      <div class="gm-play">
+        <div class="gm-dice" id="gmDice">⚀</div>
+        <div class="gm-pickrow" id="gmPickRow">
+          <button type="button" class="gm-pick" data-n="1">1</button>
+          <button type="button" class="gm-pick" data-n="2">2</button>
+          <button type="button" class="gm-pick" data-n="3">3</button>
+          <button type="button" class="gm-pick" data-n="4">4</button>
+          <button type="button" class="gm-pick" data-n="5">5</button>
+          <button type="button" class="gm-pick" data-n="6">6</button>
+        </div>
+      </div>
+      <p class="gm-status" id="gmPredictStatus"></p>
+      <button class="btn btn-primary btn-block" id="gmPredictBtn" type="button" disabled>Roll the Dice</button>
+    </section>
+
+    <!-- Watch & Earn -->
+    <section class="gm-card">
+      <h3>📺 Watch &amp; Earn</h3>
+      <p class="desc">Press play and watch the short video through to the end to unlock today's reward.</p>
+      <span class="gm-reward" data-reward-for="video">+25 pts</span>
+      <div class="gm-play" style="width:100%">
+        <div class="gm-video" style="width:100%">
+          <div class="play" id="gmPlayIcon">▶️</div>
+          <div style="font-size:13px;color:#e8c9d8;margin-top:6px" id="gmVideoLabel">FlexFam preview · 10s</div>
+          <div class="gm-videobar"><i id="gmVideoBarFill"></i></div>
+        </div>
+      </div>
+      <p class="gm-status" id="gmVideoStatus"></p>
+      <div style="display:flex;gap:10px;margin-top:auto">
+        <button class="btn btn-ghost" id="gmVideoBtn" type="button" style="flex:1">▶ Play</button>
+        <button class="btn btn-primary" id="gmVideoClaim" type="button" style="flex:1" disabled>Claim Reward</button>
+      </div>
+    </section>
+
+    <!-- Join + Activity -->
+    <section class="gm-card">
+      <h3>🚀 Join Bonus</h3>
+      <p class="desc">Join the FlexFam Telegram bot community, then claim today's join bonus. Coming back daily keeps your streak alive.</p>
+      <span class="gm-reward" data-reward-for="join">+40 pts</span>
+      <div class="gm-play" style="align-items:stretch">
+        <a class="btn btn-ghost btn-block" href="https://t.me/sub_for_sub_bot" target="_blank" rel="noopener">Open Telegram Bot</a>
+        <button class="btn btn-primary btn-block" type="button" data-claim="join" data-done-text="Join bonus claimed ✓">Claim Join Bonus</button>
+        <button class="btn btn-ghost btn-block" type="button" data-claim="activity" data-done-text="Checked in today ✓">Daily Check-In</button>
+      </div>
+      <p class="gm-status" id="gmJoinStatus"></p>
+    </section>
+
+    <!-- Team -->
+    <section class="gm-card">
+      <h3>🏆 Pick Your Team</h3>
+      <p class="desc">Every fam has teams. Pick yours and claim today's team bonus — switching sides is allowed tomorrow.</p>
+      <span class="gm-reward" data-reward-for="team">+50 pts</span>
+      <div class="gm-play">
+        <div class="gm-teams">
+          <button type="button" class="gm-team rose" data-team="Rose Team">🌹 Rose Team</button>
+          <button type="button" class="gm-team plum" data-team="Plum Team">🟣 Plum Team</button>
+        </div>
+      </div>
+      <p class="gm-status" id="gmTeamStatus"></p>
+      <button class="btn btn-ghost btn-block" type="button" disabled>Pick a team above</button>
+    </section>
+
+    <!-- Referral -->
+    <section class="gm-card">
+      <h3>👥 Referral Bonus</h3>
+      <p class="desc">Share your code <code class="gm-ref-code" style="font-weight:800">—</code> and grow the fam together. Your one-time referral bonus waits below.</p>
+      <span class="gm-reward" data-reward-for="referral">+100 pts · once</span>
+      <div class="gm-play" style="align-items:stretch">
+        <button class="btn btn-ghost btn-block" id="gmCopyRef" type="button">Copy Referral Code</button>
+        <button class="btn btn-hot btn-block" type="button" data-claim="referral" data-done-text="Referral bonus claimed ✓">Claim Referral Bonus</button>
+      </div>
+      <p class="gm-status" id="gmRefStatus"></p>
+    </section>
+  </div>
+
+  <!-- Leaderboard -->
+  <section class="gm-card gm-board-card">
+    <h3>🏅 Game Leaderboard</h3>
+    <p class="desc" id="gmBoardNote">Top players by game points.</p>
+    <div class="gm-board" id="gmBoard"><p style="color:var(--ink-mute);font-weight:600">Loading leaderboard…</p></div>
+    <p class="gm-board-foot" id="gmMyRank"></p>
+  </section>
+</main>
+
+<footer style="padding:26px 0 34px;text-align:center;color:var(--ink-mute);font-size:13px">
+  FlexFam Games · All rewards reset daily at 00:00 UTC · 1000 pts = $1 in your wallet
+</footer>
+
+<script src="assets/js/supabase-config.js?v=2.0"></script>
+<script src="assets/js/ff-analytics.js?v=2.0"></script>
+<script src="assets/js/main.js?v=2.9"></script>
+<script src="assets/js/wallet.js?v=2.6"></script>
+<script src="assets/js/games.js?v=1.0"></script>
+<script src="assets/js/message-view.js?v=1.1"></script>
+<script src="assets/js/bell.js?v=1.1"></script>
+<script>
+(function () {
+  "use strict";
+  var G = window.FF && FF.Games;
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg, ok) {
+    if (window.FF && FF.toast) FF.toast(msg);
+    else if (window.FF && FF.toast) FF.toast(msg);
+  }
+  function setStatus(id, msg, cls) {
+    var n = el(id);
+    if (!n) return;
+    n.textContent = msg || "";
+    n.className = "gm-status" + (cls ? " " + cls : "");
+  }
+  function busy(btn, on, label) {
+    if (!btn) return;
+    if (on) { btn.dataset.old = btn.textContent; btn.disabled = true; btn.textContent = label || "Please wait…"; }
+    else { btn.disabled = false; if (btn.dataset.old) btn.textContent = btn.dataset.old; }
+  }
+
+  /* ---------- wheel segments ---------- */
+  var wheel = el("gmWheel");
+  if (wheel && G) {
+    G.PRIZES.forEach(function (p, i) {
+      var s = document.createElement("span");
+      s.className = "seg";
+      s.textContent = "$" + p;
+      var mid = i * 60 + 30;
+      s.style.transform = "translate(-50%,-50%) rotate(" + mid + "deg) translateY(-84px)";
+      wheel.appendChild(s);
+    });
+  }
+
+  /* ---------- render ---------- */
+  function render(view) {
+    if (!view) return;
+    el("gmPoints").textContent = Number(view.points || 0).toLocaleString("en-US");
+    el("gmEnergyText").textContent = view.energy;
+    el("gmEnergyFill").style.width = Math.max(0, Math.min(100, Number(view.energy || 0))) + "%";
+    el("gmStreak").textContent = view.streak || 0;
+    var lv = G.levelFor(view.points);
+    el("gmLevel").textContent = lv.name;
+    el("gmLevelNext").textContent = lv.next ? ("Next: " + lv.next + " at " + lv.nextMin.toLocaleString("en-US") + " pts") : "Top level reached 🏆";
+
+    var mode = el("gmMode");
+    if (view.mode === "server") {
+      mode.className = "gm-mode server";
+      mode.textContent = "● Server-synced — rewards go to your wallet";
+    } else {
+      mode.className = "gm-mode local";
+      mode.textContent = view.mode === "local-sqlmissing" ? "● Demo mode — server games not activated yet" : "● Demo mode — rewards save in this browser";
+    }
+    el("gmSqlNote").classList.toggle("hidden", view.mode !== "local-sqlmissing");
+
+    var code = view.referralCode;
+    if (!code) {
+      try {
+        var u = FF.currentUser && FF.currentUser();
+        if (u && u.email && FF.refCodeFor) code = FF.refCodeFor(u.email);
+      } catch (e) {}
+    }
+    document.querySelectorAll(".gm-ref-code").forEach(function (n) { n.textContent = code || "—"; });
+    el("gmRefChip").style.display = code ? "" : "none";
+
+    document.querySelectorAll("[data-reward-for]").forEach(function (n) {
+      var f = n.getAttribute("data-reward-for");
+      var pts = G.cfgPoints(view, f);
+      if (f === "tap") n.textContent = "+" + pts + " pt per tap";
+      else if (f === "activity") n.textContent = pts > 0 ? ("+" + pts + " pts") : "Keeps streak alive";
+      else if (f === "referral") n.textContent = "+" + pts + " pts · once";
+      else n.textContent = "+" + pts + " pts";
+    });
+
+    refreshClaimed(view);
+  }
+
+  function refreshClaimed(view) {
+    var c = view.claimed || {};
+    /* generic claim buttons */
+    document.querySelectorAll("[data-claim]").forEach(function (b) {
+      var f = b.getAttribute("data-claim");
+      if (c[f]) { b.disabled = true; b.textContent = b.getAttribute("data-done-text") || "Claimed ✓"; b.classList.add("gm-done"); }
+    });
+    /* spin */
+    if (c.spin) { var sb = el("gmSpinBtn"); sb.disabled = true; sb.textContent = "Spun today ✓"; }
+    /* quiz */
+    if (c.quiz) {
+      var q = G.QUESTIONS[G.dayIndex()];
+      document.querySelectorAll(".gm-opt").forEach(function (o) {
+        o.disabled = true;
+        if (o.textContent.trim() === q.answer) o.classList.add("correct");
+      });
+      setStatus("gmQuizStatus", "Claimed today ✓", "win");
+    }
+    /* mystery */
+    if (c.mystery) {
+      document.querySelectorAll(".gm-box").forEach(function (b, i) {
+        b.disabled = true;
+        if (i === 1) { b.classList.add("picked-win"); b.textContent = "💰"; }
+        else b.classList.add("picked-empty");
+      });
+      setStatus("gmMysteryStatus", "Prize claimed today ✓", "win");
+    }
+    /* scratch */
+    if (c.scratch) {
+      var cv = el("gmScratchCanvas");
+      if (cv) cv.style.display = "none";
+      var scb = el("gmScratchBtn");
+      scb.disabled = true; scb.textContent = "Scratch bonus claimed ✓"; scb.classList.add("gm-done");
+      setStatus("gmScratchStatus", "Bonus claimed today ✓", "win");
+    }
+    /* tap */
+    var tapBtn = el("gmTapBtn");
+    if (Number(view.energy) <= 0) {
+      tapBtn.disabled = true;
+      setStatus("gmTapStatus", "Out of energy — refills tomorrow (UTC)", "lose");
+    }
+    /* prediction */
+    if (c.prediction) {
+      document.querySelectorAll(".gm-pick").forEach(function (p) { p.disabled = true; });
+      var pb = el("gmPredictBtn");
+      pb.disabled = true; pb.textContent = "Played today ✓"; pb.classList.add("gm-done");
+    }
+    /* video */
+    if (c.video) {
+      el("gmVideoBtn").disabled = true;
+      var vc = el("gmVideoClaim");
+      vc.disabled = true; vc.textContent = "Reward claimed ✓"; vc.classList.add("gm-done");
+      el("gmVideoBarFill").style.width = "100%";
+      setStatus("gmVideoStatus", "Reward claimed today ✓", "win");
+    }
+    /* team */
+    if (c.team) {
+      document.querySelectorAll(".gm-team").forEach(function (t) {
+        t.disabled = true;
+        if (view.team && t.getAttribute("data-team") === view.team) t.classList.add("sel");
+      });
+      setStatus("gmTeamStatus", view.team ? ("You are on " + view.team + " — bonus claimed today ✓") : "Bonus claimed today ✓", "win");
+    }
+  }
+
+  function refreshAll(view) {
+    render(view);
+    loadBoard();
+  }
+
+  /* ---------- leaderboard ---------- */
+  function loadBoard() {
+    G.leaderboard().then(function (res) {
+      var medals = ["🥇", "🥈", "🥉"];
+      el("gmBoard").innerHTML = res.leaders.map(function (r) {
+        var rank = medals[r.rank - 1] || ("#" + r.rank);
+        var sub = [];
+        if (r.streak) sub.push("🔥 " + r.streak + " day streak");
+        if (r.team) sub.push(esc(r.team));
+        return '<div class="gm-board-row' + (r.me ? " me" : "") + '">' +
+          '<span class="gm-board-rank">' + rank + "</span>" +
+          '<span class="gm-board-name">' + esc(r.name) + (sub.length ? "<small>" + sub.join(" · ") + "</small>" : "") + "</span>" +
+          '<span class="gm-board-pts">' + Number(r.points || 0).toLocaleString("en-US") + " pts</span></div>";
+      }).join("");
+      el("gmMyRank").textContent = res.me ? ("Your rank: #" + res.me.rank + " · " + Number(res.me.points || 0).toLocaleString("en-US") + " pts") : "";
+      el("gmBoardNote").textContent = res.demo
+        ? "Demo leaderboard — sign in and activate server games (supabase-games.sql) for the live board."
+        : "Top players by game points, updated live.";
+    }).catch(function () {});
+  }
+
+  /* ---------- spin ---------- */
+  var wheelDeg = 0, spinning = false;
+  el("gmSpinBtn").addEventListener("click", function () {
+    if (spinning) return;
+    var btn = el("gmSpinBtn");
+    spinning = true;
+    busy(btn, true, "Spinning…");
+    setStatus("gmSpinStatus", "Good luck… 🍀");
+    G.spin().then(function (res) {
+      var seg = Number(res.segment || 0);
+      var targetMod = (360 - (seg * 60 + 30)) % 360;
+      var curMod = ((wheelDeg % 360) + 360) % 360;
+      var delta = (targetMod - curMod + 360) % 360;
+      wheelDeg += 360 * 5 + delta;
+      wheel.style.transform = "rotate(" + wheelDeg + "deg)";
+      setTimeout(function () {
+        spinning = false;
+        busy(btn, false);
+        setStatus("gmSpinStatus", "You won +" + res.prize + " pts! 🎉", "win");
+        refreshAll(res.state);
+      }, 4750);
+    }).catch(function (err) {
+      spinning = false;
+      busy(btn, false);
+      setStatus("gmSpinStatus", err.message, "lose");
+      if (G.cached()) render(G.cached());
+    });
+  });
+
+  /* ---------- quiz ---------- */
+  var quizQ = G.QUESTIONS[G.dayIndex()];
+  el("gmQuizQ").textContent = quizQ.q;
+  var quizLocked = false;
+  quizQ.options.forEach(function (optText) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "gm-opt";
+    b.textContent = optText;
+    b.addEventListener("click", function () {
+      if (quizLocked || b.disabled) return;
+      G.quizAnswer(optText).then(function (res) {
+        if (res.correct) {
+          quizLocked = true;
+          b.classList.add("correct");
+          document.querySelectorAll(".gm-opt").forEach(function (o) { o.disabled = true; });
+          setStatus("gmQuizStatus", "Correct! +" + res.awarded + " pts 🎉", "win");
+          refreshAll(res.state);
+        } else if (res.already) {
+          quizLocked = true;
+          document.querySelectorAll(".gm-opt").forEach(function (o) { o.disabled = true; });
+          setStatus("gmQuizStatus", "Already claimed today ✓", "win");
+        } else {
+          b.classList.add("wrong");
+          b.disabled = true;
+          setStatus("gmQuizStatus", "Not quite — try another option.", "lose");
+        }
+      }).catch(function (err) { toast(err.message); });
+    });
+    el("gmQuizOpts").appendChild(b);
+  });
+
+  /* ---------- mystery ---------- */
+  var mysteryDone = false;
+  document.querySelectorAll(".gm-box").forEach(function (box) {
+    box.addEventListener("click", function () {
+      if (mysteryDone || box.disabled) return;
+      mysteryDone = true;
+      var idx = Number(box.getAttribute("data-box"));
+      document.querySelectorAll(".gm-box").forEach(function (b, i) {
+        b.disabled = true;
+        if (i === idx) { b.classList.add("picked-win"); b.textContent = "💰"; }
+        else b.classList.add("picked-empty");
+      });
+      G.claim("mystery").then(function (res) {
+        setStatus("gmMysteryStatus", "Jackpot! +" + res.awarded + " pts from the box 🎉", "win");
+        refreshAll(res.state);
+      }).catch(function (err) {
+        setStatus("gmMysteryStatus", err.message, "lose");
+        if (G.cached()) render(G.cached());
+      });
+    });
+  });
+
+  /* ---------- scratch ---------- */
+  var scratchCanvas = el("gmScratchCanvas");
+  var scratchRevealed = false;
+  function initScratch() {
+    var ctx = scratchCanvas.getContext("2d");
+    var grad = ctx.createLinearGradient(0, 0, 340, 124);
+    grad.addColorStop(0, "#B9A3B9");
+    grad.addColorStop(0.5, "#D8C4D8");
+    grad.addColorStop(1, "#A98CA3");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 340, 124);
+    ctx.fillStyle = "rgba(46,21,46,0.55)";
+    ctx.font = "800 21px 'Bricolage Grotesque', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("SCRATCH HERE  $  $  $", 170, 70);
+    var drawing = false, moves = 0;
+    function pos(e) {
+      var r = scratchCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - r.left) * (340 / r.width),
+        y: (e.clientY - r.top) * (124 / r.height)
+      };
+    }
+    function erase(e) {
+      var p = pos(e);
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, 24, 0, Math.PI * 2);
+      ctx.fill();
+      moves++;
+      if (moves % 8 === 0 && !scratchRevealed) checkProgress(ctx);
+    }
+    function checkProgress(ctx2) {
+      var data = ctx2.getImageData(0, 0, 340, 124).data;
+      var clear = 0, total = 0;
+      for (var i = 3; i < data.length; i += 32) {
+        total++;
+        if (data[i] < 128) clear++;
+      }
+      if (total && clear / total > 0.42) {
+        scratchRevealed = true;
+        el("gmScratchBtn").disabled = false;
+        setStatus("gmScratchStatus", "Bonus found! Claim it below 🎉", "win");
+      }
+    }
+    scratchCanvas.addEventListener("pointerdown", function (e) { drawing = true; erase(e); });
+    window.addEventListener("pointerup", function () { drawing = false; });
+    scratchCanvas.addEventListener("pointermove", function (e) { if (drawing) erase(e); });
+  }
+  el("gmScratchBtn").addEventListener("click", function () {
+    var btn = el("gmScratchBtn");
+    busy(btn, true, "Claiming…");
+    G.claim("scratch").then(function (res) {
+      busy(btn, false);
+      setStatus("gmScratchStatus", "Bonus claimed! +" + res.awarded + " pts 🎉", "win");
+      refreshAll(res.state);
+    }).catch(function (err) {
+      busy(btn, false);
+      setStatus("gmScratchStatus", err.message, "lose");
+    });
+  });
+
+  /* ---------- tap ---------- */
+  var tapPending = false;
+  el("gmTapBtn").addEventListener("click", function () {
+    if (tapPending) return;
+    tapPending = true;
+    G.tap().then(function (res) {
+      tapPending = false;
+      var area = el("gmTapArea");
+      var f = document.createElement("span");
+      f.className = "gm-tapfloat";
+      f.textContent = "+1";
+      f.style.left = "calc(50% + " + (Math.random() * 44 - 22) + "px)";
+      f.style.top = "6px";
+      area.appendChild(f);
+      setTimeout(function () { f.remove(); }, 870);
+      render(res.state);
+    }).catch(function (err) {
+      tapPending = false;
+      setStatus("gmTapStatus", err.message, "lose");
+      if (G.cached()) render(G.cached());
+    });
+  });
+
+  /* ---------- dice prediction ---------- */
+  var picked = null;
+  document.querySelectorAll(".gm-pick").forEach(function (p) {
+    p.addEventListener("click", function () {
+      if (p.disabled) return;
+      picked = Number(p.getAttribute("data-n"));
+      document.querySelectorAll(".gm-pick").forEach(function (x) { x.classList.toggle("sel", x === p); });
+      el("gmPredictBtn").disabled = false;
+    });
+  });
+  el("gmPredictBtn").addEventListener("click", function () {
+    if (!picked) { toast("Pick a number from 1 to 6 first"); return; }
+    var btn = el("gmPredictBtn");
+    var dice = el("gmDice");
+    var faces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+    busy(btn, true, "Rolling…");
+    dice.classList.add("rolling");
+    var iv = setInterval(function () { dice.textContent = faces[Math.floor(Math.random() * 6)]; }, 90);
+    G.predict(picked).then(function (res) {
+      setTimeout(function () {
+        clearInterval(iv);
+        dice.classList.remove("rolling");
+        dice.textContent = faces[Number(res.roll || 1) - 1];
+        busy(btn, false);
+        if (res.correct) setStatus("gmPredictStatus", "Exact call! Rolled " + res.roll + " — +" + res.awarded + " pts 🎉", "win");
+        else setStatus("gmPredictStatus", "Rolled " + res.roll + " — you picked " + res.guess + ". Better luck tomorrow!", "lose");
+        refreshAll(res.state);
+      }, 650);
+    }).catch(function (err) {
+      clearInterval(iv);
+      dice.classList.remove("rolling");
+      busy(btn, false);
+      setStatus("gmPredictStatus", err.message, "lose");
+      if (G.cached()) render(G.cached());
+    });
+  });
+
+  /* ---------- video ---------- */
+  var videoPlaying = false, videoDone = false;
+  el("gmVideoBtn").addEventListener("click", function () {
+    if (videoPlaying || videoDone) return;
+    videoPlaying = true;
+    el("gmVideoBtn").disabled = true;
+    el("gmPlayIcon").textContent = "▶️";
+    var start = Date.now();
+    var iv = setInterval(function () {
+      var p = Math.min(100, Math.floor(((Date.now() - start) / 10000) * 100));
+      el("gmVideoBarFill").style.width = p + "%";
+      el("gmVideoLabel").textContent = "Playing… " + Math.ceil((100 - p) / 10) + "s left";
+      if (p >= 100) {
+        clearInterval(iv);
+        videoPlaying = false;
+        videoDone = true;
+        el("gmPlayIcon").textContent = "✅";
+        el("gmVideoLabel").textContent = "Finished — claim your reward";
+        el("gmVideoClaim").disabled = false;
+        setStatus("gmVideoStatus", "Video finished! Claim below 🎉", "win");
+      }
+    }, 100);
+  });
+  el("gmVideoClaim").addEventListener("click", function () {
+    var btn = el("gmVideoClaim");
+    busy(btn, true, "Claiming…");
+    G.claim("video").then(function (res) {
+      busy(btn, false);
+      setStatus("gmVideoStatus", "Reward claimed! +" + res.awarded + " pts 🎉", "win");
+      refreshAll(res.state);
+    }).catch(function (err) {
+      busy(btn, false);
+      setStatus("gmVideoStatus", err.message, "lose");
+    });
+  });
+
+  /* ---------- generic claims (join / activity / referral) ---------- */
+  document.querySelectorAll("[data-claim]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-claim");
+      if (btn.disabled) return;
+      busy(btn, true, "Claiming…");
+      G.claim(f).then(function (res) {
+        busy(btn, false);
+        toast("+" + res.awarded + " pts added to your wallet 🎉");
+        refreshAll(res.state);
+      }).catch(function (err) {
+        busy(btn, false);
+        toast(err.message);
+        if (G.cached()) render(G.cached());
+      });
+    });
+  });
+
+  /* ---------- team ---------- */
+  document.querySelectorAll(".gm-team").forEach(function (t) {
+    t.addEventListener("click", function () {
+      if (t.disabled) return;
+      var team = t.getAttribute("data-team");
+      G.setTeam(team).then(function () {
+        return G.claim("team");
+      }).then(function (res) {
+        toast("+" + res.awarded + " pts — welcome to " + team + "! 🎉");
+        refreshAll(res.state);
+      }).catch(function (err) {
+        toast(err.message);
+        if (G.cached()) render(G.cached());
+      });
+    });
+  });
+
+  /* ---------- copy referral code ---------- */
+  el("gmCopyRef").addEventListener("click", function () {
+    var code = document.querySelector(".gm-ref-code");
+    var txt = code ? code.textContent : "";
+    if (!txt || txt === "—") { toast("Your code is not ready yet"); return; }
+    function done() { toast("Referral code copied ✓"); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, done);
+    } else done();
+  });
+
+  /* ---------- init ---------- */
+  initScratch();
+  G.state().then(function (view) {
+    render(view);
+    loadBoard();
+  }).catch(function (err) {
+    el("gmMode").textContent = "Could not load games — " + err.message;
+  });
+})();
+</script>
+</body>
+</html>
