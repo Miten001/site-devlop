@@ -237,7 +237,7 @@
     </section>
 
     <!-- Extra features 4-8 -->
-    <div class="gm-extra-note">✨ <b>New:</b> Luck Number, Virtual Pet, Treasure Map, Birthday Bonus &amp; Fam Wall. These extra points are <b>demo/local points saved in this browser only</b> — not guaranteed USDT. Extra demo points: <b id="gmExtraPoints">0</b></div>
+    <div class="gm-extra-note">✨ <b>New:</b> Luck Number, Virtual Pet, Treasure Map, Birthday Bonus, Fam Wall &amp; Meme Contest. These extra points are <b>demo/local points saved in this browser only</b> — not guaranteed USDT. Extra demo points: <b id="gmExtraPoints">0</b></div>
 
     <section class="gm-card" data-extra="luck">
       <h3>🍀 Luck Number</h3>
@@ -286,6 +286,22 @@
       <button class="btn btn-hot btn-block" id="gmWallBtn" type="button">Post on Fam Wall</button>
       <p class="gm-status" id="gmWallStatus"></p>
       <div class="gm-wall" id="gmWall"></div>
+    </section>
+
+    <section class="gm-card" data-extra="meme">
+      <h3>😂 Best Meme Photo Contest</h3>
+      <p class="desc">Every week a new meme theme! Upload your funniest photo meme, vote for entries, winner announced Sunday. Demo/local: your meme &amp; votes save in this browser only.</p>
+      <span class="gm-reward" data-extra-reward="meme">+500 pts prize</span>
+      <p style="margin:12px 0 4px"><b>🎯 This week's theme:</b> <span id="gmMemeTheme">When the Wi-Fi goes down 😱</span></p>
+      <p class="gm-status" id="gmMemeCountdown"></p>
+      <input class="gm-input" id="gmMemeName" maxlength="24" placeholder="Your name" />
+      <input class="gm-input" id="gmMemeCaption" maxlength="80" placeholder="Meme caption (max 80)" />
+      <input class="gm-input" id="gmMemeFile" type="file" accept="image/*" />
+      <img id="gmMemePreview" alt="Your meme preview" style="display:none;width:100%;border-radius:14px;margin:8px 0" />
+      <button class="btn btn-hot btn-block" id="gmMemeBtn" type="button">Submit My Meme 😂</button>
+      <p class="gm-status" id="gmMemeStatus"></p>
+      <div class="gm-wall" id="gmMemeWall"></div>
+      <p class="gm-status">🏆 Winner: announced Sunday — placeholder until real entries &amp; backend voting go live.</p>
     </section>
   </div>
 
@@ -874,6 +890,49 @@ if(S.wallBonusDay!==today()){S.wallBonusDay=today();award(cfg.famwall.reward);st
 else{save();status("gmWallStatus","Posted on the Fam Wall ✓")}
 renderWall()};
 renderWall();save();
+})();
+</script>
+
+<script>
+/* Best Meme Photo Contest (weekly, demo/local): state in flexfam_meme_v1,
+   admin toggle/prize/theme in flexfam_games_config (same browser). */
+(function(){
+"use strict";
+var cfg={};try{cfg=JSON.parse(localStorage.flexfam_games_config||"{}")}catch(e){}
+var mc=Object.assign({on:1,reward:500,theme:"When the Wi-Fi goes down 😱"},cfg.meme||{});
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var card=document.querySelector('[data-extra="meme"]');if(!mc.on){card.style.display="none";return}
+document.querySelector('[data-extra-reward="meme"]').textContent="+"+mc.reward+" pts prize";
+el("gmMemeTheme").textContent=mc.theme;
+function sunday(){var d=new Date();d.setHours(20,0,0,0);var add=(7-d.getDay())%7;if(add===0&&Date.now()>d.getTime())add=7;d.setDate(d.getDate()+add);return d}
+function tick(){var ms=sunday()-Date.now(),dd=Math.floor(ms/864e5),hh=Math.floor(ms/36e5)%24,mm=Math.floor(ms/6e4)%60;
+el("gmMemeCountdown").textContent="⏳ Ends Sunday 8 PM · "+dd+"d "+hh+"h "+mm+"m left"}
+tick();setInterval(tick,60000);
+var weekKey=sunday().toISOString().slice(0,10);
+var S;try{S=JSON.parse(localStorage.flexfam_meme_v1||"{}")}catch(e){S={}}
+if(S.week!==weekKey)S={week:weekKey,entries:[],voted:{}};
+function save(){try{localStorage.flexfam_meme_v1=JSON.stringify(S)}catch(e){el("gmMemeStatus").textContent="Image too large to save in browser — try a smaller photo."}}
+var imgData="";
+el("gmMemeFile").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;
+if(f.size>1500000){el("gmMemeStatus").textContent="Photo 1.5MB se chhoti rakho (demo browser storage).";return}
+var r=new FileReader();r.onload=function(){imgData=r.result;var im=el("gmMemePreview");im.src=imgData;im.style.display="block"};r.readAsDataURL(f)});
+function render(){var w=el("gmMemeWall");
+var seed=S.entries.length?[]:[{name:"FlexFam",caption:"Demo entry — your meme will appear here!",votes:12,seed:1}];
+w.innerHTML=seed.concat(S.entries).map(function(e,idx){
+return '<div class="gm-post">'+(e.img?'<img src="'+e.img+'" alt="Meme entry" style="width:100%;border-radius:10px;margin-bottom:8px">':"")+
+"<b>"+esc(e.name)+"</b>"+esc(e.caption)+"<br><small>❤️ "+(e.votes||0)+" votes"+(e.seed?" · demo":"")+"</small> "+
+(e.seed?"":'<button type="button" data-vote="'+(idx-seed.length)+'">Vote ❤️</button>')+"</div>"}).join("");
+w.querySelectorAll("[data-vote]").forEach(function(b){b.onclick=function(){var i=Number(b.getAttribute("data-vote"));
+if(S.voted[i]){el("gmMemeStatus").textContent="Is entry ko vote de diya hai ✓";return}
+S.voted[i]=1;S.entries[i].votes=(S.entries[i].votes||0)+1;save();render();
+el("gmMemeStatus").textContent="Vote counted (demo) ❤️"}})}
+el("gmMemeBtn").onclick=function(){var cap=el("gmMemeCaption").value.trim().slice(0,80);
+if(!imgData&&!cap){el("gmMemeStatus").textContent="Pehle meme photo select karo ya caption likho 😂";return}
+S.entries.unshift({name:el("gmMemeName").value.trim().slice(0,24)||"Fam Member",caption:cap,img:imgData,votes:0});
+S.entries=S.entries.slice(0,20);save();render();
+el("gmMemeStatus").textContent="Meme submitted (demo/local) 🎉 Winner Sunday ko announce hoga!"};
+render();
 })();
 </script>
 </body>
