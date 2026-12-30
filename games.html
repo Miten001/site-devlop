@@ -100,7 +100,7 @@
     </div>
     <span class="gm-mode local" id="gmMode">Loading games…</span>
     <span class="gm-ref" id="gmRefChip">Your code: <code class="gm-ref-code">—</code></span>
-    <div class="gm-sqlnote hidden" id="gmSqlNote">Server games are not activated yet, so you are playing in demo mode (points save in this browser). Admin: run <b>supabase-games.sql</b> once in the Supabase SQL editor to go live.</div>
+    <div class="gm-sqlnote hidden" id="gmSqlNote">You are playing in demo mode (points save in this browser). Sign in to save points, wall posts and memes on the server.</div>
   </section>
 
   <div class="gm-grid">
@@ -163,7 +163,7 @@
     <!-- Tap Tap -->
     <section class="gm-card gm-taptap" data-extra="tap">
       <h3>👆 Tap Tap Coin</h3>
-      <p class="desc">Tap-tap the big anime coin! Every tap earns points, and energy refills over time (clicking ads does not refill energy). Upgrade your level to earn more points per tap. These Tap Tap points are <b>demo/local points</b> (saved in this browser) — not guaranteed USDT.</p>
+      <p class="desc">Tap-tap the big anime coin! Every tap earns points, and energy refills over time (clicking ads does not refill energy). Upgrade your level to earn more points per tap. Sign in to sync Tap Tap points to your account; guests play demo/local. Not guaranteed USDT.</p>
       <span class="gm-reward" id="gmTtReward">+1 pt per tap</span>
       <div class="gm-tt-stats">
         <div class="gm-tt-stat"><b id="gmTtPoints">0</b><span>Tap Points</span></div>
@@ -263,7 +263,7 @@
     </section>
 
     <!-- Extra features 4-8 -->
-    <div class="gm-extra-note">✨ <b>New:</b> Luck Number, Virtual Pet, Treasure Map, Birthday Bonus, Fam Wall &amp; Meme Contest. These extra points are <b>demo/local points saved in this browser only</b> — not guaranteed USDT. Extra demo points: <b id="gmExtraPoints">0</b></div>
+    <div class="gm-extra-note">✨ <b>New:</b> Luck Number, Virtual Pet, Treasure Map, Birthday Bonus, Fam Wall &amp; Meme Contest. Sign in to sync these games to your account; guests play demo/local in this browser. Points are not guaranteed USDT. Extra points: <b id="gmExtraPoints">0</b></div>
 
     <section class="gm-card" data-extra="luck">
       <h3>🍀 Luck Number</h3>
@@ -296,7 +296,7 @@
 
     <section class="gm-card" data-extra="birthday">
       <h3>🎂 Birthday Bonus</h3>
-      <p class="desc">Save your birthday. On your special day, come back here and claim your birthday bonus (demo/local).</p>
+      <p class="desc">Save your birthday. On your special day, come back here and claim your birthday bonus.</p>
       <span class="gm-reward" data-extra-reward="birthday">+200 pts</span>
       <input class="gm-input" id="gmBirthday" type="date" />
       <p class="gm-status" id="gmBirthdayStatus"></p>
@@ -305,7 +305,7 @@
 
     <section class="gm-card" data-extra="famwall">
       <h3>🧱 Fam Wall</h3>
-      <p class="desc">Say hello to the fam! Posts save in this browser (demo wall). First post of the day earns a bonus.</p>
+      <p class="desc">Say hello to the fam! Sign in to post on the live wall. First post of the day earns a bonus.</p>
       <span class="gm-reward" data-extra-reward="famwall">+10 pts / day</span>
       <input class="gm-input" id="gmWallName" maxlength="24" placeholder="Your name" />
       <input class="gm-input" id="gmWallMsg" maxlength="140" placeholder="Write something nice… (max 140)" />
@@ -316,7 +316,7 @@
 
     <section class="gm-card" data-extra="meme">
       <h3>😂 Best Meme Photo Contest</h3>
-      <p class="desc">Every week a new meme theme! Upload your funniest photo meme, vote for entries, winner announced Sunday. Demo/local: your meme &amp; votes save in this browser only.</p>
+      <p class="desc">Every week a new meme theme! Upload your funniest photo meme, vote for entries, winner announced Sunday. Sign in to enter and vote for real; guests can view entries.</p>
       <span class="gm-reward" data-extra-reward="meme">+500 pts prize</span>
       <p style="margin:12px 0 4px"><b>🎯 This week's theme:</b> <span id="gmMemeTheme">When the Wi-Fi goes down 😱</span></p>
       <p class="gm-status" id="gmMemeCountdown"></p>
@@ -349,6 +349,192 @@
 <script src="assets/js/main.js?v=2.9"></script>
 <script src="assets/js/wallet.js?v=2.6"></script>
 <script src="assets/js/games.js?v=1.0"></script>
+<script>
+/* FlexFam Games <-> Supabase (SQL v2 tables) wiring.
+   Logged-in: game_state/game_config/game_events + claim_daily_reward RPC.
+   Guests / offline: original local demo engine (assets/js/games.js). */
+(function () {
+  "use strict";
+  if (!window.FF || !FF.Games) return;
+  var G = FF.Games;
+  var orig = { state: G.state, claim: G.claim, spin: G.spin, quizAnswer: G.quizAnswer,
+    predict: G.predict, tap: G.tap, setTeam: G.setTeam, leaderboard: G.leaderboard, cached: G.cached };
+  var cache = null, cfgCache = null;
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function uid() { var a = FF.DB && FF.DB.auth && FF.DB.auth(); return a && a.userId; }
+  function server() { return !!(FF.hasServer && FF.hasServer() && uid()); }
+  function rest(path, opts) {
+    opts = opts || {};
+    var cfg = FF.memberConfig();
+    if (!cfg) return Promise.reject(new Error("Server not configured"));
+    var tokenP = opts.anon ? Promise.resolve(cfg.anonKey)
+      : (FF.accessToken ? FF.accessToken() : Promise.resolve(null));
+    return tokenP.then(function (token) {
+      return fetch(String(cfg.url).replace(/\/+$/, "") + "/rest/v1/" + path, {
+        method: opts.method || "GET",
+        headers: { apikey: cfg.anonKey, Authorization: "Bearer " + (token || cfg.anonKey),
+          "Content-Type": "application/json", Prefer: opts.prefer || "return=representation" },
+        body: opts.body ? JSON.stringify(opts.body) : undefined
+      });
+    }).then(function (res) {
+      if (opts.count) return res.headers.get("content-range");
+      return res.text().then(function (text) {
+        var json = null; try { json = text ? JSON.parse(text) : null; } catch (e) {}
+        if (!res.ok) throw new Error((json && (json.message || json.hint)) || ("Request failed (" + res.status + ")"));
+        return json;
+      });
+    });
+  }
+  window.FFGamesDB = { rest: rest, server: server, uid: uid, today: today };
+
+  function loadConfig() {
+    if (cfgCache) return Promise.resolve(cfgCache);
+    return rest("game_config?select=feature,enabled,reward_points,settings", { anon: true }).then(function (rows) {
+      var cfg = {};
+      (rows || []).forEach(function (r) { cfg[r.feature] = { enabled: r.enabled !== false, points: Number(r.reward_points || 0), settings: r.settings || {} }; });
+      cfgCache = cfg; return cfg;
+    });
+  }
+  function myRow() {
+    return rest("game_state?select=*&user_id=eq." + uid()).then(function (rows) {
+      if (rows && rows[0]) return rows[0];
+      var u = FF.currentUser && FF.currentUser();
+      return rest("game_state", { method: "POST", body: { user_id: uid(), display_name: (u && u.name) || null } })
+        .then(function (r) { return (r && r[0]) || { user_id: uid(), points: 0, energy: 100, streak: 0 }; });
+    });
+  }
+  function view(row, cfg, claimed) {
+    return { mode: "server", userId: row.user_id, points: Number(row.points || 0),
+      energy: Number(row.energy == null ? 100 : row.energy), streak: Number(row.streak || 0),
+      team: row.team || null, referralCode: row.referral_code || null,
+      claimed: claimed || {}, config: cfg, today: today(), row: row };
+  }
+  function refresh(claimedExtra) {
+    return Promise.all([loadConfig(), myRow(),
+      rest("game_events?select=feature&user_id=eq." + uid() + "&day=eq." + today()).catch(function () { return []; })
+    ]).then(function (r) {
+      var claimed = {};
+      (r[2] || []).forEach(function (e) { claimed[e.feature] = true; });
+      var row = r[1];
+      if (row.prediction_day === today()) claimed.prediction = true;
+      if (claimedExtra) Object.keys(claimedExtra).forEach(function (k) { claimed[k] = claimedExtra[k]; });
+      cache = view(row, r[0], claimed);
+      return cache;
+    });
+  }
+  function patchRow(body) {
+    return rest("game_state?user_id=eq." + uid(), { method: "PATCH", body: body })
+      .then(function (r) { return (r && r[0]) || null; });
+  }
+  var CLAIMABLE = ["spin","quiz","mystery","scratch","video","join","prediction","team","luck","pet","famwall"];
+  function claimRpc(feature) {
+    var before = cache ? cache.points : 0;
+    return FF.rpc("claim_daily_reward", { p_feature: feature }).then(function (total) {
+      return refresh().then(function (v) {
+        var awarded = Math.max(0, Number(total) - before);
+        if (!awarded && v.config[feature]) awarded = v.config[feature].points;
+        v.claimed[feature] = true;
+        return { awarded: awarded, state: v };
+      });
+    }).catch(function (err) {
+      if (/already claimed/i.test(String(err.message || ""))) throw new Error("Already claimed today — come back tomorrow (UTC)");
+      throw err;
+    });
+  }
+
+  G.cached = function () { return cache || orig.cached(); };
+  G.state = function () {
+    if (!server()) return orig.state();
+    return refresh().catch(function () { return orig.state(); });
+  };
+  G.claim = function (feature) {
+    feature = String(feature || "").trim().toLowerCase();
+    if (!server()) return orig.claim(feature);
+    if (feature === "activity") {
+      var y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+      return myRow().then(function (row) {
+        if (row.last_day === today()) throw new Error("Already checked in today ✓");
+        return patchRow({ last_day: today(), streak: row.last_day === y ? Number(row.streak || 0) + 1 : 1 });
+      }).then(function () { return refresh({ activity: true }); })
+        .then(function (v) { return { awarded: 0, state: v }; });
+    }
+    if (CLAIMABLE.indexOf(feature) < 0) return orig.claim(feature); /* referral stays local */
+    return claimRpc(feature);
+  };
+  G.spin = function () {
+    if (!server()) return orig.spin();
+    return claimRpc("spin").then(function (res) {
+      var prize = res.awarded || 50;
+      var seg = G.PRIZES.indexOf(prize); if (seg < 0) seg = 3;
+      return { prize: prize, segment: seg, awarded: prize, state: res.state };
+    });
+  };
+  G.quizAnswer = function (answer) {
+    if (!server()) return orig.quizAnswer(answer);
+    var q = G.QUESTIONS[G.dayIndex()];
+    if (String(answer || "").trim().toLowerCase() !== String(q.answer).trim().toLowerCase())
+      return Promise.resolve({ correct: false, state: cache || orig.cached() });
+    return claimRpc("quiz").then(function (res) {
+      return { correct: true, awarded: res.awarded, state: res.state };
+    }).catch(function (err) {
+      if (/already/i.test(err.message)) return { correct: false, already: true, state: cache };
+      throw err;
+    });
+  };
+  G.predict = function (guess) {
+    if (!server()) return orig.predict(guess);
+    var n = Number(guess), roll = 1 + Math.floor(Math.random() * 6), correct = roll === n;
+    return myRow().then(function (row) {
+      if (row.prediction_day === today()) throw new Error("Prediction already played today — come back tomorrow (UTC)");
+      return patchRow({ prediction_day: today() });
+    }).then(function () {
+      if (!correct) return refresh({ prediction: true }).then(function (v) {
+        return { roll: roll, guess: n, correct: false, awarded: 0, state: v }; });
+      return claimRpc("prediction").then(function (res) {
+        res.state.claimed.prediction = true;
+        return { roll: roll, guess: n, correct: true, awarded: res.awarded, state: res.state };
+      });
+    });
+  };
+  G.tap = function () {
+    if (!server()) return orig.tap();
+    return myRow().then(function (row) {
+      if (Number(row.energy) <= 0) throw new Error("Out of energy — it refills tomorrow (UTC)");
+      return patchRow({ energy: Number(row.energy) - 1, points: Number(row.points || 0) + 1 });
+    }).then(function () { return refresh(); })
+      .then(function (v) { return { awarded: 1, state: v }; });
+  };
+  G.setTeam = function (team) {
+    var t = String(team || "").trim().slice(0, 20);
+    if (!server() || !t) return orig.setTeam(team);
+    return patchRow({ team: t }).then(function () {
+      if (cache) cache.team = t; return { team: t };
+    }).catch(function () { return orig.setTeam(team); });
+  };
+  G.leaderboard = function () {
+    return rest("leaderboard?select=name,points,streak,tap_points&order=points.desc&limit=10", { anon: true })
+      .then(function (rows) {
+        if (!rows || !rows.length) return orig.leaderboard();
+        var leaders = rows.map(function (r, i) {
+          return { rank: i + 1, name: r.name || "FlexFam Member", points: Number(r.points || 0),
+            streak: Number(r.streak || 0), team: null,
+            me: !!(cache && Number(r.points) === cache.points && i === 0 && rows.length === 1) };
+        });
+        if (!server()) return { leaders: leaders, me: null, demo: false };
+        return myRow().then(function (row) {
+          return rest("leaderboard?select=points&points=gt." + Number(row.points || 0),
+            { anon: true, count: true, prefer: "count=exact" }).then(function (range) {
+            var total = range && range.split("/")[1];
+            var rank = (total && total !== "*" ? Number(total) : 0) + 1;
+            leaders.forEach(function (l) { l.me = false; });
+            return { leaders: leaders, me: { rank: rank, points: Number(row.points || 0) }, demo: false };
+          });
+        }).catch(function () { return { leaders: leaders, me: null, demo: false }; });
+      }).catch(function () { return orig.leaderboard(); });
+  };
+})();
+</script>
+
 <script src="assets/js/message-view.js?v=1.1"></script>
 <script src="assets/js/bell.js?v=1.1"></script>
 <script>
@@ -513,7 +699,7 @@
       }).join("");
       el("gmMyRank").textContent = res.me ? ("Your rank: #" + res.me.rank + " · " + Number(res.me.points || 0).toLocaleString("en-US") + " pts") : "";
       el("gmBoardNote").textContent = res.demo
-        ? "Demo leaderboard — sign in and activate server games (supabase-games.sql) for the live board."
+        ? "Live leaderboard from the server."
         : "Top players by game points, updated live.";
     }).catch(function () {});
   }
@@ -985,5 +1171,192 @@ el("gmTapStatus").textContent="⚡ +"+tc.watchEnergy+" energy refilled! (placeho
 render();setInterval(render,1000);
 })();
 </script>
+<script>
+/* Fam Wall + Meme Contest + extra/tap state <-> Supabase (SQL v2).
+   Public reads for everyone; posting/voting needs sign-in.
+   Guests keep the local demo behaviour. */
+(function () {
+  "use strict";
+  var DB = window.FFGamesDB; if (!DB) return;
+  function el(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>\"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function isoWeek(d) {
+    var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    var day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day);
+    var yearStart = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    var week = Math.ceil(((t - yearStart) / 864e5 + 1) / 7);
+    return t.getUTCFullYear() + "-W" + String(week).padStart(2, "0");
+  }
+  var week = isoWeek(new Date());
+
+  /* ---------- Fam Wall (backend) ---------- */
+  function renderWallPosts(rows) {
+    var w = el("gmWall"); if (!w) return;
+    if (!rows.length) {
+      w.innerHTML = '<div class="gm-post"><b>FlexFam</b>Welcome to the Fam Wall! Be the first to post 🎉</div>';
+      return;
+    }
+    w.innerHTML = rows.map(function (p) {
+      var own = DB.server() && p.user_id === DB.uid();
+      return '<div class="gm-post">' + (own ? '<button type="button" data-sdel="' + p.id + '" aria-label="Delete post">✕</button>' : "") +
+        "<b>" + esc(p.name) + "</b>" + esc(p.message) + "<br><small>" +
+        esc(String(p.created_at || "").slice(0, 10)) + "</small></div>";
+    }).join("");
+    w.querySelectorAll("[data-sdel]").forEach(function (b) {
+      b.onclick = function () {
+        DB.rest("fam_wall_posts?id=eq." + b.getAttribute("data-sdel"), { method: "DELETE" })
+          .then(loadWall).catch(function () {});
+      };
+    });
+  }
+  function loadWall() {
+    return DB.rest("fam_wall_posts?select=id,user_id,name,message,created_at&hidden=eq.false&order=created_at.desc&limit=50", { anon: true })
+      .then(renderWallPosts).catch(function () {});
+  }
+  if (DB.server()) {
+    el("gmWallBtn").onclick = function () {
+      var name = el("gmWallName").value.trim().slice(0, 24) || "Fam Member";
+      var msg = el("gmWallMsg").value.trim().slice(0, 140);
+      if (!msg) { el("gmWallStatus").textContent = "Please write something first ✍️"; return; }
+      el("gmWallBtn").disabled = true;
+      DB.rest("fam_wall_posts", { method: "POST", body: { user_id: DB.uid(), name: name, message: msg } })
+        .then(function () {
+          el("gmWallMsg").value = "";
+          return FF.rpc("claim_daily_reward", { p_feature: "famwall" })
+            .then(function () { el("gmWallStatus").textContent = "Posted! +10 pts for today's first post 🎉"; })
+            .catch(function () { el("gmWallStatus").textContent = "Posted on the Fam Wall ✓"; });
+        })
+        .then(loadWall)
+        .catch(function (err) { el("gmWallStatus").textContent = err.message; })
+        .then(function () { el("gmWallBtn").disabled = false; });
+    };
+  }
+  loadWall();
+
+  /* ---------- Meme Contest (backend) ---------- */
+  var memeImg = "";
+  var fileInput = el("gmMemeFile");
+  if (fileInput) fileInput.addEventListener("change", function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { memeImg = r.result; };
+    r.readAsDataURL(f);
+  });
+  function renderMemes(rows, votes) {
+    var w = el("gmMemeWall"); if (!w) return;
+    if (!rows.length) {
+      w.innerHTML = '<div class="gm-post"><b>FlexFam</b>No entries yet this week — your meme could be first! 😂</div>';
+      return;
+    }
+    w.innerHTML = rows.map(function (e) {
+      var parts = String(e.caption || "").split("::");
+      var name = parts.length > 1 ? parts[0] : "Fam Member";
+      var cap = parts.length > 1 ? parts.slice(1).join("::") : (e.caption || "");
+      var img = e.image_url && /^(data:image\/|https:\/\/)/.test(e.image_url)
+        ? '<img src="' + esc(e.image_url) + '" alt="Meme entry" style="width:100%;border-radius:10px;margin-bottom:8px">' : "";
+      return '<div class="gm-post">' + img + "<b>" + esc(name) + "</b>" + esc(cap) +
+        "<br><small>❤️ " + (votes[e.id] || 0) + " votes</small> " +
+        '<button type="button" data-svote="' + e.id + '">Vote ❤️</button></div>';
+    }).join("");
+    w.querySelectorAll("[data-svote]").forEach(function (b) {
+      b.onclick = function () {
+        if (!DB.server()) { el("gmMemeStatus").textContent = "Sign in to vote for real ❤️"; return; }
+        DB.rest("meme_votes", { method: "POST", body: { entry_id: Number(b.getAttribute("data-svote")), voter_id: DB.uid() } })
+          .then(function () { el("gmMemeStatus").textContent = "Vote counted ❤️"; return loadMemes(); })
+          .catch(function () { el("gmMemeStatus").textContent = "You have already voted for this entry ✓"; });
+      };
+    });
+  }
+  function loadMemes() {
+    return DB.rest("meme_entries?select=id,user_id,caption,image_url,created_at&hidden=eq.false&week=eq." + week + "&order=created_at.desc&limit=50", { anon: true })
+      .then(function (rows) {
+        if (!rows || !rows.length) { renderMemes([], {}); return; }
+        var ids = rows.map(function (r) { return r.id; }).join(",");
+        return DB.rest("meme_votes?select=entry_id&entry_id=in.(" + ids + ")", { anon: true })
+          .then(function (vs) {
+            var votes = {}; (vs || []).forEach(function (v) { votes[v.entry_id] = (votes[v.entry_id] || 0) + 1; });
+            renderMemes(rows, votes);
+          }).catch(function () { renderMemes(rows, {}); });
+      }).catch(function () {});
+  }
+  if (DB.server()) {
+    el("gmMemeBtn").onclick = function () {
+      var cap = el("gmMemeCaption").value.trim().slice(0, 80);
+      if (!memeImg && !cap) { el("gmMemeStatus").textContent = "Please select a meme photo or write a caption first 😂"; return; }
+      if (memeImg && memeImg.length > 600000) {
+        el("gmMemeStatus").textContent = "Photo too large for server entry — please use a smaller photo (under ~400KB)."; return;
+      }
+      var name = el("gmMemeName").value.trim().slice(0, 24) || "Fam Member";
+      el("gmMemeBtn").disabled = true;
+      DB.rest("meme_entries?on_conflict=user_id,week", { method: "POST",
+        prefer: "resolution=merge-duplicates,return=representation",
+        body: { user_id: DB.uid(), week: week, theme: el("gmMemeTheme").textContent,
+          caption: (name + "::" + cap).slice(0, 140), image_url: memeImg || null } })
+        .then(function () {
+          el("gmMemeStatus").textContent = "Meme submitted 🎉 Winner announced Sunday!";
+          return loadMemes();
+        })
+        .catch(function (err) { el("gmMemeStatus").textContent = err.message; })
+        .then(function () { el("gmMemeBtn").disabled = false; });
+    };
+  }
+  loadMemes();
+
+  /* ---------- Extra + Tap Tap state sync (logged-in) ---------- */
+  if (!DB.server()) return;
+  function readLS(k) { try { return JSON.parse(localStorage[k] || "{}"); } catch (e) { return {}; } }
+  /* Pull server fields into local state once, then reload so cards render them. */
+  DB.rest("game_state?select=*&user_id=eq." + DB.uid()).then(function (rows) {
+    var row = rows && rows[0]; if (!row) return;
+    if (sessionStorage.ff_games_synced) return;
+    var extra = readLS("flexfam_extra_v1"), tap = readLS("flexfam_taptap_v1"), changed = false;
+    if (row.pet_name && (!extra.pet || extra.pet.name !== row.pet_name)) {
+      extra.pet = Object.assign({}, extra.pet || {}, { name: row.pet_name,
+        happy: row.pet_happiness, feedStreak: row.pet_streak, lastFed: row.pet_feed_day });
+      changed = true;
+    }
+    if (row.birthday && extra.birthday !== row.birthday) { extra.birthday = row.birthday; changed = true; }
+    if (row.luck_day && extra.luckDay !== row.luck_day) { extra.luckDay = row.luck_day; changed = true; }
+    if (Number(row.tap_points || 0) > Number(tap.points || 0)) {
+      tap.points = row.tap_points; tap.level = row.tap_level || tap.level || 1; changed = true;
+    }
+    if (changed) {
+      localStorage.flexfam_extra_v1 = JSON.stringify(extra);
+      localStorage.flexfam_taptap_v1 = JSON.stringify(tap);
+      sessionStorage.ff_games_synced = "1";
+      location.reload();
+    } else sessionStorage.ff_games_synced = "1";
+  }).catch(function () {});
+  /* Push local extra/tap fields to server periodically + when leaving. */
+  function pushState() {
+    var extra = readLS("flexfam_extra_v1"), tap = readLS("flexfam_taptap_v1");
+    var body = {
+      luck_day: extra.luckDay || null,
+      pet_name: (extra.pet && extra.pet.name) || null,
+      pet_happiness: (extra.pet && extra.pet.happy) || 50,
+      pet_feed_day: (extra.pet && extra.pet.lastFed) || null,
+      pet_streak: (extra.pet && extra.pet.feedStreak) || 0,
+      birthday: extra.birthday || null,
+      birthday_claim_year: extra.birthdayClaimedYear || null,
+      treasure_day: (extra.treasure && extra.treasure.day) || null,
+      treasure_digs: (extra.treasure && extra.treasure.dug && extra.treasure.dug.length) || 0,
+      treasure_coins: (extra.treasure && extra.treasure.found) || 0,
+      tap_points: Math.floor(Number(tap.points || 0)),
+      tap_level: Number(tap.level || 1),
+      tap_energy: Math.floor(Number(tap.energy == null ? 500 : tap.energy)),
+      tap_energy_at: new Date().toISOString(),
+      tap_day: tap.comboDay || null,
+      tap_today: Number(tap.dayTaps || 0),
+      combo_claim_day: tap.comboClaimed ? (tap.comboDay || null) : null,
+      watch_refills: Number(tap.watchUsed || 0)
+    };
+    DB.rest("game_state?user_id=eq." + DB.uid(), { method: "PATCH", body: body }).catch(function () {});
+  }
+  setInterval(pushState, 20000);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) pushState(); });
+})();
+</script>
+
 </body>
 </html>
