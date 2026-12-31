@@ -379,7 +379,12 @@
       if (opts.count) return res.headers.get("content-range");
       return res.text().then(function (text) {
         var json = null; try { json = text ? JSON.parse(text) : null; } catch (e) {}
-        if (!res.ok) throw new Error((json && (json.message || json.hint)) || ("Request failed (" + res.status + ")"));
+        if (!res.ok) {
+          var raw = (json && (json.message || json.hint)) || ("Request failed (" + res.status + ")");
+          if (/permission denied/i.test(raw))
+            throw new Error("Server setup pending — please try again later");
+          throw new Error(raw);
+        }
         return json;
       });
     });
