@@ -3,7 +3,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const {JSDOM}=require('jsdom');
 const base='https://miten001.github.io/site-devlop/';
-const files=['index.html','landing.html','how-it-works.html','ads.html','download.html'];
+const files=['index.html','landing.html','how-it-works.html','ads.html','download.html','games.html'];
 for(const file of files){
  const dom=new JSDOM(fs.readFileSync(file,'utf8')); const d=dom.window.document;
  const url=base+(file==='index.html'?'':file);
