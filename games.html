@@ -205,12 +205,12 @@
     <!-- Watch & Earn -->
     <section class="gm-card">
       <h3>📺 Watch &amp; Earn</h3>
-      <p class="desc">Press play and watch the short video through to the end to unlock today's reward.</p>
+      <p class="desc">Press play and watch the short ad through to the end to unlock today's reward.</p>
       <span class="gm-reward" data-reward-for="video">+5 pts</span>
       <div class="gm-play" style="width:100%">
         <div class="gm-video" style="width:100%">
           <div class="play" id="gmPlayIcon">▶️</div>
-          <div style="font-size:13px;color:#e8c9d8;margin-top:6px" id="gmVideoLabel">FlexFam preview · 10s</div>
+          <div style="font-size:13px;color:#e8c9d8;margin-top:6px" id="gmVideoLabel">Watch a short ad to earn</div>
           <div class="gm-videobar"><i id="gmVideoBarFill"></i></div>
         </div>
       </div>
@@ -891,22 +891,20 @@
     if (videoPlaying || videoDone) return;
     videoPlaying = true;
     el("gmVideoBtn").disabled = true;
-    el("gmPlayIcon").textContent = "▶️";
-    var start = Date.now();
-    var iv = setInterval(function () {
-      var p = Math.min(100, Math.floor(((Date.now() - start) / 10000) * 100));
-      el("gmVideoBarFill").style.width = p + "%";
-      el("gmVideoLabel").textContent = "Playing… " + Math.ceil((100 - p) / 10) + "s left";
-      if (p >= 100) {
-        clearInterval(iv);
-        videoPlaying = false;
-        videoDone = true;
-        el("gmPlayIcon").textContent = "✅";
-        el("gmVideoLabel").textContent = "Finished — claim your reward";
-        el("gmVideoClaim").disabled = false;
-        setStatus("gmVideoStatus", "Video finished! Claim below 🎉", "win");
-      }
-    }, 100);
+    el("gmVideoLabel").textContent = "Loading ad…";
+    window.FFVastAd.play(function () {
+      videoPlaying = false; videoDone = true;
+      el("gmPlayIcon").textContent = "✅";
+      el("gmVideoBarFill").style.width = "100%";
+      el("gmVideoLabel").textContent = "Finished — claim your reward";
+      el("gmVideoClaim").disabled = false;
+      setStatus("gmVideoStatus", "Video finished! Claim below 🎉", "win");
+    }, function () {
+      videoPlaying = false;
+      el("gmVideoBtn").disabled = false;
+      el("gmVideoLabel").textContent = "Watch a short ad to earn";
+      setStatus("gmVideoStatus", "Ad not available, try again later", "lose");
+    });
   });
   el("gmVideoClaim").addEventListener("click", function () {
     var btn = el("gmVideoClaim");
@@ -1162,11 +1160,10 @@ el("gmTapStatus").innerHTML="🎉 Level up! Now every tap earns +"+perTap()+" pt
 el("gmTtComboBtn").onclick=function(){if(S.comboTaps<tc.comboTarget||S.comboClaimed)return;
 S.comboClaimed=1;S.points+=tc.comboBonus;render();
 el("gmTapStatus").innerHTML="🎁 Daily combo complete! +"+tc.comboBonus+" demo pts"};
-el("gmTtWatch").onclick=function(){if(S.watchUsed>=tc.watchDaily)return;var wb=el("gmTtWatch");wb.dataset.busy=1;wb.disabled=true;var left=15;
-wb.textContent="📺 Watching… "+left+"s (placeholder, no ad click)";
-var iv=setInterval(function(){left--;if(left>0){wb.textContent="📺 Watching… "+left+"s (placeholder, no ad click)";return}
-clearInterval(iv);delete wb.dataset.busy;S.watchUsed++;refill();S.energy=Math.min(tc.energyMax,S.energy+tc.watchEnergy);render();
-el("gmTapStatus").textContent="⚡ +"+tc.watchEnergy+" energy refilled! (placeholder watch timer)"},1000)};
+el("gmTtWatch").onclick=function(){if(S.watchUsed>=tc.watchDaily)return;var wb=el("gmTtWatch");wb.dataset.busy=1;wb.disabled=true;wb.textContent="📺 Loading ad…";
+window.FFVastAd.play(function(){delete wb.dataset.busy;S.watchUsed++;refill();S.energy=Math.min(tc.energyMax,S.energy+tc.watchEnergy);render();
+el("gmTapStatus").textContent="⚡ +"+tc.watchEnergy+" energy refilled!"},function(){delete wb.dataset.busy;render();
+el("gmTapStatus").textContent="Ad not available, try again later"})};
 render();setInterval(render,1000);
 })();
 </script>
@@ -1357,5 +1354,105 @@ render();setInterval(render,1000);
 })();
 </script>
 
-<script>try{if(localStorage.flexfam_rates_v3!=='1'){localStorage.removeItem('flexfam_games_config');localStorage.flexfam_rates_v3='1'}}catch(e){} if(window.FF&&FF.games&&FF.Games.PRIZES){[2,5,8,12,20,30].forEach(function(v,i){FF.Games.PRIZES[i]=v})}</script></body>
+<script>try{if(localStorage.flexfam_rates_v3!=='1'){localStorage.removeItem('flexfam_games_config');localStorage.flexfam_rates_v3='1'}}catch(e){} if(window.FF&&FF.games&&FF.Games.PRIZES){[2,5,8,12,20,30].forEach(function(v,i){FF.Games.PRIZES[i]=v})}</script>
+<!-- HilltopAds Video VAST (Zone 7806601) — opt-in only: loads only when a visitor
+     taps Watch. No auto/popup/middle ads. Reward is granted only after the ad
+     video ends; on no-fill/error/CORS failure no reward is given.
+     Note: if the ad server sends no CORS headers, browsers block reading the
+     VAST XML and this shows "Ad not available, try again later". -->
+<div id="ffAdModal" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(20,8,16,.88);display:flex;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#24101e;border-radius:16px;max-width:640px;width:100%;padding:14px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.5)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b style="font-size:15px">📺 Sponsored video</b>
+      <button id="ffAdClose" type="button" disabled style="background:#3a1c30;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:14px;opacity:.45">Close ✕</button>
+    </div>
+    <video id="ffAdVideo" playsinline webkit-playsinline preload="auto" style="width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;display:block"></video>
+    <p id="ffAdMsg" style="font-size:13px;color:#e8c9d8;margin:10px 2px 2px">Loading ad…</p>
+  </div>
+</div>
+<script>
+window.FFVastAd = (function () {
+  "use strict";
+  var VAST_URL = "https://smugtone.com/d.mpFvzFdJG/NwvQZsGCUZ/VepmU9HuTZkUPl/kCPzTmce4nM_DRYv2aMsDbEVtHNjzmgqwMNnj-Y/wxNPQI";
+  var busy = false;
+  function $(id) { return document.getElementById(id); }
+  function fire(urls) { (urls || []).forEach(function (u) { try { new Image().src = u; } catch (e) {} }); }
+  function texts(doc, tag) {
+    return Array.prototype.map.call(doc.getElementsByTagName(tag), function (n) { return (n.textContent || "").trim(); }).filter(Boolean);
+  }
+  function parseVast(xml) {
+    var doc = new DOMParser().parseFromString(xml, "text/xml");
+    if (doc.getElementsByTagName("parsererror").length) throw new Error("bad vast");
+    var wrapper = texts(doc, "VASTAdTagURI")[0];
+    var media = Array.prototype.slice.call(doc.getElementsByTagName("MediaFile"));
+    var mp4 = media.filter(function (m) { return /mp4/i.test(m.getAttribute("type") || "") || /\.mp4(\?|$)/i.test(m.textContent); })[0] || media[0];
+    var tracking = {};
+    Array.prototype.forEach.call(doc.getElementsByTagName("Tracking"), function (t) {
+      var ev = t.getAttribute("event"); if (!ev) return;
+      (tracking[ev] = tracking[ev] || []).push((t.textContent || "").trim());
+    });
+    return {
+      wrapper: wrapper || null,
+      src: mp4 ? (mp4.textContent || "").trim() : null,
+      click: texts(doc, "ClickThrough")[0] || null,
+      impressions: texts(doc, "Impression"),
+      tracking: tracking
+    };
+  }
+  function fetchVast(url, depth) {
+    return fetch(url, { credentials: "omit" }).then(function (r) {
+      if (!r.ok) throw new Error("no fill " + r.status);
+      return r.text();
+    }).then(function (xml) {
+      var ad = parseVast(xml);
+      if (!ad.src && ad.wrapper && depth < 3) {
+        return fetchVast(ad.wrapper, depth + 1).then(function (inner) {
+          inner.impressions = ad.impressions.concat(inner.impressions);
+          return inner;
+        });
+      }
+      if (!ad.src) throw new Error("no media");
+      return ad;
+    });
+  }
+  function play(onComplete, onError) {
+    if (busy) { onError(); return; }
+    busy = true;
+    var modal = $("ffAdModal"), video = $("ffAdVideo"), msg = $("ffAdMsg"), close = $("ffAdClose");
+    var done = false, started = false;
+    function finish(ok) {
+      if (done) return; done = true; busy = false;
+      close.disabled = false; close.style.opacity = "1";
+      msg.textContent = ok ? "Thanks for watching! Tap Close to collect your reward." : "Ad not available, try again later";
+      close.onclick = function () {
+        modal.hidden = true; modal.style.display = "none";
+        try { video.pause(); video.removeAttribute("src"); video.load(); } catch (e) {}
+        if (ok) onComplete(); else onError();
+      };
+      if (!ok) { /* let visitor close the message themselves */ }
+    }
+    modal.hidden = false; modal.style.display = "flex";
+    close.disabled = true; close.style.opacity = ".45"; close.onclick = null;
+    msg.textContent = "Loading ad…";
+    video.removeAttribute("controls");
+    fetchVast(VAST_URL, 0).then(function (ad) {
+      video.src = ad.src;
+      video.onclick = function () { if (ad.click) window.open(ad.click, "_blank", "noopener"); };
+      video.onplaying = function () {
+        if (!started) { started = true; fire(ad.impressions); fire(ad.tracking.start); }
+        msg.textContent = "Please watch to the end to earn your reward.";
+      };
+      video.onended = function () { fire(ad.tracking.complete); finish(true); };
+      video.onerror = function () { finish(false); };
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {
+        msg.textContent = "Tap the video to play the ad.";
+        video.onclick = function () { video.play().catch(function () { finish(false); }); };
+      });
+    }).catch(function () { finish(false); });
+  }
+  return { play: play };
+})();
+</script>
+</body>
 </html>
