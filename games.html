@@ -108,7 +108,7 @@
     <section class="gm-card">
       <h3>🎡 Lucky Spin</h3>
       <p class="desc">One spin every day. Where the wheel stops, that many points are yours.</p>
-      <span class="gm-reward">Win 10–120 pts · daily</span>
+      <span class="gm-reward">Win 2–30 pts · daily</span>
       <div class="gm-play">
         <div class="gm-wheel-wrap">
           <div class="gm-wheel-pointer"></div>
@@ -123,7 +123,7 @@
     <section class="gm-card">
       <h3>🧠 Quiz of the Day</h3>
       <p class="desc">Answer today's question correctly to claim the reward. Wrong picks just bounce — try again.</p>
-      <span class="gm-reward" data-reward-for="quiz">+30 pts</span>
+      <span class="gm-reward" data-reward-for="quiz">+8 pts</span>
       <p class="gm-quiz-q" id="gmQuizQ" style="margin-top:16px">Loading question…</p>
       <div class="gm-quiz-opts" id="gmQuizOpts"></div>
       <p class="gm-status" id="gmQuizStatus"></p>
@@ -133,7 +133,7 @@
     <section class="gm-card">
       <h3>🎁 Mystery Box</h3>
       <p class="desc">Pick one of three boxes. One is hiding today's prize — the others are empty.</p>
-      <span class="gm-reward" data-reward-for="mystery">+80 pts</span>
+      <span class="gm-reward" data-reward-for="mystery">+20 pts</span>
       <div class="gm-play">
         <div class="gm-boxes">
           <button type="button" class="gm-box" data-box="0" aria-label="Mystery box 1">🎁</button>
@@ -149,10 +149,10 @@
     <section class="gm-card">
       <h3>🪙 Scratch Card</h3>
       <p class="desc">Scratch the foil with your finger or mouse to reveal today's bonus, then claim it.</p>
-      <span class="gm-reward" data-reward-for="scratch">+45 pts</span>
+      <span class="gm-reward" data-reward-for="scratch">+10 pts</span>
       <div class="gm-play">
         <div class="gm-scratch-wrap">
-          <div class="gm-scratch-prize">You found<br><span data-reward-for="scratch">+45 pts</span>!</div>
+          <div class="gm-scratch-prize">You found<br><span data-reward-for="scratch">+10 pts</span>!</div>
           <canvas class="gm-scratch-canvas" id="gmScratchCanvas" width="340" height="124"></canvas>
         </div>
       </div>
@@ -187,7 +187,7 @@
     <section class="gm-card">
       <h3>🎲 Dice Prediction</h3>
       <p class="desc">Guess tomorrow's dice roll (1–6). Call it exactly and the full reward is yours.</p>
-      <span class="gm-reward" data-reward-for="prediction">+60 pts</span>
+      <span class="gm-reward" data-reward-for="prediction">+15 pts</span>
       <div class="gm-play">
         <div class="gm-dice" id="gmDice">⚀</div>
         <div class="gm-pickrow" id="gmPickRow">
@@ -207,7 +207,7 @@
     <section class="gm-card">
       <h3>📺 Watch &amp; Earn</h3>
       <p class="desc">Press play and watch the short video through to the end to unlock today's reward.</p>
-      <span class="gm-reward" data-reward-for="video">+25 pts</span>
+      <span class="gm-reward" data-reward-for="video">+5 pts</span>
       <div class="gm-play" style="width:100%">
         <div class="gm-video" style="width:100%">
           <div class="play" id="gmPlayIcon">▶️</div>
@@ -226,7 +226,7 @@
     <section class="gm-card">
       <h3>🚀 Join Bonus</h3>
       <p class="desc">Join the FlexFam Telegram bot community, then claim today's join bonus. Coming back daily keeps your streak alive.</p>
-      <span class="gm-reward" data-reward-for="join">+40 pts</span>
+      <span class="gm-reward" data-reward-for="join">+10 pts</span>
       <div class="gm-play" style="align-items:stretch">
         <a class="btn btn-ghost btn-block" href="https://t.me/codex_here" target="_blank" rel="noopener">Open Telegram Bot</a>
         <button class="btn btn-primary btn-block" type="button" data-claim="join" data-done-text="Join bonus claimed ✓">Claim Join Bonus</button>
@@ -239,7 +239,7 @@
     <section class="gm-card">
       <h3>🏆 Pick Your Team</h3>
       <p class="desc">Every fam has teams. Pick yours and claim today's team bonus — switching sides is allowed tomorrow.</p>
-      <span class="gm-reward" data-reward-for="team">+50 pts</span>
+      <span class="gm-reward" data-reward-for="team">+10 pts</span>
       <div class="gm-play">
         <div class="gm-teams">
           <button type="button" class="gm-team rose" data-team="Rose Team">🌹 Rose Team</button>
@@ -254,7 +254,7 @@
     <section class="gm-card">
       <h3>👥 Referral Bonus</h3>
       <p class="desc">Share your code <code class="gm-ref-code" style="font-weight:800">—</code> and grow the fam together. Your one-time referral bonus waits below.</p>
-      <span class="gm-reward" data-reward-for="referral">+100 pts · once</span>
+      <span class="gm-reward" data-reward-for="referral">+25 pts · once</span>
       <div class="gm-play" style="align-items:stretch">
         <button class="btn btn-ghost btn-block" id="gmCopyRef" type="button">Copy Referral Code</button>
         <button class="btn btn-hot btn-block" type="button" data-claim="referral" data-done-text="Referral bonus claimed ✓">Claim Referral Bonus</button>
@@ -268,7 +268,7 @@
     <section class="gm-card" data-extra="luck">
       <h3>🍀 Luck Number</h3>
       <p class="desc">Pick today's lucky number (1–9). If it matches the daily lucky number, you win the bonus. One try per day.</p>
-      <span class="gm-reward" data-extra-reward="luck">+70 pts</span>
+      <span class="gm-reward" data-extra-reward="luck">+15 pts</span>
       <div class="gm-numrow" id="gmLuckRow"></div>
       <p class="gm-status" id="gmLuckStatus"></p>
       <button class="btn btn-primary btn-block" id="gmLuckBtn" type="button" disabled>Try My Luck</button>
@@ -277,7 +277,7 @@
     <section class="gm-card" data-extra="pet">
       <h3>🐾 Virtual Pet</h3>
       <p class="desc">Adopt a pet and feed it every day. Daily feeding earns points and keeps your pet happy.</p>
-      <span class="gm-reward" data-extra-reward="pet">+20 pts / day</span>
+      <span class="gm-reward" data-extra-reward="pet">+5 pts / day</span>
       <div class="gm-petface" id="gmPetFace"><img src="assets/anime-pet.svg" alt="Anime virtual pet" width="180" height="180" loading="lazy"></div>
       <div class="gm-petrow" id="gmPetRow"></div>
       <input class="gm-input" id="gmPetName" maxlength="20" placeholder="Pet name (e.g. Coco)" />
@@ -289,7 +289,7 @@
     <section class="gm-card" data-extra="treasure">
       <h3>🗺️ Treasure Map</h3>
       <p class="desc">3 coins are hidden on the map. You get 5 digs today — every coin you find pays out.</p>
-      <span class="gm-reward" data-extra-reward="treasure">+15 pts / coin</span>
+      <span class="gm-reward" data-extra-reward="treasure">+4 pts / coin</span>
       <div class="gm-map" id="gmMap"></div>
       <p class="gm-status" id="gmTreasureStatus"></p>
     </section>
@@ -297,7 +297,7 @@
     <section class="gm-card" data-extra="birthday">
       <h3>🎂 Birthday Bonus</h3>
       <p class="desc">Save your birthday. On your special day, come back here and claim your birthday bonus.</p>
-      <span class="gm-reward" data-extra-reward="birthday">+200 pts</span>
+      <span class="gm-reward" data-extra-reward="birthday">+50 pts</span>
       <input class="gm-input" id="gmBirthday" type="date" />
       <p class="gm-status" id="gmBirthdayStatus"></p>
       <button class="btn btn-primary btn-block" id="gmBirthdayBtn" type="button">Save Birthday</button>
@@ -306,7 +306,7 @@
     <section class="gm-card" data-extra="famwall">
       <h3>🧱 Fam Wall</h3>
       <p class="desc">Say hello to the fam! Sign in to post on the live wall. First post of the day earns a bonus.</p>
-      <span class="gm-reward" data-extra-reward="famwall">+10 pts / day</span>
+      <span class="gm-reward" data-extra-reward="famwall">+3 pts / day</span>
       <input class="gm-input" id="gmWallName" maxlength="24" placeholder="Your name" />
       <input class="gm-input" id="gmWallMsg" maxlength="140" placeholder="Write something nice… (max 140)" />
       <button class="btn btn-hot btn-block" id="gmWallBtn" type="button">Post on Fam Wall</button>
@@ -317,7 +317,7 @@
     <section class="gm-card" data-extra="meme">
       <h3>😂 Best Meme Photo Contest</h3>
       <p class="desc">Every week a new meme theme! Upload your funniest photo meme, vote for entries, winner announced Sunday. Sign in to enter and vote for real; guests can view entries.</p>
-      <span class="gm-reward" data-extra-reward="meme">+500 pts prize</span>
+      <span class="gm-reward" data-extra-reward="meme">+100 pts prize</span>
       <p style="margin:12px 0 4px"><b>🎯 This week's theme:</b> <span id="gmMemeTheme">When the Wi-Fi goes down 😱</span></p>
       <p class="gm-status" id="gmMemeCountdown"></p>
       <input class="gm-input" id="gmMemeName" maxlength="24" placeholder="Your name" />
@@ -985,7 +985,7 @@
    flexfam_games_config (same browser). Points here are demo points, not guaranteed USDT. */
 (function(){
 "use strict";
-var DEF={luck:{on:1,reward:70},pet:{on:1,reward:20},treasure:{on:1,reward:15},birthday:{on:1,reward:200},famwall:{on:1,reward:10}};
+var DEF={luck:{on:1,reward:15},pet:{on:1,reward:5},treasure:{on:1,reward:4},birthday:{on:1,reward:50},famwall:{on:1,reward:3}};
 var cfg={};try{cfg=JSON.parse(localStorage.flexfam_games_config||"{}")}catch(e){}
 Object.keys(DEF).forEach(function(k){cfg[k]=Object.assign({},DEF[k],cfg[k]||{})});
 function el(id){return document.getElementById(id)}
@@ -1082,7 +1082,7 @@ renderWall();save();
 (function(){
 "use strict";
 var cfg={};try{cfg=JSON.parse(localStorage.flexfam_games_config||"{}")}catch(e){}
-var mc=Object.assign({on:1,reward:500,theme:"When the Wi-Fi goes down 😱"},cfg.meme||{});
+var mc=Object.assign({on:1,reward:100,theme:"When the Wi-Fi goes down 😱"},cfg.meme||{});
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var card=document.querySelector('[data-extra="meme"]');if(!mc.on){card.style.display="none";return}
@@ -1123,7 +1123,7 @@ render();
 (function(){
 "use strict";
 var cfg={};try{cfg=JSON.parse(localStorage.flexfam_games_config||"{}")}catch(e){}
-var tc=Object.assign({on:1,reward:1,energyMax:500,refillPerMin:20,comboTarget:300,comboBonus:250,dailyTapLimit:2000,watchEnergy:100,watchDaily:3},cfg.tap||{});
+var tc=Object.assign({on:1,reward:1,energyMax:200,refillPerMin:5,comboTarget:300,comboBonus:50,dailyTapLimit:2000,watchEnergy:25,watchDaily:3},cfg.tap||{});
 function el(id){return document.getElementById(id)}
 var card=document.querySelector('[data-extra="tap"]');if(!tc.on){card.style.display="none";return}
 function today(){return new Date().toISOString().slice(0,10)}
@@ -1358,5 +1358,5 @@ render();setInterval(render,1000);
 })();
 </script>
 
-</body>
+<script>try{if(localStorage.flexfam_rates_v3!=='1'){localStorage.removeItem('flexfam_games_config');localStorage.flexfam_rates_v3='1'}}catch(e){} if(window.FF&&FF.games&&FF.Games.PRIZES){[2,5,8,12,20,30].forEach(function(v,i){FF.Games.PRIZES[i]=v})}</script></body>
 </html>
