@@ -167,8 +167,8 @@
     <!-- Tap Tap -->
     <section class="gm-card gm-taptap" data-extra="tap">
       <h3>👆 Tap Tap Coin</h3>
-      <p class="desc">Tap-tap the big anime coin! Every tap earns points, and energy refills over time (clicking ads does not refill energy). Upgrade your level to earn more points per tap. Sign in to sync Tap Tap points to your account; guests play demo/local. Not guaranteed USDT.</p>
-      <span class="gm-reward" id="gmTtReward">+1 pt per tap</span>
+      <p class="desc">Tap-tap the big anime coin! Every tap earns +1 pt, up to a daily cap of 20 pts from Tap Tap. Energy is 100 max and refills 2/min (clicking ads does not refill energy). Sign in to sync Tap Tap points to your account; guests play demo/local. Not guaranteed USDT.</p>
+      <span class="gm-reward" id="gmTtReward">+1 pt per tap · daily cap 20 pts · combo bonus +10</span>
       <div class="gm-tt-stats">
         <div class="gm-tt-stat"><b id="gmTtPoints">0</b><span>Tap Points</span></div>
         <div class="gm-tt-stat"><b id="gmTtLevel">Lv 1</b><span>Tap Level · x<span id="gmTtMult">1</span></span></div>
@@ -178,7 +178,7 @@
         <button type="button" class="gm-tt-coin" id="gmTapBtn" aria-label="Tap the anime coin"><img src="assets/anime-coin.svg" alt="Anime coin" draggable="false"></button>
       </div>
       <div class="gm-tt-bar"><i id="gmTtEnergyFill" style="width:100%"></i></div>
-      <p class="gm-status">⚡ Energy: <b id="gmTtEnergy">500</b>/<span id="gmTtEnergyMax">500</span> · refill <span id="gmTtRefill">20</span>/min</p>
+      <p class="gm-status">⚡ Energy: <b id="gmTtEnergy">100</b>/<span id="gmTtEnergyMax">100</span> · refill <span id="gmTtRefill">2</span>/min</p>
       <p class="gm-status" id="gmTapStatus"></p>
       <div class="gm-tt-btns">
         <button class="btn btn-hot" id="gmTtUpgrade" type="button">⬆️ Upgrade Level</button>
@@ -1130,17 +1130,18 @@ render();
 (function(){
 "use strict";
 var cfg={};try{cfg=JSON.parse(localStorage.flexfam_games_config||"{}")}catch(e){}
-var tc=Object.assign({on:1,reward:1,energyMax:200,refillPerMin:5,comboTarget:300,comboBonus:50,dailyTapLimit:2000,watchEnergy:25,watchDaily:3},cfg.tap||{});
+var tc=Object.assign({on:1,reward:1,energyMax:100,refillPerMin:2,comboTarget:300,comboBonus:10,dailyTapLimit:2000,dailyCap:20,watchEnergy:25,watchDaily:3},cfg.tap||{});
+tc.reward=1;tc.energyMax=100;tc.refillPerMin=2;tc.comboBonus=10;tc.dailyCap=20;
 function el(id){return document.getElementById(id)}
 var card=document.querySelector('[data-extra="tap"]');if(!tc.on){card.style.display="none";return}
 function today(){return new Date().toISOString().slice(0,10)}
 var S;try{S=JSON.parse(localStorage.flexfam_taptap_v1||"{}")}catch(e){S={}}
 S.points=S.points||0;S.level=S.level||1;S.energy=(S.energy==null?tc.energyMax:S.energy);S.last=S.last||Date.now();
-if(S.comboDay!==today()){S.comboDay=today();S.comboTaps=0;S.comboClaimed=0;S.dayTaps=0;S.watchUsed=0}
-S.dayTaps=S.dayTaps||0;S.watchUsed=S.watchUsed||0;
+if(S.comboDay!==today()){S.comboDay=today();S.comboTaps=0;S.comboClaimed=0;S.dayTaps=0;S.dayPoints=0;S.watchUsed=0}
+S.dayTaps=S.dayTaps||0;S.dayPoints=S.dayPoints||0;S.watchUsed=S.watchUsed||0;S.energy=Math.min(tc.energyMax,S.energy);
 function refill(){var mins=(Date.now()-S.last)/60000;if(mins>0){S.energy=Math.min(tc.energyMax,S.energy+mins*tc.refillPerMin);S.last=Date.now()}}
 function save(){localStorage.flexfam_taptap_v1=JSON.stringify(S)}
-function perTap(){return tc.reward*S.level}
+function perTap(){return 1}
 function upCost(){return 100*S.level*S.level}
 function render(){refill();
 el("gmTtPoints").textContent=Math.floor(S.points).toLocaleString("en-US");
@@ -1148,8 +1149,9 @@ el("gmTtLevel").textContent="Lv "+S.level;el("gmTtMult").textContent=S.level;
 el("gmTtCombo").textContent=Math.min(S.comboTaps,tc.comboTarget)+"/"+tc.comboTarget;
 el("gmTtEnergy").textContent=Math.floor(S.energy);el("gmTtEnergyMax").textContent=tc.energyMax;el("gmTtRefill").textContent=tc.refillPerMin;
 el("gmTtEnergyFill").style.width=Math.max(0,Math.min(100,S.energy/tc.energyMax*100))+"%";
-el("gmTtReward").textContent="+"+perTap()+" pts per tap · combo bonus +"+tc.comboBonus;
-el("gmTapBtn").disabled=S.energy<1||S.dayTaps>=tc.dailyTapLimit;
+el("gmTtReward").textContent="+1 pt per tap · daily cap "+tc.dailyCap+" pts ("+Math.min(S.dayPoints,tc.dailyCap)+"/"+tc.dailyCap+" today) · combo bonus +"+tc.comboBonus;
+el("gmTapBtn").disabled=S.energy<1||S.dayTaps>=tc.dailyTapLimit||S.dayPoints>=tc.dailyCap;
+if(S.dayPoints>=tc.dailyCap)el("gmTapStatus").textContent="Daily tap limit reached ✓ Come back tomorrow!";
 var wb=el("gmTtWatch");if(wb&&!wb.dataset.busy){wb.disabled=S.watchUsed>=tc.watchDaily;wb.textContent=S.watchUsed>=tc.watchDaily?"📺 Watch Refill Used Today ✓":"📺 Watch & Refill +"+tc.watchEnergy+" Energy ("+(tc.watchDaily-S.watchUsed)+" left)"}
 el("gmTtUpgrade").textContent=S.level>=10?"🏆 Max Level":"⬆️ Upgrade to Lv "+(S.level+1)+" · "+upCost()+" pts";
 el("gmTtUpgrade").disabled=S.level>=10||S.points<upCost();
@@ -1157,19 +1159,19 @@ var cb=el("gmTtComboBtn");
 cb.disabled=!(S.comboTaps>=tc.comboTarget&&!S.comboClaimed);
 cb.textContent=S.comboClaimed?"🎁 Combo Claimed ✓":"🎁 Claim Daily Combo +"+tc.comboBonus;
 save()}
-el("gmTapBtn").addEventListener("pointerdown",function(e){refill();if(S.energy<1||S.dayTaps>=tc.dailyTapLimit){if(S.dayTaps>=tc.dailyTapLimit)el("gmTapStatus").textContent="Daily tap limit reached ✓ Come back tomorrow to tap again!";render();return}
-S.energy-=1;S.dayTaps++;S.points+=perTap();S.comboTaps++;
+el("gmTapBtn").addEventListener("pointerdown",function(e){refill();if(S.dayPoints>=tc.dailyCap){el("gmTapStatus").textContent="Daily tap limit reached ✓ Come back tomorrow!";render();return}if(S.energy<1||S.dayTaps>=tc.dailyTapLimit){if(S.dayTaps>=tc.dailyTapLimit)el("gmTapStatus").textContent="Daily tap limit reached ✓ Come back tomorrow!";render();return}
+var gain=Math.min(perTap(),tc.dailyCap-S.dayPoints);S.energy-=1;S.dayTaps++;S.points+=gain;S.dayPoints+=gain;S.comboTaps++;
 var area=el("gmTapArea"),r=area.getBoundingClientRect(),f=document.createElement("span");
-f.className="gm-tt-float";f.textContent="+"+perTap();
+f.className="gm-tt-float";f.textContent="+"+gain;
 f.style.left=((e.clientX?e.clientX-r.left:r.width/2)-14)+"px";f.style.top=((e.clientY?e.clientY-r.top:60)-10)+"px";
 area.appendChild(f);setTimeout(function(){f.remove()},860);
 if(navigator.vibrate)navigator.vibrate(8);
 render()});
 el("gmTtUpgrade").onclick=function(){if(S.level>=10||S.points<upCost())return;S.points-=upCost();S.level++;render();
-el("gmTapStatus").innerHTML="🎉 Level up! Now every tap earns +"+perTap()+" pts"};
+el("gmTapStatus").innerHTML="🎉 Level up! Every tap still earns +1 pt (daily cap "+tc.dailyCap+" pts)"};
 el("gmTtComboBtn").onclick=function(){if(S.comboTaps<tc.comboTarget||S.comboClaimed)return;
-S.comboClaimed=1;S.points+=tc.comboBonus;render();
-el("gmTapStatus").innerHTML="🎁 Daily combo complete! +"+tc.comboBonus+" demo pts"};
+var gain=Math.min(tc.comboBonus,tc.dailyCap-S.dayPoints);if(gain<=0){el("gmTapStatus").textContent="Daily tap limit reached ✓ Come back tomorrow!";render();return}S.comboClaimed=1;S.points+=gain;S.dayPoints+=gain;render();
+el("gmTapStatus").innerHTML="🎁 Daily combo complete! +"+gain+" pts"};
 el("gmTtWatch").onclick=function(){if(S.watchUsed>=tc.watchDaily)return;var wb=el("gmTtWatch");wb.dataset.busy=1;wb.disabled=true;wb.textContent="📺 Loading ad…";
 window.FFVastAd.play(function(){delete wb.dataset.busy;S.watchUsed++;refill();S.energy=Math.min(tc.energyMax,S.energy+tc.watchEnergy);render();
 el("gmTapStatus").textContent="⚡ +"+tc.watchEnergy+" energy refilled!"},function(){delete wb.dataset.busy;render();
