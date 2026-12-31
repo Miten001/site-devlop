@@ -1360,7 +1360,7 @@ render();setInterval(render,1000);
      video ends; on no-fill/error/CORS failure no reward is given.
      Note: if the ad server sends no CORS headers, browsers block reading the
      VAST XML and this shows "Ad not available, try again later". -->
-<div id="ffAdModal" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(20,8,16,.88);display:flex;align-items:center;justify-content:center;padding:16px">
+<div id="ffAdModal" hidden style="position:fixed;inset:0;z-index:9999;background:rgba(20,8,16,.88);display:none;align-items:center;justify-content:center;padding:16px">
   <div style="background:#24101e;border-radius:16px;max-width:640px;width:100%;padding:14px;color:#fff;box-shadow:0 12px 40px rgba(0,0,0,.5)">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
       <b style="font-size:15px">📺 Sponsored video</b>
@@ -1376,6 +1376,8 @@ window.FFVastAd = (function () {
   var VAST_URL = "https://smugtone.com/d.mpFvzFdJG/NwvQZsGCUZ/VepmU9HuTZkUPl/kCPzTmce4nM_DRYv2aMsDbEVtHNjzmgqwMNnj-Y/wxNPQI";
   var busy = false;
   function $(id) { return document.getElementById(id); }
+  // Never auto-open on page load: force hidden until a Watch click calls play().
+  (function () { var m = $("ffAdModal"); if (m) { m.hidden = true; m.style.display = "none"; } })();
   function fire(urls) { (urls || []).forEach(function (u) { try { new Image().src = u; } catch (e) {} }); }
   function texts(doc, tag) {
     return Array.prototype.map.call(doc.getElementsByTagName(tag), function (n) { return (n.textContent || "").trim(); }).filter(Boolean);
