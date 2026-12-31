@@ -1419,12 +1419,31 @@ window.FFVastAd = (function () {
     if (busy) { onError(); return; }
     busy = true;
     var modal = $("ffAdModal"), video = $("ffAdVideo"), msg = $("ffAdMsg"), close = $("ffAdClose");
-    var done = false, started = false;
+    var done = false, started = false, loadTimer = null;
+    function clearLoadTimer() { if (loadTimer) { clearTimeout(loadTimer); loadTimer = null; } }
+    function showToast(text) {
+      if (window.FF && FF.toast) { FF.toast(text); return; }
+      var t = document.createElement("div");
+      t.textContent = text;
+      t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10000;background:#24101e;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.4)";
+      document.body.appendChild(t);
+      setTimeout(function () { t.remove(); }, 3000);
+    }
+    function autoCloseNoAd() {
+      if (done || started) return;
+      done = true; busy = false; clearLoadTimer();
+      modal.hidden = true; modal.style.display = "none";
+      try { video.pause(); video.removeAttribute("src"); video.load(); } catch (e) {}
+      showToast("Ad not available");
+      onError();
+    }
     function finish(ok) {
+      clearLoadTimer();
       if (done) return; done = true; busy = false;
       close.disabled = false; close.style.opacity = "1";
       msg.textContent = ok ? "Thanks for watching! Tap Close to collect your reward." : "Ad not available, try again later";
       close.onclick = function () {
+        clearLoadTimer();
         modal.hidden = true; modal.style.display = "none";
         try { video.pause(); video.removeAttribute("src"); video.load(); } catch (e) {}
         if (ok) onComplete(); else onError();
@@ -1435,15 +1454,18 @@ window.FFVastAd = (function () {
     close.disabled = true; close.style.opacity = ".45"; close.onclick = null;
     msg.textContent = "Loading ad…";
     video.removeAttribute("controls");
+    clearLoadTimer();
+    loadTimer = setTimeout(autoCloseNoAd, 5000);
     fetchVast(VAST_URL, 0).then(function (ad) {
       video.src = ad.src;
       video.onclick = function () { if (ad.click) window.open(ad.click, "_blank", "noopener"); };
       video.onplaying = function () {
+        clearLoadTimer();
         if (!started) { started = true; fire(ad.impressions); fire(ad.tracking.start); }
         msg.textContent = "Please watch to the end to earn your reward.";
       };
-      video.onended = function () { fire(ad.tracking.complete); finish(true); };
-      video.onerror = function () { finish(false); };
+      video.onended = function () { clearLoadTimer(); fire(ad.tracking.complete); finish(true); };
+      video.onerror = function () { clearLoadTimer(); finish(false); };
       var p = video.play();
       if (p && p.catch) p.catch(function () {
         msg.textContent = "Tap the video to play the ad.";
