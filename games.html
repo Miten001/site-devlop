@@ -57,18 +57,54 @@
 .gm-tt-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
 @media(max-width:560px){.gm-tt-coin{width:200px;height:200px;font-size:84px}.gm-tt-area{height:260px}}
 
-/* Dice Roll (3D dice, FlexCoin points only) */
+/* Dice Roll (real ivory dice, FlexCoin points only) */
 .gm-dr{grid-column:1/-1;text-align:center;background:linear-gradient(160deg,#fffdf6,#eef7ee)}
-.gm-dr-table{background:radial-gradient(ellipse at 50% 35%,#1d8a5f,#0b5c3d 70%,#07402a);border-radius:20px;padding:26px 10px 20px;margin:14px auto;max-width:560px;box-shadow:inset 0 0 0 6px #6b4423,inset 0 0 40px rgba(0,0,0,.45),0 10px 24px rgba(0,0,0,.18);perspective:700px}
-.gm-dr-dice{display:flex;gap:34px;justify-content:center}
-.gm-dr-scene{width:92px;height:92px;position:relative}
-.gm-dr-shadow{position:absolute;left:8px;right:8px;bottom:-16px;height:16px;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%);border-radius:50%}
-.gm-dr-cube{width:92px;height:92px;position:relative;transform-style:preserve-3d;transition:transform 1.15s cubic-bezier(.15,.9,.25,1)}
-.gm-dr-face{position:absolute;inset:0;border-radius:16px;background:linear-gradient(145deg,#ffffff,#e8e2d4 60%,#cfc6b2);box-shadow:inset 0 0 0 2px rgba(0,0,0,.08),inset -8px -10px 18px rgba(0,0,0,.18),inset 6px 8px 14px rgba(255,255,255,.9);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:14px;backface-visibility:hidden}
-.gm-dr-face i{width:17px;height:17px;border-radius:50%;place-self:center;background:radial-gradient(circle at 35% 30%,#5a5a5a,#111 70%);box-shadow:inset 0 2px 3px rgba(0,0,0,.8),0 1px 1px rgba(255,255,255,.7);visibility:hidden}
+.gm-dr-table{position:relative;overflow:hidden;background:
+ radial-gradient(ellipse at 50% 28%,rgba(255,255,255,.20),transparent 46%),
+ radial-gradient(ellipse at 50% 42%,#21875f 0%,#0d6543 58%,#063d29 100%);
+ border-radius:22px;padding:34px 10px 22px;margin:14px auto;max-width:560px;
+ box-shadow:inset 0 0 0 7px #5a3a20,inset 0 0 0 9px #8a5a32,inset 0 0 55px rgba(0,0,0,.55),inset 0 18px 28px rgba(255,255,255,.08),0 12px 26px rgba(0,0,0,.20);
+ perspective:760px}
+.gm-dr-table::before{content:"";position:absolute;inset:9px;border-radius:15px;pointer-events:none;opacity:.5;
+ background-image:radial-gradient(rgba(255,255,255,.16) .6px,transparent .8px),radial-gradient(rgba(0,0,0,.22) .6px,transparent .8px);
+ background-size:5px 5px,7px 7px;background-position:0 0,2px 3px;mix-blend-mode:overlay}
+.gm-dr-dice{position:relative;display:flex;gap:38px;justify-content:center}
+.gm-dr-scene{width:94px;height:94px;position:relative;transform-style:preserve-3d}
+.gm-dr-scene.rolling{animation:gmDrBounce 1.15s cubic-bezier(.28,.84,.42,1)}
+.gm-dr-scene.rolling:nth-child(2){animation-delay:.07s}
+@keyframes gmDrBounce{0%{transform:translateY(0) rotate(0)}22%{transform:translateY(-30px) rotate(-5deg)}48%{transform:translateY(0) rotate(2deg)}68%{transform:translateY(-13px) rotate(-2deg)}86%{transform:translateY(0)}100%{transform:translateY(0)}}
+.gm-dr-shadow{position:absolute;left:5px;right:5px;bottom:-19px;height:20px;border-radius:50%;filter:blur(2px);
+ background:radial-gradient(ellipse at center,rgba(0,0,0,.62) 0%,rgba(0,0,0,.34) 42%,transparent 72%)}
+.gm-dr-scene.rolling .gm-dr-shadow{animation:gmDrShadow 1.15s ease}
+@keyframes gmDrShadow{0%,48%,86%,100%{transform:scaleX(1);opacity:1}22%{transform:scaleX(.62);opacity:.45}68%{transform:scaleX(.82);opacity:.7}}
+.gm-dr-cube{width:94px;height:94px;position:relative;transform-style:preserve-3d;will-change:transform;
+ transition:transform 1.15s cubic-bezier(.16,.88,.28,1);filter:drop-shadow(0 7px 7px rgba(0,0,0,.28))}
+.gm-dr-face{position:absolute;inset:0;overflow:hidden;border-radius:19px;padding:14px;
+ display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);
+ backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ background:
+  radial-gradient(circle at 24% 16%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.35) 24%,transparent 48%),
+  repeating-linear-gradient(43deg,rgba(122,96,58,.025) 0 2px,transparent 2px 5px),
+  linear-gradient(145deg,#fffef9 0%,#f7efdd 38%,#eadfc6 72%,#d8c8a6 100%);
+ box-shadow:
+  inset 0 0 0 1px rgba(112,88,52,.34),
+  inset 0 3px 4px rgba(255,255,255,.98),
+  inset 3px 0 7px rgba(255,255,255,.72),
+  inset 0 -9px 13px rgba(94,72,38,.34),
+  inset -8px 0 12px rgba(94,72,38,.24),
+  inset 0 0 22px rgba(151,119,70,.16)}
+.gm-dr-face::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;
+ background:linear-gradient(118deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.18) 27%,transparent 47%,rgba(90,66,32,.10) 100%)}
+.gm-dr-face::after{content:"";position:absolute;inset:3px;border-radius:16px;pointer-events:none;z-index:2;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(96,74,40,.28),inset 1px 0 2px rgba(255,255,255,.55),inset -2px 0 3px rgba(96,74,40,.18)}
+.gm-dr-face i{position:relative;z-index:1;width:18px;height:18px;border-radius:50%;place-self:center;visibility:hidden;
+ background:radial-gradient(circle at 36% 30%,#4b4b4b 0%,#171717 38%,#030303 78%);
+ box-shadow:inset 0 4px 6px rgba(0,0,0,.95),inset 0 -2px 3px rgba(255,255,255,.34),inset 2px 2px 3px rgba(0,0,0,.75),0 1px 1px rgba(255,255,255,.85),0 -1px 1px rgba(96,74,40,.25)}
 .gm-dr-face i.on{visibility:visible}
-.gm-dr-face.red i{background:radial-gradient(circle at 35% 30%,#ff8a7a,#c81e1e 70%)}
-.gm-dr-total{color:#fff;font-weight:800;margin-top:22px;font-size:17px;text-shadow:0 2px 4px rgba(0,0,0,.5);min-height:24px}
+.gm-dr-face.red i{width:24px;height:24px;
+ background:radial-gradient(circle at 34% 28%,#ff9b8a 0%,#e03325 42%,#8f0f0f 82%);
+ box-shadow:inset 0 4px 7px rgba(80,0,0,.75),inset 0 -3px 4px rgba(255,255,255,.38),0 1px 1px rgba(255,255,255,.9)}
+.gm-dr-total{position:relative;color:#fff;font-weight:800;margin-top:27px;font-size:17px;text-shadow:0 2px 5px rgba(0,0,0,.55);min-height:24px}
 .gm-dr-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
 .gm-dr-btn{border:1px solid #cddfd4;background:#fff;border-radius:12px;padding:10px 16px;font-weight:800;cursor:pointer;font:inherit}
 .gm-dr-btn.sel{background:#087653;color:#fff;border-color:#087653}
@@ -76,6 +112,7 @@
 .gm-dr-chip{width:58px;height:58px;border-radius:50%;border:4px dashed #fff;background:#c81e1e;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.25);font:inherit}
 .gm-dr-chip.sel{background:#087653;transform:scale(1.12)}
 .gm-dr-chip:disabled{opacity:.55;cursor:default}
+@media(prefers-reduced-motion:reduce){.gm-dr-scene.rolling,.gm-dr-scene.rolling .gm-dr-shadow{animation:none}.gm-dr-cube{transition-duration:.2s}}
 @media(max-width:560px){.gm-dr-dice{gap:22px}}
 </style>
 </head>
@@ -1569,7 +1606,7 @@ function today(){return new Date().toISOString().slice(0,10)}
 var PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
 var ROT={1:"rotateX(0deg) rotateY(0deg)",2:"rotateY(-90deg)",3:"rotateX(-90deg)",4:"rotateX(90deg)",5:"rotateY(90deg)",6:"rotateY(180deg)"};
 /* cube faces: front=1 right=2 top=3 bottom=4 left=5 back=6 (opposites sum to 7) */
-var FACES=[["front",1,"translateZ(46px)"],["right",2,"rotateY(90deg) translateZ(46px)"],["top",3,"rotateX(90deg) translateZ(46px)"],["bottom",4,"rotateX(-90deg) translateZ(46px)"],["left",5,"rotateY(-90deg) translateZ(46px)"],["back",6,"rotateY(180deg) translateZ(46px)"]];
+var FACES=[["front",1,"translateZ(47px)"],["right",2,"rotateY(90deg) translateZ(47px)"],["top",3,"rotateX(90deg) translateZ(47px)"],["bottom",4,"rotateX(-90deg) translateZ(47px)"],["left",5,"rotateY(-90deg) translateZ(47px)"],["back",6,"rotateY(180deg) translateZ(47px)"]];
 function buildCube(cube){
   FACES.forEach(function(f){
     var d=document.createElement("div");d.className="gm-dr-face"+(f[1]===1?" red":"");
@@ -1640,6 +1677,7 @@ el("gmDrRoll").onclick=function(){
   if(navigator.vibrate)navigator.vibrate(30);
   var d1=1+Math.floor(Math.random()*6),d2=1+Math.floor(Math.random()*6);
   spin1+=2;spin2+=3;
+  cube1.parentElement.classList.add("rolling");cube2.parentElement.classList.add("rolling");
   showDie(cube1,d1,spin1);showDie(cube2,d2,spin2);
   setTimeout(function(){
     var total=d1+d2,profit=0,msg="";
@@ -1661,6 +1699,7 @@ el("gmDrRoll").onclick=function(){
     el("gmDrTotal").textContent="🎲 "+d1+" + "+d2+" = "+total;
     el("gmDrStatus").textContent=msg;
     if(navigator.vibrate)navigator.vibrate(profit>0?[40,60,40]:20);
+    cube1.parentElement.classList.remove("rolling");cube2.parentElement.classList.remove("rolling");
     rolling=false;render();
   },1250);
 };
