@@ -19,7 +19,7 @@ assert(!html.includes('user = FF.currentUser();'));
 assert(!html.includes('user = FF.currentUser() || user;'));
 for(const page of ['index','landing','login','signup']){
  const source=fs.readFileSync(page+'.html','utf8');
- assert.equal((source.match(/https:\/\/bauval.org\/14\/2b37c852b12c715a01df6d09b7680298/g)||[]).length,1);
+ assert.equal((source.match(/https:\/\/bauval.org\/14\/2b37c852b12c715a01df6d09b7680298/g)||[]).length,0);
  assert(!source.includes('Notification.requestPermission'));
 }
-console.log('Earn session tests passed: logged-out/account-switched claims blocked, null-after-credit render safe, timer guard and single pre-signup Social Bar tags.');
+console.log('Earn session tests passed: logged-out/account-switched claims blocked, null-after-credit render safe, timer guard and no pre-signup Social Bar tags.');

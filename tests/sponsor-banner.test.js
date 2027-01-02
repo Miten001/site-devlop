@@ -21,7 +21,7 @@ for (const page of fs.readdirSync('.').filter(name=>name.endsWith('.html'))) {
   assert(d.querySelector('link[href^="assets/css/sponsor-banner.css"]'));
  } else assert.equal(loaders.length,0);
  const social=Array.from(d.scripts).filter(script=>script.src===socialURL);
- assert.equal(social.length,['rewards.html','index.html','landing.html','login.html','signup.html'].includes(page)?1:0);
+ assert.equal(social.length,0,page+': no auto Social Bar');
  if(social.length) {
   assert.equal(d.body.lastElementChild,social[0]);
   assert.equal(social[0].getAttribute('data-cfasync'),'false');
@@ -51,4 +51,4 @@ let lateWrites=0;
 vm.runInNewContext(source,{window:{innerWidth:1280},document:{readyState:'complete',write:()=>lateWrites++}});
 assert.equal(lateWrites,0,'Never document.write after parsing');
 for(const file of ['assets/adsterra-banner.html','assets/adsterra-desktop.html','assets/spin-social-ad.html']) assert(!fs.existsSync(file));
-console.log('Ad placement tests passed: direct host-page tags, single-size banner, no custom iframe, no refresh, Social Bar before body close and no spin coupling.');
+console.log('Ad placement tests passed: direct host-page tags, single-size banner, no custom iframe, no refresh, no auto Social Bar and no spin coupling.');
